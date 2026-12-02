@@ -24,6 +24,12 @@ interface SidebarStatsProps {
     dense?: boolean;
     /** Season picker is on "Season": the RP chart's widest range is labeled Season instead of Split. */
     wholeSeason?: boolean;
+    /**
+     * all: RP chart + placement blocks + summary in one card (web shell).
+     * chart: RP chart only (desktop profile row; history = season-filtered, all modes).
+     * recent: placement blocks + summary as one horizontal card (desktop, above the match list; mode-filtered).
+     */
+    part?: 'all' | 'chart' | 'recent';
 }
 
 const RECENT_COUNT = 20;
@@ -50,15 +56,16 @@ const parsePlacement = (m: MatchHistory): number | null => {
     return Number.isFinite(raw) && raw > 0 ? raw : null;
 };
 
-const SummaryStat = ({ label, value, color = 'var(--color-text-primary)', dense, stacked = false }: {
-    label: string; value: string; color?: string; dense: boolean; stacked?: boolean;
+/** strip: recent-games strip under the view tabs — centered label over a larger value. */
+const SummaryStat = ({ label, value, color = 'var(--color-text-primary)', dense, stacked = false, strip = false }: {
+    label: string; value: string; color?: string; dense: boolean; stacked?: boolean; strip?: boolean;
 }) => (
     <div style={{
         flex: 1,
         minHeight: 0,
         display: 'flex',
         ...(stacked ? { flexDirection: 'column' as const } : {}),
-        alignItems: stacked ? 'flex-start' : 'center',
+        alignItems: stacked && !strip ? 'flex-start' : 'center',
         justifyContent: stacked ? 'center' : 'space-between',
         gap: stacked ? space[1] : space[4],
         padding: dense ? '4px 8px' : '6px 10px',
@@ -72,7 +79,7 @@ const SummaryStat = ({ label, value, color = 'var(--color-text-primary)', dense,
         <span style={{ fontSize: dense ? fs.captionSm : fs.caption, fontWeight: 600, color: 'var(--color-text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
             {label}
         </span>
-        <span style={{ fontSize: dense ? fs.body : fs.titleSm, fontWeight: 'bold', color, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
+        <span style={{ fontSize: strip ? fs.title : dense ? fs.body : fs.titleSm, fontWeight: 'bold', color, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}>
             {value}
         </span>
     </div>
@@ -269,17 +276,18 @@ const RpChangeChart = ({ games, dense, slots, toggle }: { games: RpPoint[]; dens
 const blocksGap = (dense: boolean): string | number => (dense ? 3 : space[2]);
 
 /** 20 placement blocks, 10 per row; newest game is the top-left block. */
-const PlacementBlocks = ({ games, dense, stacked }: { games: MatchHistory[]; dense: boolean; stacked: boolean }) => {
+const PlacementBlocks = ({ games, dense, stacked, cell }: { games: MatchHistory[]; dense: boolean; stacked: boolean; cell?: number }) => {
     const { t } = useTranslation();
     const slots = Array.from({ length: RECENT_COUNT }, (_, i) => games[i] ?? null);
     return (
         <div style={{
             display: 'grid',
-            gridTemplateColumns: `repeat(${BLOCKS_PER_ROW}, minmax(0, 1fr))`,
-            gridTemplateRows: stacked ? 'repeat(2, auto)' : 'repeat(2, minmax(0, 1fr))',
+            // cell (recent strip): fixed square blocks; otherwise columns share the width.
+            gridTemplateColumns: cell ? `repeat(${BLOCKS_PER_ROW}, ${cell}px)` : `repeat(${BLOCKS_PER_ROW}, minmax(0, 1fr))`,
+            gridTemplateRows: cell ? `repeat(2, ${cell}px)` : stacked ? 'repeat(2, auto)' : 'repeat(2, minmax(0, 1fr))',
             gap: blocksGap(dense),
             minWidth: 0,
-            height: stacked ? 'auto' : '100%',
+            height: stacked || cell ? 'auto' : '100%',
         }}>
             {slots.map((m, i) => {
                 if (!m) {
@@ -316,7 +324,7 @@ const PlacementBlocks = ({ games, dense, stacked }: { games: MatchHistory[]; den
                             border: `1px solid color-mix(in srgb, ${color} ${isWin ? 70 : 35}%, transparent)`,
                             background: `color-mix(in srgb, ${color} ${isWin ? 28 : 12}%, transparent)`,
                             color,
-                            fontSize: dense ? fs.label : fs.body,
+                            fontSize: cell ? (cell < 34 ? fs.label : fs.body) : dense ? fs.label : fs.body,
                             fontWeight: 800,
                             fontVariantNumeric: 'tabular-nums',
                             cursor: 'default',
@@ -338,11 +346,13 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
     layout = 'panel',
     dense = false,
     wholeSeason = false,
+    part = 'all',
 }) => {
     const { t } = useTranslation();
     const isInline = layout === 'inline';
     const [rpRange, setRpRange] = useState<RpRange>(20);
-    const [stacked, setStacked] = useState(false);
+    const [rootWidth, setRootWidth] = useState(0);
+    const stacked = rootWidth > 0 && rootWidth < STACKED_MAX_WIDTH;
     const rootRef = useRef<HTMLDivElement>(null);
 
     const recentMatches = useMemo(
@@ -385,17 +395,17 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
         const el = rootRef.current;
         if (!el || typeof ResizeObserver === 'undefined') return;
 
-        const update = (width: number) => setStacked(width > 0 && width < STACKED_MAX_WIDTH);
 
         const observer = new ResizeObserver((entries) => {
-            const width = entries[0]?.contentRect.width ?? 0;
-            update(width);
+            setRootWidth(Math.round(entries[0]?.contentRect.width ?? 0));
         });
         observer.observe(el);
         return () => observer.disconnect();
-    }, [recentMatches.length, rpGames.length, summary]);
+    }, [recentMatches.length, rpGames.length, summary, part]);
 
-    if (recentMatches.length === 0 && rpGames.length === 0 && !summary) {
+    if (part === 'recent' && recentMatches.length === 0) return null;
+
+    if (part === 'all' && recentMatches.length === 0 && rpGames.length === 0 && !summary) {
         return (
             <div style={{
                 fontSize: fs.label,
@@ -415,6 +425,35 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
     }
 
     const gap = dense ? 6 : 8;
+
+    if (part === 'recent') {
+        // Square blocks sized from the strip width (28–36px, kept low so the match list starts high),
+        // summary cells share the rest in one row.
+        const cell = Math.round(Math.min(36, Math.max(28, (rootWidth * 0.5 - 27) / 10)));
+        return (
+            <div ref={rootRef} style={{
+                width: '100%',
+                boxSizing: 'border-box',
+                padding: dense ? 10 : 12,
+                display: 'flex',
+                alignItems: 'stretch',
+                gap: space[6],
+                minWidth: 0,
+                borderRadius: radius.xl,
+                border: '1px solid var(--color-border)',
+                background: 'var(--color-bg-card)',
+            }}>
+                <PlacementBlocks games={recentMatches} dense stacked={false} cell={cell} />
+                {summary ? (
+                    <div style={{ flex: 1, minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: blocksGap(true) }}>
+                        <SummaryStat stacked strip dense={false} label={t('sidebarStats.avgPlacement')} value={`#${summary.avgPlacement}`} color={getAvgPlacementColor(summary.avgPlacement)} />
+                        <SummaryStat stacked strip dense={false} label={t('statistics.legends.kd', { defaultValue: 'K/D' })} value={summary.kd} color={getKdColor(summary.kd)} />
+                        <SummaryStat stacked strip dense={false} label={t('sidebarStats.avgDamage')} value={formatNumber(summary.avgDamage)} color={getAvgDamageColor(summary.avgDamage)} />
+                    </div>
+                ) : null}
+            </div>
+        );
+    }
 
     /** RP range toggle (20 / 50 / split or season), shown on the chart header row. */
     const rangeToggle = allRpGames.length > 0 ? (
@@ -454,8 +493,8 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
         }}>
             {/* Rows 1–2: RP change per game; the range toggle sits on the chart's header row. */}
             <RpChangeChart games={rpGames} dense={dense} slots={rpChartSlots(rpGames.length, rpRange)} toggle={rangeToggle} />
-            {/* Row 3: placement blocks (cols 1–2) | summary stack (col 3). */}
-            {stacked ? (
+            {/* Row 3 (part "all" only): placement blocks (cols 1–2) | summary stack (col 3). */}
+            {part !== 'all' ? null : stacked ? (
                 // Blocks and summary as one unit: the same gap between every row and column.
                 <div style={{ display: 'flex', flexDirection: 'column', gap: blocksGap(dense), flexShrink: 0, minWidth: 0 }}>
                     <PlacementBlocks games={recentMatches} dense={dense} stacked />

@@ -324,3 +324,20 @@ ESLint `no-restricted-syntax` **경고**(`eslint.config.js`): 컴포넌트에서
 - **등수 칸 틈 통일**: 쌓인 배치의 칸 크기 상한(36px)을 없애 칸이 열 폭을 채우는 정사각형이 됐다. 가로·세로 틈, 등수 칸과 요약 줄 사이 틈이 모두 3px(이전 무료 1366: 가로 12 / 세로 3 / 요약 위 6px). 요약 칸 모서리도 등수 칸과 같은 6px.
 - **카드 아래 끝선**: 통계 카드가 `height: 100%` + 테두리로 프로필 카드보다 2px 길던 것을 `box-sizing: border-box`로 맞춤.
 - uicheck에 `--eval <fn.js>`(보기마다 측정 함수 실행 → report.json `measure`)와 `--lang <code>` 추가.
+
+### 구조 개편: 컨트롤이 영향 범위 바로 위에 오도록 (2026-12-03)
+
+컨트롤마다 바꾸는 범위가 다른데 한곳에 모여 있어서, 버튼보다 위에 있는 것이 바뀌는 경우가 있었다. 또 RP 차트가 모드 필터를 따라가서, **Trio·Duo를 고르면 RP 차트가 "랭크 기록 없음"으로 비었다.** 무료·유료 모두 같은 구조로 바꿨다.
+
+```
+[ 검색창          ] [ 시즌 선택            | Split 1 | Split 2 | Season ]   기간: 아래 전부
+[ 프로필 카드     ] [ RP 변화 그래프 (카드 높이 전체)                  ]   기간만 따름(모든 모드의 랭크 경기)
+[ Matches | Statistics ]                      [ All | Ranked | Trio | Duo ] 내용 머리 줄: 아래만 바꿈
+[ 최근 20경기: 등수 칸 10×2 | Avg # | K/D | Avg Damage                   ]   Matches 화면만, 모드를 따름
+[ 매치 목록 ...                                                          ]
+```
+
+- RP 차트: `App.seasonHistory`(시즌·스플릿만 거른 기록) → `InlineProfileSection rpHistory` → `SidebarStats part="chart"`.
+- 최근 20경기 줄: `SidebarStats part="recent"`(가로 카드). 등수 칸은 줄 폭에 따라 28~36px 정사각형, 틈 3px, 요약 3칸은 남는 폭을 나눠 가운데 정렬.
+- 웹판(`SimpleWebApp`)은 기존 카드(`part="all"`)와 `modeTabsSlot` 그대로.
+- 실측(데모, 무료·유료 4크기): 윗줄·카드·내용 머리 줄·최근 20경기 줄의 좌우 끝선이 모두 본문 끝선과 일치. 매치 목록 첫 행은 이전보다 아래에서 시작한다(무료 1366 기준 약 100px). 대신 RP 그래프 칸이 약 2배.

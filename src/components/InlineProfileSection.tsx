@@ -24,15 +24,17 @@ interface InlineProfileSectionProps {
     /** Mode tabs (BR / Ranked / …) — Dashboard only (web shell: one row under the search). */
     modeTabsSlot?: React.ReactNode;
     /**
-     * Grid-aligned controls (desktop): row 1 = view tabs (col 1) | search (col 2),
-     * row 2 = mode filter (col 1) | season + split (col 2). Each control fills its column,
-     * so every control edge lines up with the profile / stats cards below. Overrides modeTabsSlot.
+     * Desktop layout: one control row, search (col 1, above the profile card) | season + split (col 2,
+     * above the RP chart). The stats card then holds the RP chart only (placement blocks and summary
+     * move above the match list, under the view tabs + mode filter). Overrides modeTabsSlot.
      */
-    controls?: { tabs: React.ReactNode; mode: React.ReactNode; season: React.ReactNode };
+    seasonSlot?: React.ReactNode;
+    /** Season-filtered matches of every mode, for the RP chart (desktop): the mode filter must not empty it. */
+    rpHistory?: Match[];
     statusMessage?: string;
     user: UserData;
     history: MatchHistory[];
-    /** Mode/season-filtered matches (newest first) for the LAST 20 card: RP chart, placement blocks, summary. */
+    /** Mode/season-filtered matches (newest first) for the stats card (web shell: RP chart, placement blocks, summary). */
     trendHistory?: Match[];
     isFavorite: boolean;
     isPinned: boolean;
@@ -62,7 +64,8 @@ const PROFILE_STATS_COLUMNS = 'minmax(0, 1fr) minmax(0, 1.75fr)';
 const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
     searchSlot,
     modeTabsSlot,
-    controls,
+    seasonSlot,
+    rpHistory,
     statusMessage,
     user,
     history,
@@ -80,7 +83,8 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
     isPremium = false,
     wholeSeason,
 }) => {
-    const twoRows = !!controls || !!modeTabsSlot;
+    const split = !!seasonSlot;
+    const twoRows = !split && !!modeTabsSlot;
     const cardsRow = twoRows ? 3 : 2;
     const searchBlock = (
         <>
@@ -114,18 +118,12 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                     minWidth: 0,
                 }}
             >
-                {controls ? (
-                    <>
-                        <div style={{ gridColumn: 1, gridRow: 1, minWidth: 0, display: 'flex', alignItems: 'center' }}>{controls.tabs}</div>
-                        <div style={{ gridColumn: 2, gridRow: 1, minWidth: 0 }}>{searchBlock}</div>
-                        <div style={{ gridColumn: 1, gridRow: 2, minWidth: 0, display: 'flex', alignItems: 'center' }}>{controls.mode}</div>
-                        <div style={{ gridColumn: 2, gridRow: 2, minWidth: 0, display: 'flex', alignItems: 'center' }}>{controls.season}</div>
-                    </>
-                ) : (
-                    <div style={{ gridColumn: 1, gridRow: 1, minWidth: 0 }}>{searchBlock}</div>
-                )}
+                <div style={{ gridColumn: 1, gridRow: 1, minWidth: 0 }}>{searchBlock}</div>
+                {split ? (
+                    <div style={{ gridColumn: 2, gridRow: 1, minWidth: 0, display: 'flex', alignItems: 'flex-start' }}>{seasonSlot}</div>
+                ) : null}
 
-                {!controls && modeTabsSlot ? (
+                {twoRows ? (
                     <div style={{ gridColumn: '1 / -1', gridRow: 2, minWidth: 0 }}>
                         {modeTabsSlot}
                     </div>
@@ -187,7 +185,8 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                         flexDirection: 'column',
                     }}>
                         <SidebarStats
-                            history={(trendHistory as unknown as MatchHistory[] | undefined) ?? history}
+                            history={((split ? rpHistory ?? trendHistory : trendHistory) as unknown as MatchHistory[] | undefined) ?? history}
+                            part={split ? 'chart' : 'all'}
                             layout="inline"
                             dense={compact}
                             wholeSeason={wholeSeason}

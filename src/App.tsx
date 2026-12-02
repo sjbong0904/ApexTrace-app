@@ -4,6 +4,8 @@ import { CONTENT_MAX_WIDTH, useWindowAutoResize } from './hooks/useWindowAutoRes
 import { getLayoutFlags } from './utils/layoutWidth';
 import Navigation from './components/Navigation';
 import InlineProfileSection from './components/InlineProfileSection';
+import SidebarStats from './components/SidebarStats';
+import type { MatchHistory } from './utils/match';
 import type { Match, PlayerCandidate, User } from './types';
 import StatisticsTab from './components/StatisticsTab';
 import MatchDetailBody from './components/MatchDetailBody';
@@ -242,8 +244,6 @@ const App = () => {
      * Premium (no rail) gets exactly the old window-width behavior.
      */
     const { isNarrowLayout, showAllMatchColumns } = getLayoutFlags(windowWidth, showDesktopAds ? ADS_RAIL_WIDTH : 0);
-    /** Narrowest content width (free view at the minimum window): controls drop icons / shrink labels. */
-    const tightControls = !showAllMatchColumns;
     /** OW: pause via display:none (settings, covering modal, minimized) — keep instances mounted across tabs. */
     const adsPaused =
         mainTab === 'SETTINGS' || showSearchModal || isWindowMinimized || adsCoveredByDialog;
@@ -993,6 +993,15 @@ const App = () => {
         setDemoOff(false);
     };
 
+    /** Selected season / split only, every mode: the RP chart must not empty out on Trio / Duo. */
+    const seasonHistory = useMemo(() => {
+        const range = getSelectionRange(SEASONS, seasonGroups, selectedSeasonId, wholeSeason);
+        if (!range || isDemo) return viewHistory;
+        return viewHistory.filter((match) => {
+            const matchTime = match.startTime || match.endTime || 0;
+            return matchTime >= (range.startTime ?? 0) && (range.endTime != null ? matchTime < range.endTime : true);
+        });
+    }, [viewHistory, isDemo, selectedSeasonId, wholeSeason, SEASONS, seasonGroups]);
     const filteredHistory = useMemo(() => {
         return viewHistory.filter(match => {
             if (!matchesHistoryTab(match.mode, activeTab as 'BR' | 'RANKED' | 'TRIO' | 'DUO')) {
@@ -1556,93 +1565,25 @@ const App = () => {
                         )}
                         {(mainTab === "DASHBOARD" || mainTab === "STATISTICS") && (
                             <InlineProfileSection
-                                controls={{
-                                    // tightControls: narrowest content (free 1080) — tab icons off, smaller mode labels, so long
-                                    // translations (es: Estadísticas, Clasificatorio) still fit the profile column.
-                                    // Matches ↔ Statistics, filling the profile column.
-                                    tabs: (
-                                        <div role="tablist" style={{ ...segmentedGroup, width: '100%' }}>
-                                            {([
-                                                { id: 'DASHBOARD', domId: 'records-matches', icon: <FaList size={12} />, label: t('records.matches', { defaultValue: 'Matches' }) },
-                                                { id: 'STATISTICS', domId: 'nav-statistics', icon: <FaChartBar size={12} />, label: t('nav.statistics') },
-                                            ] as const).map(({ id, domId, icon, label }) => {
-                                                const active = mainTab === id;
-                                                return (
-                                                    <button
-                                                        key={id}
-                                                        id={domId}
-                                                        role="tab"
-                                                        aria-selected={active}
-                                                        title={label}
-                                                        onMouseDown={(e) => e.preventDefault()}
-                                                        onClick={() => setMainTab(id)}
-                                                        style={{
-                                                            // Width follows the label, leftover width is shared: long labels (es: Estadísticas) still fit.
-                                                            flex: '1 1 auto', minWidth: 0, overflow: 'hidden',
-                                                            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: space[3],
-                                                            padding: '0 8px', minHeight: controlH.sm,
-                                                            borderRadius: radius.xs, border: 'none', cursor: 'pointer',
-                                                            fontSize: fs.body, fontWeight: 700, whiteSpace: 'nowrap',
-                                                            background: active ? 'var(--color-accent)' : 'transparent',
-                                                            color: active ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
-                                                            outline: 'none', boxShadow: 'none',
-                                                            transition: 'background 0.15s, color 0.15s',
-                                                        }}
-                                                    >
-                                                        {tightControls ? null : icon}<span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>
-                                                    </button>
-                                                );
-                                            })}
-                                        </div>
-                                    ),
-                                    // Mode filter, filling the profile column (four equal buttons).
-                                    mode: (
-                                        <div style={{ ...segmentedGroup, width: '100%' }}>
-                                            {(["BR", "RANKED", "TRIO", "DUO"] as const).map(tab => (
-                                                <button
-                                                    key={tab}
-                                                    className="btn-tab"
-                                                    aria-pressed={activeTab === tab}
-                                                    onMouseDown={(e) => e.preventDefault()}
-                                                    onClick={() => setActiveTab(tab)}
-                                                    style={{
-                                                        flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
-                                                        padding: tightControls ? '0 3px' : '0 6px', minHeight: controlH.sm, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                                                        fontSize: tightControls ? fs.caption : fs.label, fontWeight: 'bold',
-                                                        border: 'none', borderRadius: radius.xs, cursor: 'pointer',
-                                                        background: activeTab === tab ? 'var(--color-bg-card-hover)' : 'transparent',
-                                                        color: activeTab === tab ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
-                                                        outline: 'none', boxShadow: 'none',
-                                                        whiteSpace: 'nowrap',
-                                                    }}
-                                                >
-                                                    {/* BR covers every BR mode — show the same "All" wording as Statistics. */}
-                                                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                                                        {t(`statistics.modes.${tab === 'BR' ? 'all' : tab.toLowerCase()}`)}
-                                                    </span>
-                                                </button>
-                                            ))}
-                                        </div>
-                                    ),
-                                    // Season select (takes the free width) + split buttons, filling the stats column.
-                                    season: (
-                                        <SeasonPicker
-                                            fill
-                                            seasons={pickerSeasons}
-                                            selectedSeasonId={selectedSeasonId}
-                                            wholeSeason={wholeSeason}
-                                            compact={isNarrowLayout}
-                                            onChange={({ seasonId, wholeSeason: whole }) => {
-                                                setSelectedSeasonId(seasonId);
-                                                setWholeSeason(whole);
-                                                storeWholeSeason(whole);
-                                                if (mainScrollRef.current) {
-                                                    mainScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-                                                }
-                                            }}
-                                        />
-                                    ),
-                                }}
+                                seasonSlot={(
+                                    // Period filter above the RP chart: it scopes the chart and everything below.
+                                    <SeasonPicker
+                                        fill
+                                        seasons={pickerSeasons}
+                                        selectedSeasonId={selectedSeasonId}
+                                        wholeSeason={wholeSeason}
+                                        compact={isNarrowLayout}
+                                        onChange={({ seasonId, wholeSeason: whole }) => {
+                                            setSelectedSeasonId(seasonId);
+                                            setWholeSeason(whole);
+                                            storeWholeSeason(whole);
+                                            if (mainScrollRef.current) {
+                                                mainScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                                            }
+                                        }}
+                                    />
+                                )}
+                                rpHistory={seasonHistory}
                                 searchSlot={
                                     <SearchBar
                                         onSearch={handleSearch}
@@ -1681,6 +1622,73 @@ const App = () => {
                                 isPremium={effectivePremium}
                                 showFavoritePin={!isDemo}
                             />
+                        )}
+                        {(mainTab === "DASHBOARD" || mainTab === "STATISTICS") && (
+                            <>
+                                {/* Content header: view tabs (left) + mode filter (right). Both only change what is
+                                    below this row; the RP chart above follows the period filter only. */}
+                                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: space[6], rowGap: space[4], marginBottom: space[6], minWidth: 0 }}>
+                                    <div role="tablist" style={segmentedGroup}>
+                                        {([
+                                            { id: 'DASHBOARD', domId: 'records-matches', icon: <FaList size={12} />, label: t('records.matches', { defaultValue: 'Matches' }) },
+                                            { id: 'STATISTICS', domId: 'nav-statistics', icon: <FaChartBar size={12} />, label: t('nav.statistics') },
+                                        ] as const).map(({ id, domId, icon, label }) => {
+                                            const active = mainTab === id;
+                                            return (
+                                                <button
+                                                    key={id}
+                                                    id={domId}
+                                                    role="tab"
+                                                    aria-selected={active}
+                                                    onMouseDown={(e) => e.preventDefault()}
+                                                    onClick={() => setMainTab(id)}
+                                                    style={{
+                                                        display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: space[3],
+                                                        padding: '0 16px', minHeight: controlH.sm,
+                                                        borderRadius: radius.xs, border: 'none', cursor: 'pointer',
+                                                        fontSize: fs.body, fontWeight: 700, whiteSpace: 'nowrap',
+                                                        background: active ? 'var(--color-accent)' : 'transparent',
+                                                        color: active ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
+                                                        outline: 'none', boxShadow: 'none',
+                                                        transition: 'background 0.15s, color 0.15s',
+                                                    }}
+                                                >
+                                                    {icon}{label}
+                                                </button>
+                                            );
+                                        })}
+                                    </div>
+                                    <div style={segmentedGroup}>
+                                        {(["BR", "RANKED", "TRIO", "DUO"] as const).map(tab => (
+                                            <button
+                                                key={tab}
+                                                className="btn-tab"
+                                                aria-pressed={activeTab === tab}
+                                                onMouseDown={(e) => e.preventDefault()}
+                                                onClick={() => setActiveTab(tab)}
+                                                style={{
+                                                    padding: '0 12px', minHeight: controlH.sm, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                                                    fontSize: fs.label, fontWeight: 'bold',
+                                                    border: 'none', borderRadius: radius.xs, cursor: 'pointer',
+                                                    background: activeTab === tab ? 'var(--color-bg-card-hover)' : 'transparent',
+                                                    color: activeTab === tab ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
+                                                    outline: 'none', boxShadow: 'none',
+                                                    whiteSpace: 'nowrap',
+                                                }}
+                                            >
+                                                {/* BR covers every BR mode — show the same "All" wording as Statistics. */}
+                                                {t(`statistics.modes.${tab === 'BR' ? 'all' : tab.toLowerCase()}`)}
+                                            </button>
+                                        ))}
+                                    </div>
+                                </div>
+                                {mainTab === 'DASHBOARD' && filteredHistory.length > 0 && (
+                                    // Last 20 games of the selected mode: placement blocks + summary, right above the list.
+                                    <div style={{ marginBottom: space[6] }}>
+                                        <SidebarStats part="recent" history={filteredHistory as unknown as MatchHistory[]} dense={isNarrowLayout} />
+                                    </div>
+                                )}
+                            </>
                         )}
                         {mainTab === "FAVORITES" ? (
                             <>
