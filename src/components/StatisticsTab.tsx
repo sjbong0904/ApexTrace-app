@@ -65,7 +65,7 @@ import {
 import { WEAPONS_DB, type WeaponCategory } from '../utils/WeaponsData';
 import RankProgressChart from './RankProgressChart';
 import PremiumBlurGate, { type PremiumTeaser } from './PremiumBlurGate';
-import { fs, fsPx } from '../theme';
+import { fs, fsPx, space, radius } from '../theme';
 
 const AvgPlacementCell = ({ value, padding = '10px 12px' }: { value: string; padding?: string }) => (
     <td style={{ padding, textAlign: 'center', fontWeight: 'bold', color: value === '-' ? 'var(--color-text-faint)' : getAvgPlacementColor(value) }}>
@@ -265,7 +265,7 @@ const mapBreakdownLegendBodyCellStyle: React.CSSProperties = {
 const mapBreakdownLegendInnerStyle: React.CSSProperties = {
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
+    gap: space[4],
     minWidth: 0,
     color: 'var(--color-text-dim)',
     fontWeight: 'bold',
@@ -296,7 +296,7 @@ const catalogPairMediaSlotStyle: React.CSSProperties = {
     alignItems: 'center',
     justifyContent: 'center',
     background: STATS_SUBTLE_TILE_BG,
-    borderRadius: '6px',
+    borderRadius: radius.sm,
     flexShrink: 0,
     overflow: 'hidden',
 };
@@ -415,7 +415,7 @@ const mapBreakdownPanelHeaderStyle: React.CSSProperties = {
 
 const legendBreakdownPanelStyle: React.CSSProperties = {
     background: 'var(--color-bg-sub-header)',
-    borderRadius: '12px',
+    borderRadius: radius.xl,
     overflow: 'hidden',
     border: '1px solid var(--color-border)',
     display: 'flex',
@@ -465,7 +465,7 @@ const PanelEmpty = ({ msg }: { msg: string }) => (
 const StatsCard = ({ children }: { children: React.ReactNode }) => (
     <div style={{
         background: 'var(--color-bg-card)',
-        borderRadius: '12px',
+        borderRadius: radius.xl,
         border: '1px solid var(--color-border)',
         overflow: 'hidden',
         marginBottom: '24px',
@@ -519,7 +519,7 @@ const CatalogHero = ({
                 background: background ?? (imageUrl ? `${CATALOG_HERO_SCRIM}, url(${imageUrl}) center / cover no-repeat` : CATALOG_HERO_SCRIM),
                 opacity: 0.55,
             }} />
-            <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+            <div style={{ position: 'relative', zIndex: 1, display: 'flex', alignItems: 'center', gap: space[5], minWidth: 0 }}>
                 {renderTrigger ? renderTrigger(content) : content}
             </div>
         </div>
@@ -531,7 +531,7 @@ const CatalogHeroMedia = ({ kind, src, alt }: { kind: 'legend' | 'weapon'; src: 
     <div style={{
         width: '72px',
         height: '72px',
-        borderRadius: kind === 'legend' ? '50%' : '12px',
+        borderRadius: kind === 'legend' ? '50%' : radius.xl,
         overflow: 'hidden',
         border: src ? '3px solid var(--color-accent)' : '2px dashed rgba(255,255,255,0.35)',
         flexShrink: 0,
@@ -571,7 +571,7 @@ const StatsTwoColumnGrid = ({ children, padding, marginTop, marginBottom, alignI
         <div style={{
             display: 'grid',
             gridTemplateColumns: compact ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))',
-            gap: '20px',
+            gap: space[8],
             padding,
             marginTop,
             marginBottom,
@@ -698,7 +698,7 @@ const LegendWeaponMapBreakdown = ({ matches, legendName }: { matches: MatchHisto
                                         <td style={{ ...mapBreakdownBodyCellStyle, textAlign: 'center', color: 'var(--color-text-faint)', fontWeight: 'bold' }}>{i + 1}</td>
                                         <td style={mapBreakdownLegendBodyCellStyle}>
                                             <div style={mapBreakdownLegendInnerStyle}>
-                                                <div style={{ width: '40px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: STATS_SUBTLE_TILE_BG, borderRadius: '4px', flexShrink: 0 }}>
+                                                <div style={{ width: '40px', height: '20px', display: 'flex', alignItems: 'center', justifyContent: 'center', background: STATS_SUBTLE_TILE_BG, borderRadius: radius.xs, flexShrink: 0 }}>
                                                     <WeaponTableIcon weaponId={w.id} name={w.name} width={34} height={16} />
                                                 </div>
                                                 <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', minWidth: 0 }} title={w.name}>{w.name}</span>
@@ -759,12 +759,12 @@ function LegendMapShare({
     const winRateNum = Number(winRate) || 0;
     return (
         <div style={{ marginBottom: last ? 0 : 14 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px' }}>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: space[4] }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: space[4], minWidth: 0 }}>
                     <span style={{ color: 'var(--color-text-faint)', fontSize: fs.label, fontWeight: 'bold', width: '16px' }}>{index + 1}</span>
                     <span style={{ color: 'var(--color-text-dim)', fontSize: fs.bodySm, fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={name}>{name}</span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: space[4], flexShrink: 0 }}>
                     <div style={{ fontSize: fs.label, color: STATS_INFO_BLUE, whiteSpace: 'nowrap', fontWeight: '600' }}>
                         {t('statistics.legends.mapShareLabel', { count: Number(games) || 0, percent: shareNum.toFixed(1) })}
                     </div>
@@ -772,7 +772,7 @@ function LegendMapShare({
                         fontSize: fs.caption,
                         fontWeight: 'bold',
                         padding: '2px 7px',
-                        borderRadius: '4px',
+                        borderRadius: radius.xs,
                         whiteSpace: 'nowrap',
                         ...getWinRateChipStyle(winRateNum),
                     }}>
@@ -784,7 +784,7 @@ function LegendMapShare({
                 position: 'relative',
                 width: '100%',
                 height: '38px',
-                borderRadius: '8px',
+                borderRadius: radius.md,
                 overflow: 'hidden',
                 border: '1px solid var(--color-border)',
                 background: 'var(--color-bg-deep)',
@@ -999,7 +999,7 @@ interface EmptyStateProps {
 const EmptyState = ({ msg }: EmptyStateProps) => {
     const { t } = useTranslation();
     return (
-        <div style={{ padding: '60px', textAlign: 'center', color: 'var(--color-text-faint)', border: '2px dashed var(--color-border)', borderRadius: '10px' }}>
+        <div style={{ padding: '60px', textAlign: 'center', color: 'var(--color-text-faint)', border: '2px dashed var(--color-border)', borderRadius: radius.lg }}>
             <h3>{t('statistics.emptyState.title')}</h3>
             <p>{msg || t('statistics.emptyState.noData')}</p>
         </div>
@@ -1181,7 +1181,7 @@ const CatalogPickerDropdown = ({
                 style={{
                     display: 'inline-flex',
                     alignItems: 'center',
-                    gap: 10,
+                    gap: space[5],
                     padding: 0,
                     margin: 0,
                     border: 'none',
@@ -1221,13 +1221,13 @@ const CatalogPickerDropdown = ({
                             overflowY: 'auto',
                             boxSizing: 'border-box',
                             padding: 14,
-                            borderRadius: 12,
+                            borderRadius: radius.xl,
                             border: '1px solid var(--color-border)',
                             background: 'var(--color-bg-card)',
                             boxShadow: '0 12px 32px rgba(0,0,0,0.5)',
                             display: 'flex',
                             flexWrap: 'wrap',
-                            gap: 10,
+                            gap: space[5],
                             alignContent: 'flex-start',
                         }}
                     >
@@ -1258,7 +1258,7 @@ const CatalogPickerDropdown = ({
                                         position: 'relative',
                                         width: cellW,
                                         height: cellH,
-                                        borderRadius: 8,
+                                        borderRadius: radius.md,
                                         border: 'none',
                                         padding: 0,
                                         overflow: 'hidden',
@@ -1300,7 +1300,7 @@ const CatalogPickerDropdown = ({
                                         style={{
                                             position: 'absolute',
                                             inset: 0,
-                                            borderRadius: 8,
+                                            borderRadius: radius.md,
                                             boxShadow: outlineShadow,
                                             pointerEvents: 'none',
                                             zIndex: 1,
@@ -1331,7 +1331,7 @@ const overviewStatStripStyle = (padding: string, compact = false, borderless = f
     flexWrap: 'nowrap',
     justifyContent: 'center',
     alignItems: 'stretch',
-    gap: compact ? 6 : 12,
+    gap: compact ? space[3] : space[6],
     borderBottom: borderless ? undefined : '1px solid var(--color-border)',
     minWidth: 0,
     width: '100%',
@@ -1349,7 +1349,7 @@ const overviewBestPicksGridStyle = (compact: boolean): React.CSSProperties => (
         ? {
             display: 'grid',
             gridTemplateColumns: 'minmax(0, 1fr)',
-            gap: 10,
+            gap: space[5],
             padding: 10,
             alignItems: 'stretch',
             boxSizing: 'border-box',
@@ -1359,7 +1359,7 @@ const overviewBestPicksGridStyle = (compact: boolean): React.CSSProperties => (
         : {
             display: 'grid',
             gridTemplateColumns: 'minmax(0, 1.15fr) repeat(3, minmax(0, 1fr))',
-            gap: 10,
+            gap: space[5],
             minHeight: 280,
             padding: 12,
             alignItems: 'stretch',
@@ -1381,7 +1381,7 @@ const MapOverviewStat = ({ label, value, color = 'var(--color-text-primary)' }: 
         textAlign: 'center',
         padding: compact ? '8px 4px' : '14px 8px',
         background: STATS_SUBTLE_TILE_BG,
-        borderRadius: '10px',
+        borderRadius: radius.lg,
         border: '1px solid var(--color-border)',
         boxSizing: 'border-box',
     }}>
@@ -1435,7 +1435,7 @@ const InlineStat = ({ label, value, color, size = 'sm' }: {
     color?: string;
     size?: 'sm' | 'md';
 }) => (
-    <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6, whiteSpace: 'nowrap' }}>
+    <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: space[3], whiteSpace: 'nowrap' }}>
         <span style={{ fontSize: fs.label, color: 'var(--color-text-muted)', fontWeight: 600 }}>{label}</span>
         <span style={{
             fontSize: size === 'md' ? fs.titleSm : fs.body,
@@ -1462,8 +1462,8 @@ const InlineStatLine = ({ children, padding, align = 'center', bordered = true }
             flexWrap: 'wrap',
             justifyContent: align,
             alignItems: 'baseline',
-            columnGap: compact ? 14 : 24,
-            rowGap: 6,
+            columnGap: compact ? 14 : space[9],
+            rowGap: space[3],
             // Left-aligned lines keep the card's 24px gutter so they line up with the title.
             padding: compact ? (align === 'center' ? '8px 12px 10px' : '8px 24px 10px') : padding,
             borderBottom: bordered ? '1px solid var(--color-border)' : undefined,
@@ -1564,7 +1564,7 @@ const OverviewRankCard = ({
             minWidth: 0,
             alignSelf: 'stretch',
             background: 'var(--color-bg-sub-header)',
-            borderRadius: '10px',
+            borderRadius: radius.lg,
             border: `1px solid ${isFirst ? 'var(--color-warning)' : 'var(--color-border)'}`,
             padding: '14px 10px',
             display: 'flex',
@@ -1576,7 +1576,7 @@ const OverviewRankCard = ({
                 width: isLegend ? OVERVIEW_RANK_MEDIA_SIZE : '100%',
                 height: OVERVIEW_RANK_MEDIA_SIZE,
                 boxSizing: 'border-box',
-                borderRadius: isLegend ? '50%' : '8px',
+                borderRadius: isLegend ? '50%' : radius.md,
                 overflow: 'hidden',
                 background: isLegend ? STATS_SUBTLE_TILE_BG : 'color-mix(in srgb, var(--color-bg-deep) 60%, transparent)',
                 border: isFirst ? '2px solid var(--color-warning)' : '1px solid var(--color-border)',
@@ -1612,7 +1612,7 @@ const OverviewRankCard = ({
             }} title={name}>
                 {name}
             </div>
-            <div style={{ display: 'flex', width: '100%', gap: '4px', marginTop: 'auto' }}>
+            <div style={{ display: 'flex', width: '100%', gap: space[2], marginTop: 'auto' }}>
                 {children}
             </div>
         </div>
@@ -1620,7 +1620,7 @@ const OverviewRankCard = ({
 };
 
 const OverviewRankCardRow = ({ children }: { children: React.ReactNode }) => (
-    <div style={{ display: 'flex', gap: '12px', flex: 1, alignItems: 'stretch', minHeight: 0 }}>
+    <div style={{ display: 'flex', gap: space[6], flex: 1, alignItems: 'stretch', minHeight: 0 }}>
         {children}
     </div>
 );
@@ -1640,7 +1640,7 @@ const OverviewRankEmpty = ({ msg }: { msg: string }) => (
         color: 'var(--color-text-faint)',
         fontSize: fs.bodySm,
         background: 'var(--color-bg-sub-header)',
-        borderRadius: '10px',
+        borderRadius: radius.lg,
         border: '1px solid var(--color-border)',
         display: 'flex',
         alignItems: 'center',
@@ -1681,7 +1681,7 @@ const OverviewBestPickCard = ({
             height: '100%',
             minHeight: compact ? 168 : 152,
             minWidth: 0,
-            borderRadius: 12,
+            borderRadius: radius.xl,
             border: '1px solid color-mix(in srgb, var(--color-border-light) 70%, transparent)',
             overflow: 'hidden',
             boxSizing: 'border-box',
@@ -1723,7 +1723,7 @@ const OverviewBestPickCard = ({
                 <div style={{
                     display: 'flex',
                     flexDirection: compact ? 'column' : 'row',
-                    gap: compact ? 4 : 6,
+                    gap: compact ? space[2] : space[3],
                     width: '100%',
                 }}>
                     {stats.map((stat) => (
@@ -1736,10 +1736,10 @@ const OverviewBestPickCard = ({
                                 flexDirection: compact ? 'row' : undefined,
                                 alignItems: compact ? 'center' : undefined,
                                 justifyContent: compact ? 'space-between' : undefined,
-                                gap: compact ? 8 : undefined,
+                                gap: compact ? space[4] : undefined,
                                 textAlign: compact ? 'left' : 'center',
                                 padding: compact ? '4px 8px' : '6px 4px',
-                                borderRadius: 8,
+                                borderRadius: radius.md,
                                 background: 'rgba(0,0,0,0.35)',
                                 border: '1px solid rgba(255,255,255,0.08)',
                             }}
@@ -1809,7 +1809,7 @@ const getMatchSurvivalLabel = (m: MatchWithMeta): string | null => {
 };
 
 const RadarTooltipRow = ({ label, value, color }: { label: string; value: React.ReactNode; color?: string }) => (
-    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: fs.label, lineHeight: 1.45 }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', gap: space[6], fontSize: fs.label, lineHeight: 1.45 }}>
         <span style={{ color: 'var(--color-text-muted)' }}>{label}</span>
         <span style={{ color: color ?? 'var(--color-text-primary)', fontWeight: 600, textAlign: 'right' }}>{value}</span>
     </div>
@@ -1953,7 +1953,7 @@ const OverviewRadarChart = ({
                     minWidth: '168px',
                     maxWidth: '220px',
                     padding: '10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: radius.md,
                     background: 'rgba(0,0,0,0.85)',
                     border: '1px solid var(--color-border)',
                     backdropFilter: 'blur(6px)',
@@ -2191,7 +2191,7 @@ const OverviewPerformanceCharts = ({
                     inset: '12px 16px',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: '12px',
+                    gap: space[6],
                     opacity: hovered ? 1 : 0,
                     pointerEvents: 'none',
                     transition: 'opacity 0.12s',
@@ -2219,7 +2219,7 @@ const OverviewPerformanceCharts = ({
                                     {t('statistics.overview.tooltipMatch', { n: hovered.name })}
                                     <span style={{ marginLeft: '8px', color: 'var(--color-text-dim)', fontWeight: 600 }}>{hovered.legendName}</span>
                                 </div>
-                                <div style={{ display: 'flex', gap: '12px', fontSize: fs.body, fontWeight: 'bold', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                <div style={{ display: 'flex', gap: space[6], fontSize: fs.body, fontWeight: 'bold', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                     <span style={{ color: getAvgPlacementColor(String(hovered.placement)) }}>#{hovered.placement}</span>
                                     <span style={{ color: 'var(--color-danger)' }}>{hovered.kills} {t('statistics.overview.chartKills')}</span>
                                     <span style={{ color: '#f1c40f' }}>{hovered.assists} {t('statistics.overview.chartAssists')}</span>
@@ -2246,7 +2246,7 @@ const OverviewPerformanceCharts = ({
                     {t('statistics.overview.chartHoverHint')}
                 </div>
             </div>
-            <div style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', columnGap: '8px', alignItems: 'center' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: 'auto minmax(0, 1fr)', columnGap: space[4], alignItems: 'center' }}>
                 {chartRows.flatMap((row, i) => {
                     const rowEls: React.ReactNode[] = [
                         <div
@@ -2345,7 +2345,7 @@ const AccountSeasonCard = ({
     return (
         <div style={{
             background: 'var(--color-bg-card)',
-            borderRadius: '12px',
+            borderRadius: radius.xl,
             border: '1px solid var(--color-border)',
             overflow: 'hidden',
             marginBottom: '20px',
@@ -2371,7 +2371,7 @@ const AccountSeasonCard = ({
 
             {coverage && (
                 <div style={{ padding: '12px 24px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: fs.label, color: 'var(--color-text-muted)', marginBottom: 6 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: space[6], fontSize: fs.label, color: 'var(--color-text-muted)', marginBottom: 6 }}>
                         <span>{t('statistics.overview.accountCoverage', { defaultValue: 'Tracked by ApexTrace' })}</span>
                         <span style={{ color: 'var(--color-text-dim)', fontVariantNumeric: 'tabular-nums' }}>
                             {t('statistics.overview.accountCoverageValue', {
@@ -2387,7 +2387,7 @@ const AccountSeasonCard = ({
                         aria-valuemin={0}
                         aria-valuemax={coverage.total}
                         aria-valuenow={coverage.tracked}
-                        style={{ height: 4, borderRadius: 999, background: 'var(--color-bg-sub-header)', overflow: 'hidden' }}
+                        style={{ height: 4, borderRadius: radius.full, background: 'var(--color-bg-sub-header)', overflow: 'hidden' }}
                     >
                         <div style={{ width: `${coveragePct}%`, height: '100%', background: 'var(--color-accent)' }} />
                     </div>
@@ -2560,7 +2560,7 @@ const TrackedOverviewView = ({
         <div style={{ animation: STATS_VIEW_ANIMATION }}>
             <div style={{
                 background: 'var(--color-bg-card)',
-                borderRadius: '12px',
+                borderRadius: radius.xl,
                 border: '1px solid var(--color-border)',
                 overflow: 'hidden',
                 marginBottom: '20px',
@@ -2583,7 +2583,7 @@ const TrackedOverviewView = ({
                             minHeight: compact ? 280 : 260,
                             height: compact ? 280 : '100%',
                             padding: 0,
-                            borderRadius: 12,
+                            borderRadius: radius.xl,
                             border: '1px solid var(--color-border)',
                             background: 'var(--color-bg-sub-header)',
                             boxSizing: 'border-box',
@@ -2619,7 +2619,7 @@ const TrackedOverviewView = ({
                                     pointerEvents: 'none',
                                     // Kept short so it clears the upper-right axis label down to the compact-mode threshold.
                                     padding: '5px 10px',
-                                    borderRadius: '10px',
+                                    borderRadius: radius.lg,
                                     background: 'rgba(0,0,0,0.55)',
                                     border: '1px solid var(--color-border)',
                                     backdropFilter: 'blur(4px)',
@@ -2642,7 +2642,7 @@ const TrackedOverviewView = ({
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'flex-end',
-                                gap: 10,
+                                gap: space[5],
                                 width: '100%',
                                 margin: 0,
                                 padding: '8px 12px',
@@ -2767,7 +2767,7 @@ const TrackedOverviewView = ({
                                 <div style={{
                                     display: 'grid',
                                     gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
-                                    gap: 10,
+                                    gap: space[5],
                                     minWidth: 0,
                                 }}>
                                     {cards}
@@ -2789,7 +2789,7 @@ const TrackedOverviewView = ({
                 </div>
             )}
 
-            <div style={{ background: 'var(--color-bg-sub-header)', borderRadius: '12px', border: '1px solid var(--color-border)', overflow: 'hidden' }}>
+            <div style={{ background: 'var(--color-bg-sub-header)', borderRadius: radius.xl, border: '1px solid var(--color-border)', overflow: 'hidden' }}>
                 <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--color-border)', background: 'var(--color-bg-table-header)' }}>
                     <h4 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: fs.bodyLg }}>{t('statistics.overview.performanceChartTitle')}</h4>
                 </div>
@@ -2965,7 +2965,7 @@ function MapSelectChip({ mapName, selected, onSelect }: { mapName: string; selec
             aria-pressed={selected}
             onClick={onSelect}
             style={{
-                minWidth: '140px', height: '80px', borderRadius: '8px', padding: 0, flexShrink: 0,
+                minWidth: '140px', height: '80px', borderRadius: radius.md, padding: 0, flexShrink: 0,
                 border: selected ? '2px solid var(--color-accent)' : '2px solid var(--color-border-light)',
                 backgroundImage: `linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.8)), url(${bg})`,
                 backgroundSize: 'cover', backgroundPosition: 'center',
@@ -3005,7 +3005,7 @@ const MapsView = ({ data, profileUid, profileName }: { data: MatchHistory[]; pro
 
     return (
         <div style={{ animation: STATS_VIEW_ANIMATION }}>
-            <div className="stats-subtab-scroll" style={{ display: 'flex', gap: '10px', overflowX: 'auto', padding: '2px 2px 12px', marginBottom: '12px' }}>
+            <div className="stats-subtab-scroll" style={{ display: 'flex', gap: space[5], overflowX: 'auto', padding: '2px 2px 12px', marginBottom: '12px' }}>
                 {TARGET_MAPS.map(mapName => (
                     <MapSelectChip
                         key={mapName}
@@ -3606,7 +3606,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                 display: 'flex',
                 alignItems: 'flex-end',
                 justifyContent: 'center',
-                gap: legends.length === 1 ? 0 : 8,
+                gap: legends.length === 1 ? 0 : space[4],
                 height: '88px',
                 width: '100%',
                 padding: '0 6px',
@@ -3695,7 +3695,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
     };
 
     const disclaimer = (
-        <div style={{ marginBottom: '20px', padding: '10px 14px', borderRadius: '8px', background: STATS_SUBTLE_TILE_BG, border: '1px solid var(--color-border)', fontSize: fs.bodySm, color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
+        <div style={{ marginBottom: '20px', padding: '10px 14px', borderRadius: radius.md, background: STATS_SUBTLE_TILE_BG, border: '1px solid var(--color-border)', fontSize: fs.bodySm, color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
             {t('statistics.teammates.statsDisclaimer')}
         </div>
     );
@@ -3714,7 +3714,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
         <div style={{ animation: STATS_VIEW_ANIMATION }}>
             <style>{MARQUEE_OVERFLOW_KEYFRAMES}</style>
             {disclaimer}
-            <div style={{ display: 'grid', gridTemplateColumns: compact ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', gap: '20px', marginBottom: '24px', alignItems: 'stretch' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: compact ? 'minmax(0, 1fr)' : 'repeat(3, minmax(0, 1fr))', gap: space[8], marginBottom: '24px', alignItems: 'stretch' }}>
                 {top3.map((tm, i) => {
                     const showDelta = tm.games >= MIN_GAMES_FOR_TEAMMATE_DELTA;
                     const tmWinRate = parseFloat(tm.winRate);
@@ -3722,7 +3722,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                     return (
                     <div key={tm.id} style={{
                         background: i === 0 ? `linear-gradient(135deg, var(--color-warning-hover) 0%, var(--color-bg-card) 100%)` : 'var(--color-bg-card)',
-                        borderRadius: '12px', border: `1px solid ${i === 0 ? 'var(--color-warning)' : 'var(--color-border)'}`,
+                        borderRadius: radius.xl, border: `1px solid ${i === 0 ? 'var(--color-warning)' : 'var(--color-border)'}`,
                         padding: '20px', position: 'relative', minWidth: 0, overflow: 'hidden',
                         boxShadow: i === 0 ? '0 0 15px rgba(230, 126, 34, 0.3)' : 'none'
                     }}>
@@ -3742,14 +3742,14 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                         <div style={{ fontSize: fs.caption, color: 'var(--color-text-primary)', textAlign: 'center', marginBottom: '6px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
                             {t('statistics.teammates.teammatePicks')}
                         </div>
-                        <div style={{ height: '88px', background: 'color-mix(in srgb, var(--color-bg-deep) 70%, transparent)', borderRadius: '8px', marginBottom: '14px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden' }}>
+                        <div style={{ height: '88px', background: 'color-mix(in srgb, var(--color-bg-deep) 70%, transparent)', borderRadius: radius.md, marginBottom: '14px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden' }}>
                             {renderLegendPodium(tm.topLegends)}
                         </div>
                         <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '12px', marginBottom: '10px' }}>
                             <div style={{ fontSize: fs.label, fontWeight: 'bold', color: 'var(--color-text-primary)', marginBottom: '10px' }}>
                                 {t('statistics.teammates.myStatsWhenTogether')}
                             </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: '4px', fontSize: fs.bodySm }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: space[2], fontSize: fs.bodySm }}>
                             {renderStatCell(t('statistics.teammates.matches'), tm.games)}
                             {renderStatCell(t('statistics.teammates.kd'), tm.kd, {
                                 valueStyle: { color: getKdColor(tm.kd) },
@@ -3890,7 +3890,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                                 <tr key={tm.id} className="stats-table-row" style={{ borderBottom: '1px solid var(--color-bg-card-hover)' }}>
                                     <td style={{ padding: '12px 20px', textAlign: 'center', color: 'var(--color-text-faint)', fontWeight: 'bold' }}>{i + 1}</td>
                                     <td style={{ padding: '12px 20px', maxWidth: '200px' }} title={tm.uid ?? undefined}>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', minWidth: 0 }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: space[6], minWidth: 0 }}>
                                             {renderAvatar(tm.legend, 32)}
                                             <div style={{ minWidth: 0, flex: 1 }}>
                                                 <div style={{ height: '18px' }}>
@@ -4150,7 +4150,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
     const renderContent = () => {
         if (statsLoading) {
             return (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', color: 'var(--color-text-muted)', gap: '12px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', color: 'var(--color-text-muted)', gap: space[6] }}>
                     <FaSync className="spin-animation" size={22} />
                     <span style={{ fontSize: fs.body, fontWeight: 'bold' }}>{t('statistics.loadingServerStats', { defaultValue: 'Loading season statistics…' })}</span>
                 </div>
@@ -4159,7 +4159,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
 
         if (statsHistory.length === 0) {
             return (
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', color: 'var(--color-text-faint)', gap: '8px', border: '2px dashed var(--color-border)', borderRadius: '10px' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', color: 'var(--color-text-faint)', gap: space[4], border: '2px dashed var(--color-border)', borderRadius: radius.lg }}>
                     <FaInfoCircle size={18} />
                     <span style={{ fontSize: fs.body }}>{t('statistics.noServerStats', { defaultValue: 'No ranked statistics for this season yet.' })}</span>
                 </div>
@@ -4273,8 +4273,8 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                     flexWrap: 'wrap',
                     alignItems: isModeControlled ? 'flex-end' : 'center',
                     justifyContent: overviewOnly ? 'flex-end' : 'space-between',
-                    rowGap: '10px',
-                    columnGap: '12px',
+                    rowGap: space[5],
+                    columnGap: space[6],
                     marginBottom: isModeControlled ? '16px' : '25px',
                     borderBottom: isModeControlled ? '1px solid var(--color-border)' : '2px solid var(--color-border)',
                     paddingBottom: isModeControlled ? 0 : '15px',
@@ -4326,7 +4326,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                                     borderRadius: 0,
                                     fontSize: fs.body,
                                     fontWeight: 'bold', cursor: 'pointer', transition: '0.2s',
-                                    display: 'inline-flex', alignItems: 'center', gap: '6px',
+                                    display: 'inline-flex', alignItems: 'center', gap: space[3],
                                     outline: 'none', boxShadow: 'none',
                                     flexShrink: 0,
                                     whiteSpace: 'nowrap',
@@ -4334,9 +4334,9 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                                     padding: '8px 16px',
                                     background: isActive ? 'var(--color-accent)' : 'transparent',
                                     color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
-                                    border: 'none', borderRadius: '4px',
+                                    border: 'none', borderRadius: radius.xs,
                                     fontWeight: 'bold', cursor: 'pointer', transition: '0.2s',
-                                    display: 'inline-flex', alignItems: 'center', gap: '6px',
+                                    display: 'inline-flex', alignItems: 'center', gap: space[3],
                                     outline: 'none', boxShadow: 'none',
                                     flexShrink: 0,
                                     whiteSpace: 'nowrap',
@@ -4353,8 +4353,8 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                 )}
 
                 {!isModeControlled && (
-                <div style={{ display: 'flex', gap: '10px', alignItems: 'center', flex: '0 0 auto', marginLeft: overviewOnly ? 0 : 'auto' }}>
-                    <div style={{ display: 'flex', gap: '5px', background: 'var(--color-bg-deep)', padding: '4px', borderRadius: '6px', flexShrink: 0 }}>
+                <div style={{ display: 'flex', gap: space[5], alignItems: 'center', flex: '0 0 auto', marginLeft: overviewOnly ? 0 : 'auto' }}>
+                    <div style={{ display: 'flex', gap: '5px', background: 'var(--color-bg-deep)', padding: '4px', borderRadius: radius.sm, flexShrink: 0 }}>
                         {(['ALL', 'RANKED', 'TRIO', 'DUO'] as const).map(mode => (
                             <button
                                 key={mode}
@@ -4363,7 +4363,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                                 onClick={() => setSelectedMode(mode)}
                                 style={{
                                     padding: '6px 12px', fontSize: fs.label, fontWeight: 'bold',
-                                    border: 'none', borderRadius: '4px', cursor: 'pointer',
+                                    border: 'none', borderRadius: radius.xs, cursor: 'pointer',
                                     background: selectedMode === mode ? 'var(--color-bg-card-hover)' : 'transparent',
                                     color: selectedMode === mode ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
                                     display: 'flex',
