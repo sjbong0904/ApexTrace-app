@@ -14,7 +14,7 @@ import ProfileTagIcon from './ProfileTagIcon';
 import ProfileRecordView from './ProfileRecordView';
 import { hasAccountRecord } from '../utils/accountRecord';
 import { useAccountStats } from '../hooks/useAccountStats';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 interface UserData {
     uid: string | null;
@@ -491,7 +491,7 @@ const Sidebar: React.FC<SidebarProps> = ({
 
                 {showFavoritePin && (
                 <div style={{ position: 'absolute', top: dense ? 8 : 15, width: '100%', padding: dense ? '0 10px' : '0 20px', display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', left: 0, boxSizing: 'border-box', zIndex: 10, overflow: 'hidden', maxWidth: '100%' }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: space[2] }}>
                         <button
                             onClick={onTogglePin}
                             title={isPinned ? t('controls.unpin') : t('controls.pin')}
@@ -546,21 +546,21 @@ const Sidebar: React.FC<SidebarProps> = ({
                     )}
                 </div>
 
-                <div style={{ fontSize: dense ? fs.label : fs.body, color: 'var(--color-text-muted)', marginBottom: hasXp || canShowRecord ? (dense ? 6 : 8) : (dense ? 8 : 15), background: 'var(--color-bg-card)', padding: '2px 10px', borderRadius: '12px' }}>
+                <div style={{ fontSize: dense ? fs.label : fs.body, color: 'var(--color-text-muted)', marginBottom: hasXp || canShowRecord ? (dense ? 6 : 8) : (dense ? 8 : 15), background: 'var(--color-bg-card)', padding: '2px 10px', borderRadius: radius.xl }}>
                     {t('favorites.level')} {totalLevel}
                 </div>
 
                 {(hasXp || canShowRecord) && (
                     <div
-                        style={{ width: '100%', marginBottom: dense ? 8 : 15, display: 'flex', flexDirection: 'column', gap: 4 }}
+                        style={{ width: '100%', marginBottom: dense ? 8 : 15, display: 'flex', flexDirection: 'column', gap: space[2] }}
                     >
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, minWidth: 0 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space[4], minWidth: 0 }}>
                             {canShowRecord ? (
                                 <div
                                     role="tablist"
                                     aria-label={t('profileRecord.switchLabel', { defaultValue: 'Profile card view' })}
                                     style={{
-                                        display: 'inline-flex', padding: 2, gap: 2, borderRadius: 999, flexShrink: 0,
+                                        display: 'inline-flex', padding: 2, gap: space[1], borderRadius: radius.full, flexShrink: 0,
                                         background: 'var(--color-bg-deep)', border: '1px solid var(--color-border)',
                                     }}
                                 >
@@ -575,7 +575,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                                 onMouseDown={(e) => e.preventDefault()}
                                                 onClick={() => chooseCardView(v)}
                                                 style={{
-                                                    padding: dense ? '1px 7px' : '2px 9px', borderRadius: 999, border: 'none', cursor: 'pointer',
+                                                    padding: dense ? '1px 7px' : '2px 9px', borderRadius: radius.full, border: 'none', cursor: 'pointer',
                                                     fontSize: dense ? fs.captionSm : fs.caption, fontWeight: 700, lineHeight: 1.3, whiteSpace: 'nowrap',
                                                     background: active ? 'var(--color-accent)' : 'transparent',
                                                     color: active ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
@@ -603,7 +603,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             aria-valuemin={0}
                             aria-valuemax={user.neededXp!}
                             aria-valuenow={user.currentXp!}
-                            style={{ height: dense ? 3 : 4, borderRadius: 999, background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', overflow: 'hidden', boxSizing: 'content-box' }}
+                            style={{ height: dense ? 3 : 4, borderRadius: radius.full, background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', overflow: 'hidden', boxSizing: 'content-box' }}
                         >
                             <div style={{ width: `${xpPct}%`, height: '100%', background: 'var(--color-accent, var(--color-warning))', transition: 'width 0.4s ease' }} />
                         </div>
@@ -627,7 +627,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     style={{ ...swapLayerStyle(cardView === 'PROFILE'), display: 'flex', flexDirection: 'column', alignItems: 'center' }}
                 >
 
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: dense ? 6 : 10, marginBottom: rankMarginBottom, background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', padding: dense ? '6px 10px' : '8px 15px', borderRadius: '8px', width: '100%', boxSizing: 'border-box' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: dense ? space[3] : space[5], marginBottom: rankMarginBottom, background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', padding: dense ? '6px 10px' : '8px 15px', borderRadius: radius.md, width: '100%', boxSizing: 'border-box' }}>
                     <img src={rankIcon} alt="Rank" style={{ width: rankIconSize, height: rankIconSize, objectFit: 'contain' }} />
                     <div style={{ textAlign: 'left', minWidth: 0 }}>
                         <div style={{ fontSize: dense ? fs.bodySm : fs.titleSm, fontWeight: 'bold', color: 'var(--color-text-secondary)', lineHeight: '1.2', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -640,7 +640,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                 </div>
 
                 {playerTags.length > 0 && (
-                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '6px', width: '100%' }}>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: space[3], width: '100%' }}>
                         {playerTags.map((tag, idx) => {
                             const isWeaponGod = tag.weaponTier === 'god';
                             const isWeaponMaster = tag.weaponTier === 'master';
@@ -676,7 +676,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                             : isWeaponUser
                                                 ? 'transparent'
                                                 : tag.bgGradient ?? `${tag.color}22`,
-                                    padding: '4px 10px', borderRadius: '6px',
+                                    padding: '4px 10px', borderRadius: radius.sm,
                                     border: tag.isRole || isWeaponUser || isWeaponGod
                                         ? `1px solid ${accent}`
                                         : useGradientBg

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CloseAction } from '../utils/closePreference';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 const ADS_COVER_EVENT = 'apex-ads-cover';
 
@@ -25,9 +25,9 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
 
     const optionStyle = (selected: boolean): React.CSSProperties => ({
         display: 'flex',
-        gap: '12px',
+        gap: space[6],
         padding: '12px 14px',
-        borderRadius: '8px',
+        borderRadius: radius.md,
         border: `1px solid ${selected ? 'var(--color-warning)' : 'var(--color-border)'}`,
         background: selected ? 'color-mix(in srgb, var(--color-warning) 10%, var(--color-bg-card))' : 'var(--color-bg-card)',
         cursor: 'pointer',
@@ -57,7 +57,7 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
                 style={{
                     width: 'min(440px, calc(100vw - 32px))',
                     background: 'var(--color-bg-sub-header)',
-                    borderRadius: '12px',
+                    borderRadius: radius.xl,
                     border: '1px solid var(--color-border-light)',
                     boxShadow: '0 16px 40px rgba(0,0,0,0.55)',
                     display: 'flex',
@@ -73,7 +73,7 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
                     </p>
                 </div>
 
-                <div style={{ padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+                <div style={{ padding: '18px 22px', display: 'flex', flexDirection: 'column', gap: space[5] }}>
                     <label style={optionStyle(action === 'hide')}>
                         <input
                             type="radio"
@@ -114,7 +114,7 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
                         style={{
                             display: 'flex',
                             alignItems: 'center',
-                            gap: '8px',
+                            gap: space[4],
                             marginTop: '4px',
                             color: 'var(--color-text-dim)',
                             fontSize: fs.bodySm,
@@ -136,7 +136,7 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
                     style={{
                         display: 'flex',
                         justifyContent: 'flex-end',
-                        gap: '10px',
+                        gap: space[5],
                         padding: '0 22px 20px',
                     }}
                 >

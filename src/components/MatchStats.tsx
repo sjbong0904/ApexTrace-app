@@ -4,7 +4,7 @@ import { formatNumber } from '../utils/formatNumber';
 import type { Match } from '../types';
 import { FaInfoCircle } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import { c, fs } from '../theme';
+import { c, fs, space, radius } from '../theme';
 import { getBestWeapon } from '../utils/weaponMatchStats';
 import { getWeaponDisplayName, getWeaponSilhouetteScale, getWeaponSilhouetteUrl, getWeaponCardBackground, WHITE_SILHOUETTE_FILTER, PROFILE_IMAGE_BASE, WEAPON_CARD_TEXT_WIDTH } from '../utils/weaponTheme';
 import { COMPARISON_MIN_SAMPLE, type RecentComparison } from '../utils/matchComparison';
@@ -81,7 +81,7 @@ const AutoResizingText = ({ text, baseSize = 16, color = 'var(--color-text-prima
 const boxStyle: React.CSSProperties = {
     background: 'var(--color-bg-card)',
     padding: '6px 10px',
-    borderRadius: '8px',
+    borderRadius: radius.md,
     border: '1px solid var(--color-border)',
     display: 'flex',
     flexDirection: 'column',
@@ -159,7 +159,7 @@ const MarqueeLabel = ({ children, style }: MarqueeLabelProps) => {
 const valContainerStyle: React.CSSProperties = {
     display: 'flex',
     alignItems: 'baseline',
-    gap: '4px',
+    gap: space[2],
     width: '100%',
     overflow: 'hidden'
 };
@@ -302,7 +302,7 @@ const TeammateSlot = ({ teammate, hovered, onClick, onHover }: TeammateSlotProps
                         height: '72%',
                         maxHeight: 52,
                         aspectRatio: '1',
-                        borderRadius: 8,
+                        borderRadius: radius.md,
                         objectFit: 'cover',
                         objectPosition: 'center top',
                         WebkitMaskImage: 'linear-gradient(to left, #000 65%, transparent)',
@@ -404,11 +404,11 @@ const MatchComparisonCard = ({ comparison }: { comparison?: RecentComparison | n
     const head = { fontSize: fs.captionSm, color: 'var(--color-text-muted)', textAlign: 'right' as const, textTransform: 'uppercase' as const, letterSpacing: '0.4px' };
 
     return (
-        <div style={{ ...boxStyle, gridColumn: '1 / -1', padding: '10px 12px 16px', gap: 6 }}>
+        <div style={{ ...boxStyle, gridColumn: '1 / -1', padding: '10px 12px 16px', gap: space[3] }}>
             <span style={{ ...labelStyle, marginBottom: 0 }}>
                 {t('match.vsRecent', { count: comparison.sampleSize, defaultValue: 'vs your last {{count}} games' })}
             </span>
-            <div style={{ display: 'grid', gridTemplateColumns: COLS, alignItems: 'end', gap: 10, width: '100%' }}>
+            <div style={{ display: 'grid', gridTemplateColumns: COLS, alignItems: 'end', gap: space[5], width: '100%' }}>
                 <span />
                 <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: fs.captionSm, color: 'var(--color-text-faint)' }}>
                     <span>{t('match.vsRecentLow', { defaultValue: 'Worst' })}</span>
@@ -428,7 +428,7 @@ const MatchComparisonCard = ({ comparison }: { comparison?: RecentComparison | n
                     const color = neutral ? 'var(--color-text-muted)' : better ? 'var(--color-rank-top5)' : 'var(--color-danger)';
                     const half = Math.max(neutral ? 0 : 3, Math.abs(r) * 50);
                     return (
-                        <div key={row.key} style={{ display: 'grid', gridTemplateColumns: COLS, alignItems: 'center', gap: 10, fontVariantNumeric: 'tabular-nums' }}>
+                        <div key={row.key} style={{ display: 'grid', gridTemplateColumns: COLS, alignItems: 'center', gap: space[5], fontVariantNumeric: 'tabular-nums' }}>
                             <span style={{ fontSize: fs.caption, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.label}</span>
                             <div style={{ position: 'relative', minWidth: 0 }}>
                             <div style={{ position: 'relative', height: 10, borderRadius: 5, background: 'var(--color-bg-sub-header)', border: '1px solid var(--color-border)' }}>
@@ -596,7 +596,7 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
                 gridTemplateRows: 'minmax(64px, 1fr) minmax(64px, 1fr) auto',
-                gap: '12px',
+                gap: space[6],
                 flex: 1,
                 minHeight: 0
             }}>
@@ -653,7 +653,7 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                             right: '8px',
                             background: 'var(--color-bg-card)',
                             border: `1px solid var(--color-border-light)`,
-                            borderRadius: '4px',
+                            borderRadius: radius.xs,
                             padding: '6px 10px',
                             zIndex: 100,
                             boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
@@ -696,7 +696,7 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
                 gridTemplateRows: 'repeat(5, 1fr)',
-                gap: '12px',
+                gap: space[6],
                 flex: 1,
                 minHeight: 0
             }}>
@@ -719,7 +719,7 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                 display: 'grid',
                 gridTemplateColumns: '1fr 1fr',
                 gridTemplateRows: 'repeat(5, 1fr)',
-                gap: '12px',
+                gap: space[6],
                 flex: 1,
                 minHeight: 0
             }}>
@@ -776,7 +776,7 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                             right: '8px',
                             background: 'var(--color-bg-card)',
                             border: `1px solid var(--color-border-light)`,
-                            borderRadius: '4px',
+                            borderRadius: radius.xs,
                             padding: '6px 10px',
                             zIndex: 100,
                             boxShadow: '0 4px 12px rgba(0,0,0,0.5)',
@@ -824,7 +824,7 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                         <FaInfoCircle size={12} />
                     </div>
                     {showTooltip2 && (
-                        <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', top: '28px', right: '20px', background: 'var(--color-bg-card)', border: `1px solid var(--color-text-faint)`, borderRadius: '4px', padding: '4px 8px', zIndex: 100, boxShadow: '0 4px 6px rgba(0,0,0,0.5)', pointerEvents: 'none', whiteSpace: 'nowrap' }}>
+                        <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', top: '28px', right: '20px', background: 'var(--color-bg-card)', border: `1px solid var(--color-text-faint)`, borderRadius: radius.xs, padding: '4px 8px', zIndex: 100, boxShadow: '0 4px 6px rgba(0,0,0,0.5)', pointerEvents: 'none', whiteSpace: 'nowrap' }}>
                             <span style={{ fontSize: fs.label, color: 'var(--color-text-secondary)' }}>
                                 {t('matchStats.knockToKillTooltip1')}
                             </span>

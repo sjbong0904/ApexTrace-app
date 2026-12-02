@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import AppSelect from './AppSelect';
 import type { SeasonBoundary } from '../utils/seasons';
 import { findSeasonGroup, groupSeasons, splitNumberOf } from '../utils/seasonGroups';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 interface SeasonPickerProps {
     seasons: SeasonBoundary[];
@@ -45,7 +45,7 @@ const SeasonPicker = ({ seasons, selectedSeasonId, wholeSeason, onChange, compac
 
     const pill = (active: boolean, disabled: boolean): React.CSSProperties => ({
         padding: compact ? '6px 10px' : '6px 12px', fontSize: fs.label, fontWeight: 'bold',
-        border: 'none', borderRadius: 4, cursor: disabled ? 'not-allowed' : 'pointer',
+        border: 'none', borderRadius: radius.xs, cursor: disabled ? 'not-allowed' : 'pointer',
         background: active ? 'var(--color-bg-card-hover)' : 'transparent',
         color: active ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
         opacity: disabled ? 0.35 : 1,
@@ -53,7 +53,7 @@ const SeasonPicker = ({ seasons, selectedSeasonId, wholeSeason, onChange, compac
     });
 
     return (
-        <div style={{ display: 'flex', alignItems: 'center', gap: compact ? 8 : 10, flexShrink: 0, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: compact ? space[4] : space[5], flexShrink: 0, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             <AppSelect
                 sizeVariant="md"
                 value={group?.key ?? ''}
@@ -67,7 +67,7 @@ const SeasonPicker = ({ seasons, selectedSeasonId, wholeSeason, onChange, compac
                     <option key={g.key} value={g.key}>{seasonLabel(g)}</option>
                 ))}
             </AppSelect>
-            <div role="group" aria-label={t('seasonPicker.splitGroup', { defaultValue: 'Split' })} style={{ display: 'flex', gap: 5, background: 'var(--color-bg-deep)', padding: 4, borderRadius: 6, flexShrink: 0 }}>
+            <div role="group" aria-label={t('seasonPicker.splitGroup', { defaultValue: 'Split' })} style={{ display: 'flex', gap: 5, background: 'var(--color-bg-deep)', padding: 4, borderRadius: radius.sm, flexShrink: 0 }}>
                 {slots.map(({ number, split }) => {
                     const disabled = !split;
                     const active = !disabled && !wholeActive && split.id === selectedSeasonId;

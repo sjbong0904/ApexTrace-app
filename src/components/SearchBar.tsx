@@ -4,7 +4,7 @@ import { FaSearch, FaSync, FaTimes } from 'react-icons/fa';
 import { formatFullRankName, getRankTierColor } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import type { RecentSearchProfile } from '../utils/recentSearches';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 const LEGEND_IMG = (legend: string) =>
     `/images/${(legend || 'unknown').toLowerCase()}.png`;
@@ -71,7 +71,7 @@ const SearchBar = memo(({
                     display: 'flex',
                     alignItems: 'center',
                     background: 'var(--color-bg-card)',
-                    borderRadius: '6px',
+                    borderRadius: radius.sm,
                     border: '1px solid var(--color-border-light)',
                     padding: '0 10px',
                     height: '40px',
@@ -123,7 +123,7 @@ const SearchBar = memo(({
                         zIndex: 40,
                         background: 'var(--color-bg-sub-header)',
                         border: '1px solid var(--color-border-light)',
-                        borderRadius: 10,
+                        borderRadius: radius.lg,
                         boxShadow: '0 12px 28px rgba(0,0,0,0.45)',
                         overflow: 'hidden',
                     }}
@@ -186,9 +186,9 @@ const SearchBar = memo(({
                                         style={{
                                             display: 'flex',
                                             alignItems: 'center',
-                                            gap: 10,
+                                            gap: space[5],
                                             padding: '8px 8px',
-                                            borderRadius: 8,
+                                            borderRadius: radius.md,
                                             cursor: 'pointer',
                                             background: hovered ? 'var(--color-bg-card-hover)' : 'transparent',
                                             transition: 'background 0.15s',
@@ -237,7 +237,7 @@ const SearchBar = memo(({
                                                     color: 'var(--color-text-muted)',
                                                     marginTop: 2,
                                                     display: 'flex',
-                                                    gap: 6,
+                                                    gap: space[3],
                                                     minWidth: 0,
                                                 }}
                                             >

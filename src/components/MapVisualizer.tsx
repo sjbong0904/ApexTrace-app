@@ -8,7 +8,7 @@ import type { Match } from '../types';
 import { FaExpand, FaCompress, FaRegCircle, FaPlay, FaPause, FaHistory, FaCrown, FaSync } from 'react-icons/fa';
 import { PREMIUM_STATE_EVENT, consumeFreeReplay, getFreeReplayState, openPremiumDialog, type FreeReplayState } from '../utils/premium';
 import { useTranslation } from 'react-i18next';
-import { fs, useTheme } from '../theme';
+import { fs, useTheme, space, radius } from '../theme';
 import { REPLAY_PLAYED_EVENT } from '../utils/demoMode';
 
 const PATH_COLORS = [
@@ -772,12 +772,12 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                 <button onClick={() => handleZoom('out')} className="apex-btn zoom-btn" title="Zoom Out">-</button>
             </div>
 
-            <div style={{ position: 'absolute', bottom: '10px', left: '10px', color: 'rgba(255,255,255,0.7)', fontSize: fs.caption, background: 'rgba(0,0,0,0.5)', padding: '2px 6px', borderRadius: '4px', pointerEvents: 'none' }}>
+            <div style={{ position: 'absolute', bottom: '10px', left: '10px', color: 'rgba(255,255,255,0.7)', fontSize: fs.caption, background: 'rgba(0,0,0,0.5)', padding: '2px 6px', borderRadius: radius.xs, pointerEvents: 'none' }}>
                 x{scale.toFixed(1)}
             </div>
 
             {isMapLoading && (
-                <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, color: 'rgba(255,255,255,0.75)', fontSize: fs.label, background: 'var(--color-bg-deep)', pointerEvents: 'none', zIndex: 50 }}>
+                <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: space[4], color: 'rgba(255,255,255,0.75)', fontSize: fs.label, background: 'var(--color-bg-deep)', pointerEvents: 'none', zIndex: 50 }}>
                     <FaSync className="spin-animation" size={16} />
                     {t('map.loading', { defaultValue: 'Loading map…' })}
                 </div>
@@ -794,13 +794,13 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                         transform: 'translateX(-50%)',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '10px',
+                        gap: space[5],
                         padding: '6px 8px 6px 6px',
                         background: 'rgba(0,0,0,0.72)',
                         border: seekNudge ? '1px solid var(--color-rank-first)' : '1px solid rgba(255,255,255,0.12)',
                         boxShadow: seekNudge ? '0 0 0 3px color-mix(in srgb, var(--color-rank-first) 35%, transparent)' : 'none',
                         transition: 'box-shadow 0.2s, border-color 0.2s',
-                        borderRadius: '8px',
+                        borderRadius: radius.md,
                         color: 'rgba(255,255,255,0.9)',
                         fontSize: fs.label,
                         fontWeight: 600,
@@ -825,7 +825,7 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                                     }
                                     setIsPlaying(true);
                                 }}
-                                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 26, padding: '0 10px', border: 'none', borderRadius: 6, background: 'var(--color-rank-first)', color: '#1a1408', fontSize: fs.label, fontWeight: 900, cursor: 'pointer' }}
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: space[3], height: 26, padding: '0 10px', border: 'none', borderRadius: radius.sm, background: 'var(--color-rank-first)', color: '#1a1408', fontSize: fs.label, fontWeight: 900, cursor: 'pointer' }}
                             >
                                 <FaPlay size={9} /> {t('map.replayFreeCta', { defaultValue: 'Watch replay' })}
                             </button>
@@ -841,7 +841,7 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                             <button
                                 type="button"
                                 onClick={(e) => { e.stopPropagation(); openPremiumDialog('replay'); }}
-                                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 26, padding: '0 10px', border: '1px solid var(--color-rank-first)', borderRadius: 6, background: 'transparent', color: 'var(--color-rank-first)', fontSize: fs.label, fontWeight: 800, cursor: 'pointer' }}
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: space[3], height: 26, padding: '0 10px', border: '1px solid var(--color-rank-first)', borderRadius: radius.sm, background: 'transparent', color: 'var(--color-rank-first)', fontSize: fs.label, fontWeight: 800, cursor: 'pointer' }}
                             >
                                 <FaCrown size={10} /> {t('map.replayUnlimited', { defaultValue: 'Unlimited with Premium' })}
                             </button>
@@ -863,10 +863,10 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                         width: isFullscreen ? 'min(560px, calc(100% - 140px))' : 'min(440px, calc(100% - 110px))',
                         display: 'flex',
                         alignItems: 'center',
-                        gap: '6px',
+                        gap: space[3],
                         padding: '4px 8px',
                         background: 'rgba(0,0,0,0.6)',
-                        borderRadius: '6px',
+                        borderRadius: radius.sm,
                         zIndex: 100,
                     }}
                 >

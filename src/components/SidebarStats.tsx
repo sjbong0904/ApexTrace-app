@@ -15,7 +15,7 @@ import {
 } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import { RP_RANGES, rpChartSlots, showRpDots, sliceRpRange, type RpRange } from '../utils/rpRange';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 interface SidebarStatsProps {
     history: MatchHistory[];
@@ -57,9 +57,9 @@ const SummaryStat = ({ label, value, color = 'var(--color-text-primary)', dense 
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'space-between',
-        gap: 8,
+        gap: space[4],
         padding: dense ? '4px 8px' : '6px 10px',
-        borderRadius: 8,
+        borderRadius: radius.md,
         border: '1px solid var(--color-border)',
         background: 'rgba(255,255,255,0.03)',
         boxSizing: 'border-box',
@@ -134,12 +134,12 @@ const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boole
 
     return (
         <div style={{ flex: 1, minHeight: dense ? 84 : 100, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, marginBottom: 4, flexShrink: 0 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: space[4], marginBottom: 4, flexShrink: 0 }}>
                 <span style={{ fontSize: fs.caption, fontWeight: 600, color: 'var(--color-text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {t('sidebarStats.rpTrendTitle', { count: games.length, defaultValue: 'RP · last {{count}} ranked' })}
                 </span>
                 {latest ? (
-                    <span style={{ display: 'inline-flex', gap: 6, alignItems: 'baseline', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+                    <span style={{ display: 'inline-flex', gap: space[3], alignItems: 'baseline', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
                         <span style={{ fontSize: fs.label, fontWeight: 'bold', color: colors[colors.length - 1] }}>
                             {formatNumber(latest.rp)} RP
                         </span>
@@ -155,7 +155,7 @@ const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boole
                 <div style={{
                     flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: fs.label, color: 'var(--color-text-faint)',
-                    border: '1px dashed var(--color-border)', borderRadius: 8,
+                    border: '1px dashed var(--color-border)', borderRadius: radius.md,
                 }}>
                     {t('sidebarStats.rpNoRanked', { defaultValue: 'No ranked games with RP yet' })}
                 </div>
@@ -165,7 +165,7 @@ const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boole
                     minHeight: 0,
                     // Right gutter holds the RP axis labels.
                     padding: '10px 40px 10px 6px',
-                    borderRadius: 8,
+                    borderRadius: radius.md,
                     border: '1px solid var(--color-border)',
                     background: 'rgba(255,255,255,0.02)',
                     boxSizing: 'border-box',
@@ -260,7 +260,7 @@ const PlacementBlocks = ({ games, dense }: { games: MatchHistory[]; dense: boole
             display: 'grid',
             gridTemplateColumns: `repeat(${BLOCKS_PER_ROW}, minmax(0, 1fr))`,
             gridTemplateRows: 'repeat(2, minmax(0, 1fr))',
-            gap: dense ? 3 : 4,
+            gap: dense ? 3 : space[2],
             minWidth: 0,
             height: '100%',
         }}>
@@ -268,7 +268,7 @@ const PlacementBlocks = ({ games, dense }: { games: MatchHistory[]; dense: boole
                 if (!m) {
                     return (
                         <div key={`empty-${i}`} style={{
-                            borderRadius: 6,
+                            borderRadius: radius.sm,
                             border: '1px dashed var(--color-border)',
                             minHeight: dense ? 24 : 28,
                         }} />
@@ -293,7 +293,7 @@ const PlacementBlocks = ({ games, dense }: { games: MatchHistory[]; dense: boole
                             justifyContent: 'center',
                             minHeight: dense ? 24 : 28,
                             minWidth: 0,
-                            borderRadius: 6,
+                            borderRadius: radius.sm,
                             border: `1px solid color-mix(in srgb, ${color} ${isWin ? 70 : 35}%, transparent)`,
                             background: `color-mix(in srgb, ${color} ${isWin ? 28 : 12}%, transparent)`,
                             color,
@@ -396,7 +396,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: 6,
+                gap: space[3],
                 flexShrink: 0,
                 minWidth: 0,
             }}>
@@ -413,7 +413,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                     {title}
                 </div>
                 {allRpGames.length > 0 ? (
-                    <div role="group" aria-label="RP" style={{ display: 'flex', gap: 2, background: 'var(--color-bg-deep)', padding: 2, borderRadius: 6, flexShrink: 0 }}>
+                    <div role="group" aria-label="RP" style={{ display: 'flex', gap: space[1], background: 'var(--color-bg-deep)', padding: 2, borderRadius: radius.sm, flexShrink: 0 }}>
                         {RP_RANGES.map((r) => {
                             const active = rpRange === r;
                             return (
@@ -424,7 +424,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                                     aria-pressed={rpRange === r}
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => setRpRange(r)}
-                                    style={{ padding: '2px 8px', fontSize: fs.caption, fontWeight: 'bold', border: 'none', borderRadius: 4, cursor: 'pointer', background: active ? 'var(--color-bg-card-hover)' : 'transparent', color: active ? 'var(--color-text-primary)' : 'var(--color-text-faint)', outline: 'none', boxShadow: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}
+                                    style={{ padding: '2px 8px', fontSize: fs.caption, fontWeight: 'bold', border: 'none', borderRadius: radius.xs, cursor: 'pointer', background: active ? 'var(--color-bg-card-hover)' : 'transparent', color: active ? 'var(--color-text-primary)' : 'var(--color-text-faint)', outline: 'none', boxShadow: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}
                                 >
                                     {r === 'all'
                                         ? (wholeSeason ? t('seasonPicker.wholeSeason', { defaultValue: 'Season' }) : t('seasonPicker.splitGroup', { defaultValue: 'Split' }))
@@ -448,7 +448,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                 minWidth: 0,
             }}>
                 <PlacementBlocks games={recentMatches} dense={dense} />
-                <div style={{ display: 'flex', flexDirection: 'column', gap: dense ? 3 : 4, minWidth: 0 }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: dense ? 3 : space[2], minWidth: 0 }}>
                     {summary ? (
                         <>
                             <SummaryStat dense={dense} label={t('sidebarStats.avgPlacement')} value={`#${summary.avgPlacement}`} color={getAvgPlacementColor(summary.avgPlacement)} />

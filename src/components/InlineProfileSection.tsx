@@ -3,7 +3,7 @@ import type { Match } from '../types';
 import type { MatchHistory } from '../utils/match';
 import Sidebar from './Sidebar';
 import SidebarStats from './SidebarStats';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 interface UserData {
     uid: string | null;
@@ -85,8 +85,8 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                     gridTemplateRows: modeTabsSlot
                         ? 'auto auto minmax(0, auto)'
                         : 'auto minmax(0, auto)',
-                    columnGap: 12,
-                    rowGap: compact ? 10 : 12,
+                    columnGap: space[6],
+                    rowGap: compact ? space[5] : space[6],
                     alignItems: 'stretch',
                     width: '100%',
                     minWidth: 0,
@@ -116,7 +116,7 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                     style={{
                         gridColumn: 1,
                         gridRow: cardsRow,
-                        borderRadius: 12,
+                        borderRadius: radius.xl,
                         border: '1px solid var(--color-border)',
                         background: 'var(--color-bg-card)',
                         overflow: 'hidden',
@@ -148,7 +148,7 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                     style={{
                         gridColumn: 2,
                         gridRow: cardsRow,
-                        borderRadius: 12,
+                        borderRadius: radius.xl,
                         border: '1px solid var(--color-border)',
                         background: 'var(--color-bg-card)',
                         overflow: 'hidden',

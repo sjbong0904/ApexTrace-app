@@ -19,7 +19,7 @@ import {
     trimLeadingZeroSnapshots,
     type DailyRankSnapshot,
 } from '../utils/rankSnapshots';
-import { fs, fsPx } from '../theme';
+import { fs, fsPx, space, radius } from '../theme';
 
 interface RankProgressChartProps {
     uid: string;
@@ -186,7 +186,7 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
 
     const cardStyle = {
         background: 'var(--color-bg-sub-header)',
-        borderRadius: '12px',
+        borderRadius: radius.xl,
         border: '1px solid var(--color-border)',
         overflow: 'hidden' as const,
     };
@@ -202,7 +202,7 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'flex-start',
-                gap: '12px',
+                gap: space[6],
                 flexWrap: 'wrap',
             }}>
                 <div>
@@ -214,7 +214,7 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                     </div>
                 </div>
                 {summary && (
-                    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: fs.label }}>
+                    <div style={{ display: 'flex', gap: space[7], flexWrap: 'wrap', fontSize: fs.label }}>
                         <div>
                             <div style={{ color: 'var(--color-text-muted)', marginBottom: '2px' }}>{t('statistics.overview.rankProgressLatest')}</div>
                             <div style={{ fontWeight: 'bold', color: summary.latestTierColor }}>{formatNumber(summary.latestRp)} RP</div>
@@ -304,7 +304,7 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                                             <div style={{
                                                 background: 'var(--color-bg-card)',
                                                 border: '1px solid var(--color-border)',
-                                                borderRadius: '8px',
+                                                borderRadius: radius.md,
                                                 padding: '10px 12px',
                                                 fontSize: fs.bodySm,
                                                 boxShadow: '0 4px 12px rgba(0,0,0,0.35)',

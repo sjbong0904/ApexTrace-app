@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaCrown, FaTimes, FaCheck, FaBell } from 'react-icons/fa';
 import { PREMIUM_DIALOG_EVENT, PREMIUM_STATE_EVENT, isLaunchNotifyOn, setLaunchNotify } from '../utils/premium';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 const ADS_COVER_EVENT = 'apex-ads-cover';
 const GOLD = 'var(--color-rank-first)';
@@ -70,9 +70,9 @@ const PremiumDialog: React.FC = () => {
                 aria-labelledby="premium-dialog-title"
                 style={{ width: 'min(720px, 100%)', maxHeight: '100%', overflowY: 'auto', background: 'var(--color-bg-main)', border: '1px solid var(--color-border-light)', borderRadius: 16, boxShadow: '0 24px 64px rgba(0,0,0,0.6)', color: 'var(--color-text-primary)' }}
             >
-                <div style={{ padding: '22px 24px 14px', display: 'flex', justifyContent: 'space-between', gap: 16 }}>
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 6, minWidth: 0 }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: fs.bodySm, fontWeight: 900, color: GOLD, letterSpacing: '0.06em' }}>
+                <div style={{ padding: '22px 24px 14px', display: 'flex', justifyContent: 'space-between', gap: space[7] }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: space[3], minWidth: 0 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: space[4], fontSize: fs.bodySm, fontWeight: 900, color: GOLD, letterSpacing: '0.06em' }}>
                             <FaCrown size={14} /> APEXTRACE PREMIUM
                         </div>
                         <h2 id="premium-dialog-title" style={{ margin: 0, fontSize: fs.heading, fontWeight: 900 }}>
@@ -87,7 +87,7 @@ const PremiumDialog: React.FC = () => {
                         onClick={() => setOpen(false)}
                         aria-label={t('controls.close', { defaultValue: 'Close' })}
                         className="apex-btn"
-                        style={{ width: 36, height: 36, flexShrink: 0, border: 'none', borderRadius: 8, background: 'transparent', color: 'var(--color-text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                        style={{ width: 36, height: 36, flexShrink: 0, border: 'none', borderRadius: radius.md, background: 'transparent', color: 'var(--color-text-muted)', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
                         <FaTimes size={14} />
                     </button>
@@ -112,18 +112,18 @@ const PremiumDialog: React.FC = () => {
                     </tbody>
                 </table>
 
-                <div style={{ padding: '16px 24px 20px', borderTop: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap' }}>
+                <div style={{ padding: '16px 24px 20px', borderTop: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space[7], flexWrap: 'wrap' }}>
                     <div style={{ fontSize: fs.bodySm, color: 'var(--color-text-muted)', minWidth: 0 }}>
                         {notifyOn
                             ? t('premium.notify.on', { defaultValue: 'You’re on the list — we’ll tell you in the app when Premium launches.' })
                             : t('premium.notify.hint', { defaultValue: 'Premium is coming soon. Get notified in the app when it launches.' })}
                     </div>
-                    <div style={{ display: 'flex', gap: 8 }}>
+                    <div style={{ display: 'flex', gap: space[4] }}>
                         <button
                             type="button"
                             onClick={() => setOpen(false)}
                             className="apex-btn"
-                            style={{ height: 40, padding: '0 16px', border: '1px solid var(--color-border-light)', borderRadius: 10, background: 'transparent', color: 'var(--color-text-dim)', fontWeight: 700, fontSize: fs.body, cursor: 'pointer' }}
+                            style={{ height: 40, padding: '0 16px', border: '1px solid var(--color-border-light)', borderRadius: radius.lg, background: 'transparent', color: 'var(--color-text-dim)', fontWeight: 700, fontSize: fs.body, cursor: 'pointer' }}
                         >
                             {t('premium.compare.later', { defaultValue: 'Later' })}
                         </button>
@@ -155,7 +155,7 @@ export const PremiumNotifyButton: React.FC<{ compact?: boolean }> = ({ compact =
             style={{
                 height: compact ? 36 : 40,
                 padding: compact ? '0 14px' : '0 18px',
-                borderRadius: 10,
+                borderRadius: radius.lg,
                 border: on ? `1px solid ${GOLD}` : 'none',
                 background: on ? 'transparent' : GOLD,
                 color: on ? GOLD : '#1a1408',
@@ -165,7 +165,7 @@ export const PremiumNotifyButton: React.FC<{ compact?: boolean }> = ({ compact =
                 display: 'inline-flex',
                 alignItems: 'center',
                 justifyContent: 'center',
-                gap: 8,
+                gap: space[4],
                 whiteSpace: 'nowrap',
             }}
         >

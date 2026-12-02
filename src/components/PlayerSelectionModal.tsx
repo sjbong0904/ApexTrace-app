@@ -4,7 +4,7 @@ import { formatRelativeTime, formatFullRankName, getPlatformInfo, getRelativeTim
 import { FaWindows, FaXbox, FaPlaystation, FaGamepad } from 'react-icons/fa';
 import { BsNintendoSwitch } from 'react-icons/bs';
 import type { PlayerCandidate } from '../types';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 /** Generic so each caller gets back its own candidate type. */
 interface PlayerSelectionModalProps<T extends PlayerCandidate> {
@@ -34,7 +34,7 @@ const PlayerSelectionModal = <T extends PlayerCandidate>({ candidates, onSelect,
 
     return (
         <div style={{ position: 'fixed', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(0, 0, 0, 0.8)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', backdropFilter: 'blur(3px)' }}>
-            <div style={{ background: 'var(--color-bg-sub-header)', width: '500px', maxHeight: '80vh', borderRadius: '12px', border: '1px solid var(--color-border-light)', display: 'flex', flexDirection: 'column', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
+            <div style={{ background: 'var(--color-bg-sub-header)', width: '500px', maxHeight: '80vh', borderRadius: radius.xl, border: '1px solid var(--color-border-light)', display: 'flex', flexDirection: 'column', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
                 <div style={{ padding: '20px', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
                         <h3 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: fs.titleLg }}>
@@ -77,7 +77,7 @@ const PlayerSelectionModal = <T extends PlayerCandidate>({ candidates, onSelect,
                                     padding: '12px 15px',
                                     background: hoveredIdx === idx ? 'var(--color-bg-card-hover)' : 'var(--color-bg-card)',
                                     marginBottom: '10px',
-                                    borderRadius: '10px',
+                                    borderRadius: radius.lg,
                                     cursor: 'pointer',
                                     border: `1px solid ${hoveredIdx === idx ? 'var(--color-border-light)' : 'var(--color-border)'}`,
                                     transition: 'all 0.2s ease'
@@ -93,7 +93,7 @@ const PlayerSelectionModal = <T extends PlayerCandidate>({ candidates, onSelect,
                                 </div>
 
                                 <div style={{ flex: 1, minWidth: 0 }}>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
+                                    <div style={{ display: 'flex', alignItems: 'center', gap: space[4], marginBottom: '2px' }}>
                                         <span style={{ color: 'var(--color-text-primary)', fontWeight: 'bold', fontSize: fs.title, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.name}</span>
                                         {user.matchType === 'alias' && (
                                             <span
@@ -104,18 +104,18 @@ const PlayerSelectionModal = <T extends PlayerCandidate>({ candidates, onSelect,
                                                     color: 'var(--color-text-muted)',
                                                     background: 'var(--color-bg-nav)',
                                                     border: '1px solid var(--color-border)',
-                                                    borderRadius: '4px',
+                                                    borderRadius: radius.xs,
                                                     padding: '1px 6px',
                                                 }}
                                             >
                                                 {t('playerModal.formerName', 'Former name')}
                                             </span>
                                         )}
-                                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-nav)', borderRadius: '4px', width: '20px', height: '20px', flexShrink: 0 }} title={platformData.label}>
+                                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-nav)', borderRadius: radius.xs, width: '20px', height: '20px', flexShrink: 0 }} title={platformData.label}>
                                             <PlatformIcon hw={user.hw} />
                                         </div>
                                     </div>
-                                    <div style={{ fontSize: fs.bodySm, display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                    <div style={{ fontSize: fs.bodySm, display: 'flex', alignItems: 'center', gap: space[4] }}>
                                         <span style={{ color: getTierColor(rawRankName), fontWeight: 'bold' }}>{displayRank}</span>
                                         <span style={{ color: 'var(--color-text-muted)' }}>Lv.{user.level || 0}</span>
                                         <span style={{ color: (timePart && timePart !== 'justNow') ? 'var(--color-success)' : 'var(--color-text-subtle)' }}>

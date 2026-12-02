@@ -10,7 +10,7 @@ import {
     type GepGroupedIssue,
     type GepStatusResponse,
 } from '../utils/gepStatus';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 const getOverallStatusInfo = (state: number, t: (key: string, options?: { defaultValue?: string }) => string) => {
     switch (state) {
@@ -129,12 +129,12 @@ const GameStatusIndicator: React.FC = () => {
                 key={group.id}
                 style={{
                     padding: '10px 12px',
-                    borderRadius: '8px',
+                    borderRadius: radius.md,
                     background: 'var(--color-bg-sub-header)',
                     border: '1px solid var(--color-border-light)',
                 }}
             >
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space[4] }}>
                     <span style={{ fontWeight: 700, fontSize: fs.bodySm, color: 'var(--color-text-secondary)' }}>
                         {label}
                     </span>
@@ -191,14 +191,14 @@ const GameStatusIndicator: React.FC = () => {
                         overflowY: 'auto',
                         background: 'var(--color-bg-card)',
                         border: '1px solid var(--color-border)',
-                        borderRadius: '12px',
+                        borderRadius: radius.xl,
                         boxShadow: '0 12px 32px rgba(0,0,0,0.35)',
                         zIndex: 2000,
                         padding: '14px',
                     }}
                 >
                     <div style={{ marginBottom: '12px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: space[4], marginBottom: '6px' }}>
                             <span
                                 style={{
                                     width: '10px',
@@ -221,7 +221,7 @@ const GameStatusIndicator: React.FC = () => {
                     </div>
 
                     {!loading && groupedIssues.length > 0 && (
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: space[4], marginBottom: '12px' }}>
                             <div style={{ fontSize: fs.label, fontWeight: 700, color: 'var(--color-text-dim)' }}>
                                 {t('gameStatus.panel.affectedTitle', { defaultValue: 'Recording impact in ApexTrace' })}
                             </div>
@@ -233,7 +233,7 @@ const GameStatusIndicator: React.FC = () => {
                         <div
                             style={{
                                 padding: '10px 12px',
-                                borderRadius: '8px',
+                                borderRadius: radius.md,
                                 background: 'var(--color-bg-sub-header)',
                                 fontSize: fs.label,
                                 color: 'var(--color-text-muted)',
@@ -271,7 +271,7 @@ const GameStatusIndicator: React.FC = () => {
                     <div
                         style={{
                             padding: '10px 12px',
-                            borderRadius: '8px',
+                            borderRadius: radius.md,
                             background: 'rgba(241, 196, 15, 0.08)',
                             border: '1px solid rgba(241, 196, 15, 0.25)',
                             fontSize: fs.label,
