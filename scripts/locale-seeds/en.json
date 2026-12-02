@@ -1166,7 +1166,9 @@
     "title": "Explore a sample profile while you wait for your first match",
     "titleDone": "That's the tour. Your own games come next.",
     "waitingAccount": "Apex detected — this switches to your account once it is recognized.",
+    "waitingAccountMatch": "Apex detected. Enter a match and this switches to your account automatically.",
     "launchHint": "Launch Apex Legends and this switches to your own account automatically.",
+    "launchHintMatch": "Launch Apex Legends and enter a match. This then switches to your own account automatically.",
     "taskOpen": "Open a match",
     "taskReplay": "Play the map replay",
     "taskStats": "Check Statistics",
@@ -1186,7 +1188,8 @@
       "searchTitle": "Look up anyone",
       "searchDesc": "Search a player by name or UID to see their records.",
       "doneTitle": "Now play a match",
-      "doneDesc": "Launch Apex Legends. As soon as your account is detected, this screen switches to your own profile."
+      "doneDesc": "Launch Apex Legends. As soon as your account is detected, this screen switches to your own profile.",
+      "doneDescMatch": "Launch Apex Legends and enter a match. Once your account is detected there, this screen switches to your own profile."
     }
   },
   "profileRecord": {

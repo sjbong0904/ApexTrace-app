@@ -62,8 +62,13 @@ const Navigation = ({ activeTab, onTabChange, visibleTabs = DEFAULT_TABS, mergeR
             key={tabId}
             title={label}
             id={domId}
+            // Stays a div (a <button> would pick up the global button look); role + key handler make it keyboard-usable.
+            role="button"
+            tabIndex={0}
+            aria-current={isActive ? 'page' : undefined}
             // Merged "Records": stay on whichever of Matches / Statistics is open.
             onClick={() => { if (mergeRecords && tabId === 'DASHBOARD' && recordsActive) return; onTabChange(tabId); }}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.currentTarget.click(); } }}
             onMouseEnter={() => setHoveredTab(tabId)}
             onMouseLeave={() => setHoveredTab(null)}
             style={{

@@ -195,6 +195,18 @@ button.btn-tab:active {
   box-shadow: none;
 }
 
+/* Keyboard focus ring (focus-visible only, so mouse clicks stay ring-free). Placed after the resets above. */
+button:focus-visible,
+button.btn-tab:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+/* Clickable divs (nav items, match rows) often sit in overflow:hidden cards: draw the ring inside. */
+[role="button"]:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -2px;
+}
+
 .app-select-wrap {
   position: relative;
   display: inline-flex;

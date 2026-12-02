@@ -2609,11 +2609,14 @@ const TrackedOverviewView = ({
                             {!compactRadarTier ? (
                                 <div style={{
                                     position: 'absolute',
+                                    // Top-right is the empty corner between the top and upper-right axis labels;
+                                    // bottom-right covered the lower-right label.
                                     right: 10,
-                                    bottom: 10,
+                                    top: 10,
                                     zIndex: 3,
                                     pointerEvents: 'none',
-                                    padding: '8px 12px',
+                                    // Kept short so it clears the upper-right axis label down to the compact-mode threshold.
+                                    padding: '5px 10px',
                                     borderRadius: '10px',
                                     background: 'rgba(0,0,0,0.55)',
                                     border: '1px solid var(--color-border)',
@@ -2626,7 +2629,7 @@ const TrackedOverviewView = ({
                                     boxSizing: 'border-box',
                                 }}>
                                     <div style={{ fontSize: '10px', color: COLORS.NEON_RED, fontWeight: 'bold', letterSpacing: '0.06em', lineHeight: 1.2 }}>{t('statistics.overview.tier')}</div>
-                                    <div style={{ fontSize: '28px', fontWeight: 900, color: tierColor, letterSpacing: '-1px', lineHeight: 1.1, margin: '2px 0' }}>{totalTier}</div>
+                                    <div style={{ fontSize: '24px', fontWeight: 900, color: tierColor, letterSpacing: '-1px', lineHeight: 1.1, margin: '1px 0' }}>{totalTier}</div>
                                     <div style={{ fontSize: '10px', color: 'var(--color-text-muted)', lineHeight: 1.2 }}>{totalScore}/100</div>
                                 </div>
                             ) : null}

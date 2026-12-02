@@ -186,7 +186,7 @@ export const startDemoTour = () => {
             element: '#demo-banner',
             popover: {
                 title: t('demo.tour.doneTitle', 'Now play a match'),
-                description: t('demo.tour.doneDesc', 'Launch Apex Legends. As soon as your account is detected, this screen switches to your own profile.'),
+                description: t('demo.tour.doneDescMatch', 'Launch Apex Legends and enter a match. Once your account is detected there, this screen switches to your own profile.'),
                 side: 'bottom', align: 'start',
             },
         },

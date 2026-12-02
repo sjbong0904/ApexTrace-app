@@ -1823,8 +1823,15 @@ const App = () => {
                                                     )}
                                                     <div style={{ background: 'var(--color-bg-card)', borderRadius: '8px', overflow: 'hidden', boxShadow: '0 2px 5px rgba(0,0,0,0.2)', border: '1px solid var(--color-border)' }}>
                                                     <div
+                                                        role="button"
+                                                        tabIndex={0}
+                                                        aria-expanded={isExpanded}
                                                         onPointerDown={() => prefetchMatchDetail(match.matchId)}
                                                         onClick={() => { void handleMatchToggle(match.matchId); }}
+                                                        onKeyDown={(e) => {
+                                                            if (e.target !== e.currentTarget) return;
+                                                            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); prefetchMatchDetail(match.matchId); e.currentTarget.click(); }
+                                                        }}
                                                         style={{ display: 'flex', alignItems: 'center', padding: isNarrowLayout ? '12px 12px' : '15px 20px', cursor: 'pointer', borderLeft: `6px solid ${isIncomplete ? 'var(--color-warning)' : getRankColor(displayRank)}`, background: isExpanded ? 'var(--color-bg-card-hover)' : 'var(--color-bg-card)', transition: 'background 0.2s', opacity: loadingDetailMatchId === match.matchId ? 0.75 : 1, minWidth: 0, gap: isNarrowLayout ? '10px' : undefined }}
                                                     >
                                                         <div style={{ position: 'relative', width: isNarrowLayout ? '42px' : '50px', height: isNarrowLayout ? '42px' : '50px', marginRight: isNarrowLayout ? 0 : '20px', flexShrink: 0 }}>

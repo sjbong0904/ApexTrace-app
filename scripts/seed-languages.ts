@@ -74,7 +74,7 @@ async function main() {
     const packs = LANGUAGE_PACKS.map((meta) => ({
         ...meta,
         strings: loadSeed(meta.lang),
-        version: 26,
+        version: 27,
         is_default: meta.is_default ?? false,
     }));
 

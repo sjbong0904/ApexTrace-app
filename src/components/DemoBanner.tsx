@@ -53,8 +53,8 @@ const DemoBanner = ({ done, onStartTour, onDismiss }: DemoBannerProps) => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-text-dim)' }}>
                     <FaGamepad size={12} color={running ? 'var(--color-success)' : 'var(--color-text-muted)'} />
                     {running
-                        ? t('demo.waitingAccount', { defaultValue: 'Apex detected — this switches to your account once it is recognized.' })
-                        : t('demo.launchHint', { defaultValue: 'Launch Apex Legends and this switches to your own account automatically.' })}
+                        ? t('demo.waitingAccountMatch', { defaultValue: 'Apex detected. Enter a match and this switches to your account automatically.' })
+                        : t('demo.launchHintMatch', { defaultValue: 'Launch Apex Legends and enter a match. This then switches to your own account automatically.' })}
                 </div>
             </div>
 
@@ -92,7 +92,8 @@ const DemoBanner = ({ done, onStartTour, onDismiss }: DemoBannerProps) => {
                     onClick={onDismiss}
                     title={t('demo.dismiss', { defaultValue: 'Hide sample profile' })}
                     aria-label={t('demo.dismiss', { defaultValue: 'Hide sample profile' })}
-                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, border: '1px solid var(--color-border-light)', borderRadius: 8, background: 'transparent', color: 'var(--color-text-muted)', cursor: 'pointer' }}
+                    // padding 0: the global button padding (0.6em 1.2em) is wider than 32px and squeezed the icon to 0px.
+                    style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 32, height: 32, padding: 0, boxSizing: 'border-box', flexShrink: 0, border: '1px solid var(--color-border-light)', borderRadius: 8, background: 'transparent', color: 'var(--color-text-secondary)', cursor: 'pointer' }}
                 >
                     <FaTimes size={12} />
                 </button>
