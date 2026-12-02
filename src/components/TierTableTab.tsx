@@ -23,7 +23,7 @@ import {
 } from '../utils/tierTableData';
 import TierTableScreenshotPreview from './TierTableScreenshotPreview';
 import { TIER_CAPTURE_PAD_X } from './TierTableWatermarkOverlay';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 const DRAG_MIME = 'application/x-apex-tier-item';
 const ROW_DRAG_MIME = 'application/x-apex-tier-row';
@@ -395,7 +395,7 @@ const TierTableTab: React.FC = () => {
                 style={{
                     width: poolItemSize.w,
                     height: poolItemSize.h,
-                    borderRadius: mode === 'legend' ? '50%' : 8,
+                    borderRadius: mode === 'legend' ? '50%' : radius.md,
                     border: `2px solid ${isPlaced ? 'var(--color-accent)' : 'var(--color-border-light)'}`,
                     background: getTierItemBackground(mode, item.id, 'var(--color-bg-card)'),
                     display: 'flex',
@@ -438,7 +438,7 @@ const TierTableTab: React.FC = () => {
                 position: 'relative',
                 width: tierSize.w,
                 height: tierSize.h,
-                borderRadius: mode === 'legend' ? '50%' : 6,
+                borderRadius: mode === 'legend' ? '50%' : radius.sm,
                 border: '1px solid var(--color-border-light)',
                 background: getTierItemBackground(mode, item.id, 'var(--color-bg-sub-header)'),
                 display: 'flex',
@@ -509,7 +509,7 @@ const TierTableTab: React.FC = () => {
                     flexDirection: 'column',
                     alignItems: 'center',
                     justifyContent: 'center',
-                    gap: 24,
+                    gap: space[9],
                     padding: '24px 40px',
                     maxWidth: 560,
                     textAlign: 'center',
@@ -521,14 +521,14 @@ const TierTableTab: React.FC = () => {
                 <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: fs.bodyLg, textAlign: 'center', maxWidth: 420 }}>
                     {t('tierTable.chooseTypeDesc', { defaultValue: 'Pick legend or weapon tier list, then drag icons into tiers.' })}
                 </p>
-                <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', justifyContent: 'center' }}>
+                <div style={{ display: 'flex', gap: space[8], flexWrap: 'wrap', justifyContent: 'center' }}>
                     <button
                         type="button"
                         onClick={() => selectMode('legend')}
                         style={{
                             width: 220,
                             padding: '28px 20px',
-                            borderRadius: 12,
+                            borderRadius: radius.xl,
                             border: '1px solid var(--color-border-light)',
                             background: 'var(--color-bg-card)',
                             color: 'var(--color-text-secondary)',
@@ -536,7 +536,7 @@ const TierTableTab: React.FC = () => {
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
-                            gap: 12,
+                            gap: space[6],
                             transition: 'border-color 0.2s, transform 0.2s',
                         }}
                         onMouseEnter={(e) => { e.currentTarget.style.borderColor = 'var(--color-accent)'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
@@ -551,7 +551,7 @@ const TierTableTab: React.FC = () => {
                         style={{
                             width: 220,
                             padding: '28px 20px',
-                            borderRadius: 12,
+                            borderRadius: radius.xl,
                             border: '1px solid var(--color-border-light)',
                             background: 'var(--color-bg-card)',
                             color: 'var(--color-text-secondary)',
@@ -559,7 +559,7 @@ const TierTableTab: React.FC = () => {
                             display: 'flex',
                             flexDirection: 'column',
                             alignItems: 'center',
-                            gap: 12,
+                            gap: space[6],
                             transition: 'border-color 0.2s, transform 0.2s',
                         }}
                         onMouseEnter={(e) => { e.currentTarget.style.borderColor = '#00cec9'; e.currentTarget.style.transform = 'translateY(-2px)'; }}
@@ -594,21 +594,21 @@ const TierTableTab: React.FC = () => {
                 flexWrap: 'wrap',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                gap: 10,
-                rowGap: 10,
+                gap: space[5],
+                rowGap: space[5],
                 flexShrink: 0,
                 position: 'sticky',
                 top: 0,
                 zIndex: 5,
                 background: 'var(--color-bg-panel)',
             }}>
-                <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', minWidth: 0 }}>
+                <div style={{ display: 'flex', gap: space[4], flexWrap: 'wrap', minWidth: 0 }}>
                     <button
                         type="button"
                         onClick={() => selectMode('legend')}
                         style={{
                             padding: '8px 12px',
-                            borderRadius: 8,
+                            borderRadius: radius.md,
                             border: `1px solid ${mode === 'legend' ? 'var(--color-accent)' : 'var(--color-border-light)'}`,
                             background: mode === 'legend' ? 'rgba(214, 69, 55, 0.15)' : 'transparent',
                             color: 'var(--color-text-secondary)',
@@ -617,7 +617,7 @@ const TierTableTab: React.FC = () => {
                             fontSize: fs.body,
                             display: 'flex',
                             alignItems: 'center',
-                            gap: 6,
+                            gap: space[3],
                             whiteSpace: 'nowrap',
                         }}
                     >
@@ -628,7 +628,7 @@ const TierTableTab: React.FC = () => {
                         onClick={() => selectMode('weapon')}
                         style={{
                             padding: '8px 12px',
-                            borderRadius: 8,
+                            borderRadius: radius.md,
                             border: `1px solid ${mode === 'weapon' ? '#00cec9' : 'var(--color-border-light)'}`,
                             background: mode === 'weapon' ? 'rgba(0, 206, 201, 0.12)' : 'transparent',
                             color: 'var(--color-text-secondary)',
@@ -637,7 +637,7 @@ const TierTableTab: React.FC = () => {
                             fontSize: fs.body,
                             display: 'flex',
                             alignItems: 'center',
-                            gap: 6,
+                            gap: space[3],
                             whiteSpace: 'nowrap',
                         }}
                     >
@@ -645,13 +645,13 @@ const TierTableTab: React.FC = () => {
                     </button>
                 </div>
 
-                <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexShrink: 0, marginLeft: 'auto' }}>
+                <div style={{ display: 'flex', gap: space[4], alignItems: 'center', flexShrink: 0, marginLeft: 'auto' }}>
                     <button
                         type="button"
                         onClick={resetTable}
                         style={{
                             padding: '8px 12px',
-                            borderRadius: 8,
+                            borderRadius: radius.md,
                             border: '1px solid var(--color-border-light)',
                             background: 'transparent',
                             color: 'var(--color-text-muted)',
@@ -668,7 +668,7 @@ const TierTableTab: React.FC = () => {
                         disabled={isCapturing}
                         style={{
                             padding: '8px 12px',
-                            borderRadius: 8,
+                            borderRadius: radius.md,
                             border: '1px solid var(--color-accent)',
                             background: 'linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-dark) 100%)',
                             color: 'var(--color-text-primary)',
@@ -677,7 +677,7 @@ const TierTableTab: React.FC = () => {
                             fontSize: fs.body,
                             display: 'flex',
                             alignItems: 'center',
-                            gap: 6,
+                            gap: space[3],
                             opacity: isCapturing ? 0.7 : 1,
                             whiteSpace: 'nowrap',
                         }}
@@ -715,7 +715,7 @@ const TierTableTab: React.FC = () => {
                                     style={{
                                         height: rowDropIndex === index ? ROW_DROP_GAP_ACTIVE : ROW_DROP_GAP_IDLE,
                                         marginBottom: rowDropIndex === index ? 4 : 0,
-                                        borderRadius: 4,
+                                        borderRadius: radius.xs,
                                         background: rowDropIndex === index ? 'var(--color-accent)' : 'transparent',
                                         transition: 'height 0.12s, margin 0.12s, background 0.12s',
                                     }}
@@ -731,7 +731,7 @@ const TierTableTab: React.FC = () => {
                                         gridTemplateColumns: '108px 1fr',
                                         minHeight: 58,
                                         marginBottom: 0,
-                                        borderRadius: 8,
+                                        borderRadius: radius.md,
                                         overflow: 'hidden',
                                         border: '1px solid var(--color-border)',
                                         opacity: isRowDragging ? 0.45 : 1,
@@ -804,7 +804,7 @@ const TierTableTab: React.FC = () => {
                                                 boxSizing: 'border-box',
                                                 background: 'rgba(0,0,0,0.25)',
                                                 border: '1px solid rgba(255,255,255,0.25)',
-                                                borderRadius: 4,
+                                                borderRadius: radius.xs,
                                                 color: '#fff',
                                                 fontWeight: 800,
                                                 fontSize: getTierLabelFontSize(tier.label),
@@ -825,7 +825,7 @@ const TierTableTab: React.FC = () => {
                                             display: 'flex',
                                             flexWrap: 'wrap',
                                             alignItems: 'center',
-                                            gap: 6,
+                                            gap: space[3],
                                             minHeight: 58,
                                             borderRadius: '0 8px 8px 0',
                                             outline: draggingItemId ? '2px dashed var(--color-accent-hover)' : undefined,
@@ -877,7 +877,7 @@ const TierTableTab: React.FC = () => {
                             height: rowDropIndex === tableState.tiers.length ? ROW_DROP_GAP_ACTIVE : ROW_DROP_GAP_IDLE,
                             marginTop: rowDropIndex === tableState.tiers.length ? 4 : 2,
                             marginBottom: 6,
-                            borderRadius: 4,
+                            borderRadius: radius.xs,
                             background: rowDropIndex === tableState.tiers.length ? 'var(--color-accent)' : 'transparent',
                             transition: 'height 0.12s, margin 0.12s, background 0.12s',
                         }}
@@ -892,7 +892,7 @@ const TierTableTab: React.FC = () => {
                         style={{
                             width: '100%',
                             padding: '8px',
-                            borderRadius: 8,
+                            borderRadius: radius.md,
                             border: '1px dashed var(--color-border-light)',
                             background: 'transparent',
                             color: 'var(--color-text-muted)',
@@ -900,7 +900,7 @@ const TierTableTab: React.FC = () => {
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            gap: 6,
+                            gap: space[3],
                             fontSize: fs.body,
                         }}
                     >

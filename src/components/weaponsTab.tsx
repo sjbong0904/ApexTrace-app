@@ -7,7 +7,7 @@ import { AMMO_COLORS } from '../utils/gameData';
 import { type WeaponCategory, type WeaponInfo, WEAPONS_DB, type WeaponVariant } from '../utils/WeaponsData';
 import { getWeaponDisplayName } from '../utils/weaponTheme';
 import { useTranslation } from 'react-i18next';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 const CATEGORIES: WeaponCategory[] = ['AR', 'SMG', 'LMG', 'MARKSMAN', 'SNIPER', 'SHOTGUN', 'PISTOL'];
 
@@ -265,7 +265,7 @@ interface MagBoxProps {
 }
 
 const StatBox = ({ label, value, highlight = false, color = 'var(--color-text-secondary)', span }: StatBoxProps) => (
-    <div style={{ background: 'var(--color-bg-sub-header)', padding: '12px', borderRadius: '6px', border: '1px solid var(--color-border)' }}>
+    <div style={{ background: 'var(--color-bg-sub-header)', padding: '12px', borderRadius: radius.sm, border: '1px solid var(--color-border)' }}>
         <div style={{ fontSize: fs.label, color: 'var(--color-text-subtle)', textTransform: 'uppercase', marginBottom: '4px' }}>{label}</div>
         <div style={{ fontSize: fs.heading, fontWeight: '800', color: highlight ? color : 'var(--color-text-dim)' }}>
             {value} <span style={{ fontSize: fs.titleSm, fontWeight: 'normal', color: 'var(--color-text-subtle)' }}>{span ?? ''}</span>
@@ -274,7 +274,7 @@ const StatBox = ({ label, value, highlight = false, color = 'var(--color-text-se
 );
 
 const MagBox = ({ label, value, color }: MagBoxProps) => (
-    <div style={{ flex: 1, background: 'var(--color-bg-sub-header)', padding: '8px', borderRadius: '4px', borderTop: `4px solid ${color}`, textAlign: 'center' }}>
+    <div style={{ flex: 1, background: 'var(--color-bg-sub-header)', padding: '8px', borderRadius: radius.xs, borderTop: `4px solid ${color}`, textAlign: 'center' }}>
         <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)', marginBottom: '2px' }}>{label}</div>
         <div style={{ fontSize: fs.title, fontWeight: 'bold', color: 'var(--color-text-secondary)' }}>{value}</div>
     </div>
@@ -348,7 +348,7 @@ const WeaponsTab = () => {
                         '--hover-color': hoverColor,
                         '--hover-scale': baseScale,
                         background: 'var(--color-bg-card)',
-                        width: '23.5%', height: '130px', borderRadius: '12px',
+                        width: '23.5%', height: '130px', borderRadius: radius.xl,
                         position: 'relative', overflow: 'hidden', cursor: 'pointer', flexShrink: 0
                     } as React.CSSProperties}
                 >
@@ -368,7 +368,7 @@ const WeaponsTab = () => {
             <>
                 <style>{INJECTED_STYLES}</style>
                 <div style={{ width: '100%', height: '100%', background: 'var(--color-bg-panel)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
-                    <div style={{ width: '95%', maxWidth: '1200px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
+                    <div style={{ width: '95%', maxWidth: '1200px', display: 'flex', flexDirection: 'column', gap: space[8] }}>
                         <div style={{ display: 'flex', justifyContent: 'space-between' }}>{topRow.map(renderCategoryButton)}</div>
                         <div style={{ display: 'flex', justifyContent: 'center', gap: '2%' }}>{bottomRow.map(renderCategoryButton)}</div>
                     </div>
@@ -435,7 +435,7 @@ const WeaponsTab = () => {
                 <div key={partName} className="attachment-box" title={displayName}>
                     {iconSrc
                         ? <img src={iconSrc} alt={partName} className="attachment-img" />
-                        : <div style={{ width: '32px', height: '32px', background: 'var(--color-border-light)', borderRadius: '4px', marginBottom: '4px' }} />
+                        : <div style={{ width: '32px', height: '32px', background: 'var(--color-border-light)', borderRadius: radius.xs, marginBottom: '4px' }} />
                     }
                     <div className="attachment-label">{displayName}</div>
                 </div>
@@ -470,7 +470,7 @@ const WeaponsTab = () => {
                     <div style={{ display: 'flex', gap: '30px', flexWrap: 'wrap' }}>
                         <div style={{ flex: 1, minWidth: '240px' }}>
                             <div style={{
-                                background: theme.detailCardBg, borderRadius: '12px', padding: '30px',
+                                background: theme.detailCardBg, borderRadius: radius.xl, padding: '30px',
                                 border: `2px solid ${themeColor}`, textAlign: 'center', marginBottom: '20px',
                                 boxShadow: `0 0 25px ${themeColor}11`, position: 'relative', overflow: 'hidden'
                             }}>
@@ -502,7 +502,7 @@ const WeaponsTab = () => {
                                 <h1 style={{ marginTop: '20px', fontSize: '32px', color: themeColor, textTransform: 'uppercase', letterSpacing: '1px', position: 'relative', zIndex: 2 }}>
                                     {getWeaponDisplayName(currentVariant.id)}
                                 </h1>
-                                <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginTop: '15px', position: 'relative', zIndex: 2 }}>
+                                <div style={{ display: 'flex', justifyContent: 'center', gap: space[4], marginTop: '15px', position: 'relative', zIndex: 2 }}>
                                     {currentVariant.ammoType.map(ammo => (
                                         <img key={ammo} src={getAmmoIconSrc(ammo, currentVariant.category)} alt={ammo} className="ammo-icon-lg" />
                                     ))}
@@ -510,16 +510,16 @@ const WeaponsTab = () => {
                             </div>
 
                             {akimboVariant && standardVariant && currentVariant.variant !== 'CARE_PACKAGE' && (
-                                <div style={{ display: 'flex', gap: '10px', marginBottom: '20px' }}>
+                                <div style={{ display: 'flex', gap: space[5], marginBottom: '20px' }}>
                                     <button
                                         onClick={() => switchVariant(standardVariant)}
-                                        style={{ flex: 1, padding: '10px', borderRadius: '6px', cursor: 'pointer', border: `1px solid ${currentVariant.variant === 'STANDARD' ? themeColor : 'var(--color-border-light)'}`, background: currentVariant.variant === 'STANDARD' ? theme.activeBtnBg : 'var(--color-bg-card)', color: 'var(--color-text-primary)', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                        style={{ flex: 1, padding: '10px', borderRadius: radius.sm, cursor: 'pointer', border: `1px solid ${currentVariant.variant === 'STANDARD' ? themeColor : 'var(--color-border-light)'}`, background: currentVariant.variant === 'STANDARD' ? theme.activeBtnBg : 'var(--color-bg-card)', color: 'var(--color-text-primary)', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                                     >
                                         {t('weapons.standard')}
                                     </button>
                                     <button
                                         onClick={() => switchVariant(akimboVariant)}
-                                        style={{ flex: 1, padding: '10px', borderRadius: '6px', cursor: 'pointer', border: `1px solid ${currentVariant.variant === 'AKIMBO' ? themeColor : 'var(--color-border-light)'}`, background: currentVariant.variant === 'AKIMBO' ? theme.activeBtnBg : 'var(--color-bg-card)', color: 'var(--color-text-primary)', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+                                        style={{ flex: 1, padding: '10px', borderRadius: radius.sm, cursor: 'pointer', border: `1px solid ${currentVariant.variant === 'AKIMBO' ? themeColor : 'var(--color-border-light)'}`, background: currentVariant.variant === 'AKIMBO' ? theme.activeBtnBg : 'var(--color-bg-card)', color: 'var(--color-text-primary)', fontWeight: 'bold', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                                     >
                                         {renderModeIcon('Akimbo')} {t('weapons.akimbo')}
                                     </button>
@@ -527,7 +527,7 @@ const WeaponsTab = () => {
                             )}
 
                             {internalModes.length > 1 && (
-                                <div style={{ display: 'flex', gap: '8px', marginBottom: '20px', flexWrap: 'wrap' }}>
+                                <div style={{ display: 'flex', gap: space[4], marginBottom: '20px', flexWrap: 'wrap' }}>
                                     {internalModes.map((m) => {
                                         const isActive = internalMode === m.mode;
                                         let btnColor = isActive ? themeColor : 'var(--color-border-light)';
@@ -539,7 +539,7 @@ const WeaponsTab = () => {
                                             <button
                                                 key={m.mode}
                                                 onClick={() => setInternalMode(m.mode)}
-                                                style={{ flex: 1, padding: '10px', borderRadius: '6px', border: '1px solid', cursor: 'pointer', borderColor: btnColor, background: isActive ? theme.activeBtnBg : 'var(--color-bg-card)', color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-muted)', fontWeight: 'bold', fontSize: fs.body, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', transition: 'all 0.2s' }}
+                                                style={{ flex: 1, padding: '10px', borderRadius: radius.sm, border: '1px solid', cursor: 'pointer', borderColor: btnColor, background: isActive ? theme.activeBtnBg : 'var(--color-bg-card)', color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-muted)', fontWeight: 'bold', fontSize: fs.body, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: space[3], transition: 'all 0.2s' }}
                                             >
                                                 {renderModeIcon(m.id)}
                                                 {m.label}
@@ -549,7 +549,7 @@ const WeaponsTab = () => {
                                 </div>
                             )}
 
-                            <p style={{ fontSize: fs.titleSm, color: 'var(--color-text-dim)', fontStyle: 'italic', background: 'var(--color-bg-card)', padding: '15px', borderRadius: '8px', borderTop: `3px solid ${themeColor}` }}>
+                            <p style={{ fontSize: fs.titleSm, color: 'var(--color-text-dim)', fontStyle: 'italic', background: 'var(--color-bg-card)', padding: '15px', borderRadius: radius.md, borderTop: `3px solid ${themeColor}` }}>
                                 "{currentVariant.description() || t('weapons.noDescription')}"
                             </p>
                         </div>
@@ -568,7 +568,7 @@ const WeaponsTab = () => {
                             {mag && (
                                 <>
                                     <h3 style={{ borderBottom: '1px solid var(--color-border-light)', paddingBottom: '8px', marginBottom: '15px', fontSize: fs.title }}>{t('weapons.magSize')}</h3>
-                                    <div style={{ display: 'flex', gap: '10px', marginBottom: '30px' }}>
+                                    <div style={{ display: 'flex', gap: space[5], marginBottom: '30px' }}>
                                         <MagBox label={t('weapons.base')}   value={mag.lv0} color="var(--color-text-subtle)" />
                                         {mag.lv1 !== undefined && <MagBox label={t('weapons.white')}  value={mag.lv1} color="#a0a0a0" />}
                                         {mag.lv2 !== undefined && <MagBox label={t('weapons.blue')}   value={mag.lv2} color="#509df5" />}
@@ -579,7 +579,7 @@ const WeaponsTab = () => {
                             )}
 
                             <h3 style={{ borderBottom: '1px solid var(--color-border-light)', paddingBottom: '8px', marginBottom: '15px', fontSize: fs.title }}>{t('weapons.compatibility')}</h3>
-                            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
+                            <div style={{ display: 'flex', gap: space[4], flexWrap: 'wrap' }}>
                                 {currentVariant.attachments.map(part => renderAttachment(part))}
                                 {currentVariant.hopup?.map(h => renderHopUp(h, false))}
                                 {currentVariant.care_hopup?.map(h => renderHopUp(h, true))}
@@ -609,7 +609,7 @@ const WeaponsTab = () => {
                     </h2>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: '20px' }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: space[8] }}>
                     {filteredWeapons.map(weapon => {
                         const theme    = getThemeStyles(weapon.ammoType, 'STANDARD');
                         const isMythic = weapon.ammoType[0] === 'Mythic';
@@ -625,7 +625,7 @@ const WeaponsTab = () => {
                                     background: theme.listCardBg,
                                     height: '140px',
                                     display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-                                    borderRadius: '8px', cursor: 'pointer',
+                                    borderRadius: radius.md, cursor: 'pointer',
                                     borderTop: `4px solid ${theme.borderColor}`,
                                     position: 'relative', overflow: 'hidden'
                                 } as React.CSSProperties}
@@ -639,7 +639,7 @@ const WeaponsTab = () => {
                                 <span style={{ fontSize: fs.title, fontWeight: 'bold', color: isMythic ? AMMO_COLORS.Mythic : 'var(--color-text-secondary)' }}>
                                     {getWeaponDisplayName(weapon.id)}
                                 </span>
-                                <div style={{ display: 'flex', marginTop: '5px', gap: '4px' }}>
+                                <div style={{ display: 'flex', marginTop: '5px', gap: space[2] }}>
                                     {weapon.ammoType.map(ammo => (
                                         <img key={ammo} src={getAmmoIconSrc(ammo, weapon.category)} alt={ammo} className="ammo-icon" />
                                     ))}

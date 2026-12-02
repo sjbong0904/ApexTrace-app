@@ -38,7 +38,7 @@ import {
     type RecentSearchProfile,
 } from '../utils/recentSearches';
 import WebAdRail, { WEB_ADS_MIN_VIEWPORT } from './WebAdRail';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 const WEB_NAV_TABS: NavTabId[] = ['DASHBOARD', 'STATISTICS', 'TIER_TABLE'];
 const MATCHES_PER_PAGE = 20;
@@ -115,7 +115,7 @@ const ProfileLoadingOverlay = ({ label }: { label: string }) => (
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '10px',
+            gap: space[5],
             backdropFilter: 'blur(2px)',
             pointerEvents: 'auto',
         }}
@@ -407,7 +407,7 @@ export default function SimpleWebApp() {
                     {t('app.title')}
                 </div>
 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingRight: '12px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: space[5], paddingRight: '12px' }}>
                     {user.uid && (
                         <button
                             type="button"
@@ -417,7 +417,7 @@ export default function SimpleWebApp() {
                                 background: 'transparent',
                                 border: '1px solid var(--color-border-light)',
                                 color: 'var(--color-text-muted)',
-                                borderRadius: 6,
+                                borderRadius: radius.sm,
                                 padding: '4px 8px',
                                 fontSize: fs.label,
                                 cursor: 'pointer',
@@ -489,7 +489,7 @@ export default function SimpleWebApp() {
                             alignItems: 'center',
                             padding: isNarrowLayout ? '0 12px' : '0 30px',
                             background: 'var(--color-bg-sub-header)',
-                            gap: '8px',
+                            gap: space[4],
                             flexShrink: 0,
                             minWidth: 0,
                         }}
@@ -501,7 +501,7 @@ export default function SimpleWebApp() {
                                 color: 'var(--color-text-secondary)',
                                 display: 'flex',
                                 alignItems: 'center',
-                                gap: '8px',
+                                gap: space[4],
                                 minWidth: 0,
                                 overflow: 'hidden',
                             }}
@@ -510,7 +510,7 @@ export default function SimpleWebApp() {
                                 style={{
                                     display: 'flex',
                                     alignItems: 'center',
-                                    gap: '8px',
+                                    gap: space[4],
                                     minWidth: 0,
                                     overflow: 'hidden',
                                     whiteSpace: 'nowrap',
@@ -578,7 +578,7 @@ export default function SimpleWebApp() {
                                                 display: 'flex',
                                                 justifyContent: 'space-between',
                                                 alignItems: 'flex-end',
-                                                gap: 12,
+                                                gap: space[6],
                                                 borderBottom: '1px solid var(--color-border)',
                                                 paddingBottom: 0,
                                                 minWidth: 0,
@@ -602,7 +602,7 @@ export default function SimpleWebApp() {
                                             ) : (
                                                 <div style={{ minWidth: 0, flex: 1 }} />
                                             )}
-                                            <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? 8 : 12, flexShrink: 0, paddingBottom: 4 }}>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? space[4] : space[6], flexShrink: 0, paddingBottom: 4 }}>
                                                 <SeasonPicker
                                                     seasons={pickerSeasons}
                                                     selectedSeasonId={selectedSeasonId}
@@ -703,7 +703,7 @@ export default function SimpleWebApp() {
                                                     color: 'var(--color-text-secondary)',
                                                     padding: '5px 12px',
                                                     cursor: 'pointer',
-                                                    borderRadius: 999,
+                                                    borderRadius: radius.full,
                                                     fontSize: fs.label,
                                                     fontWeight: 700,
                                                     boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
@@ -723,7 +723,7 @@ export default function SimpleWebApp() {
                                                 padding: '40px',
                                                 color: 'var(--color-text-subtle)',
                                                 border: '2px dashed var(--color-border)',
-                                                borderRadius: '10px',
+                                                borderRadius: radius.lg,
                                                 alignItems: 'center',
                                                 justifyContent: 'center',
                                             }}
@@ -742,7 +742,7 @@ export default function SimpleWebApp() {
                                             </div>
                                         </div>
                                     ) : (
-                                        <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '8px' }}>
+                                        <div style={{ display: 'flex', flexDirection: 'column', gap: space[6], paddingTop: '8px' }}>
                                             {currentMatches.map((match) => {
                                                 const matchId = String(
                                                     match.matchId
@@ -769,7 +769,7 @@ export default function SimpleWebApp() {
                                                     : t('match.dataQualityIncomplete');
 
                                                 return (
-                                                    <div key={matchId} style={{ position: 'relative', borderRadius: '8px' }}>
+                                                    <div key={matchId} style={{ position: 'relative', borderRadius: radius.md }}>
                                                         {isIncomplete && (
                                                             <span
                                                                 title={incompleteTooltip}
@@ -800,7 +800,7 @@ export default function SimpleWebApp() {
                                                         <div
                                                             style={{
                                                                 background: 'var(--color-bg-card)',
-                                                                borderRadius: '8px',
+                                                                borderRadius: radius.md,
                                                                 overflow: 'hidden',
                                                                 boxShadow: '0 2px 5px rgba(0,0,0,0.2)',
                                                                 border: '1px solid var(--color-border)',
@@ -817,7 +817,7 @@ export default function SimpleWebApp() {
                                                                     background: isExpanded ? 'var(--color-bg-card-hover)' : 'var(--color-bg-card)',
                                                                     transition: 'background 0.2s',
                                                                     minWidth: 0,
-                                                                    gap: isNarrowLayout ? '10px' : undefined,
+                                                                    gap: isNarrowLayout ? space[5] : undefined,
                                                                 }}
                                                             >
                                                                 <div
@@ -833,7 +833,7 @@ export default function SimpleWebApp() {
                                                                         style={{
                                                                             width: '100%',
                                                                             height: '100%',
-                                                                            borderRadius: '10px',
+                                                                            borderRadius: radius.lg,
                                                                             background: 'var(--color-bg-sub-header)',
                                                                             overflow: 'hidden',
                                                                             border: '2px solid var(--color-border-light)',
@@ -875,7 +875,7 @@ export default function SimpleWebApp() {
                                                                         gridTemplateColumns: isNarrowLayout
                                                                             ? 'minmax(0, 0.55fr) minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, 0.95fr) minmax(0, 0.85fr)'
                                                                             : 'minmax(0, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.35fr) repeat(4, minmax(0, 1fr))',
-                                                                        gap: isNarrowLayout ? '6px' : '10px',
+                                                                        gap: isNarrowLayout ? space[3] : space[5],
                                                                         alignItems: 'center',
                                                                         minWidth: 0,
                                                                     }}
@@ -1112,7 +1112,7 @@ export default function SimpleWebApp() {
                                                             background: effectiveCurrentPage === 1 ? 'var(--color-bg-card-hover)' : 'var(--color-border-light)',
                                                             color: effectiveCurrentPage === 1 ? 'var(--color-text-faint)' : 'var(--color-text-primary)',
                                                             border: 'none',
-                                                            borderRadius: '6px',
+                                                            borderRadius: radius.sm,
                                                             cursor: effectiveCurrentPage === 1 ? 'not-allowed' : 'pointer',
                                                             fontWeight: 'bold',
                                                         }}
@@ -1131,7 +1131,7 @@ export default function SimpleWebApp() {
                                                             background: effectiveCurrentPage === 1 ? 'var(--color-bg-card-hover)' : 'var(--color-border-light)',
                                                             color: effectiveCurrentPage === 1 ? 'var(--color-text-faint)' : 'var(--color-text-primary)',
                                                             border: 'none',
-                                                            borderRadius: '6px',
+                                                            borderRadius: radius.sm,
                                                             cursor: effectiveCurrentPage === 1 ? 'not-allowed' : 'pointer',
                                                             fontWeight: 'bold',
                                                         }}
@@ -1153,7 +1153,7 @@ export default function SimpleWebApp() {
                                                             background: effectiveCurrentPage === totalPages ? 'var(--color-bg-card-hover)' : 'var(--color-border-light)',
                                                             color: effectiveCurrentPage === totalPages ? 'var(--color-text-faint)' : 'var(--color-text-primary)',
                                                             border: 'none',
-                                                            borderRadius: '6px',
+                                                            borderRadius: radius.sm,
                                                             cursor: effectiveCurrentPage === totalPages ? 'not-allowed' : 'pointer',
                                                             fontWeight: 'bold',
                                                         }}

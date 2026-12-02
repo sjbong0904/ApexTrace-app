@@ -4,7 +4,7 @@ import { ICON_CREDITS, LIBRARY_CREDITS, type CreditEntry } from '../utils/credit
 import { startTutorial } from '../utils/tutorial';
 import { resetAppCache } from '../utils/resetApp';
 import { useTranslation } from 'react-i18next';
-import { useTheme, c, fs } from '../theme';
+import { useTheme, c, fs, space, radius } from '../theme';
 import AppDialog, { type AppDialogMode } from './AppDialog';
 
 const HOTKEY_CONFIGS = [
@@ -124,13 +124,13 @@ const styles = {
     },
     card: {
         background: 'var(--color-bg-card)',
-        borderRadius: '10px',
+        borderRadius: radius.lg,
         overflow: 'hidden',
         border: '1px solid var(--color-border)'
     } as React.CSSProperties,
     discordCard: {
         background: 'linear-gradient(135deg, #5865F2 0%, #4752C4 100%)',
-        borderRadius: '12px',
+        borderRadius: radius.xl,
         padding: '25px',
         display: 'flex' as const,
         alignItems: 'center' as const,
@@ -141,7 +141,7 @@ const styles = {
     iconBox: {
         background: 'var(--color-border)',
         padding: '10px',
-        borderRadius: '8px',
+        borderRadius: radius.md,
         marginRight: '15px',
         display: 'flex' as const,
         alignItems: 'center' as const,
@@ -201,7 +201,7 @@ const linkStyle: React.CSSProperties = {
 
 const CreditRow = ({ entry, onOpen }: { entry: CreditEntry; onOpen: (url: string) => void }) => (
     <li style={{ padding: '8px 0', borderTop: `1px solid ${c.border}`, listStyle: 'none' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: fs.body }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: space[6], fontSize: fs.body }}>
             <button type="button" style={{ ...linkStyle, fontWeight: 'bold' }} onClick={() => onOpen(entry.url)}>{entry.name}</button>
             <button type="button" style={{ ...linkStyle, color: c.textMuted, flexShrink: 0 }} onClick={() => onOpen(entry.licenseUrl)}>{entry.license}</button>
         </div>
@@ -237,9 +237,9 @@ const ThemeToggle = () => {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        gap: '8px',
+        gap: space[4],
         padding: '10px 0',
-        borderRadius: '8px',
+        borderRadius: radius.md,
         cursor: 'pointer',
         fontWeight: 'bold',
         fontSize: fs.body,
@@ -252,10 +252,10 @@ const ThemeToggle = () => {
     return (
         <div style={{
             display: 'flex',
-            gap: '4px',
+            gap: space[2],
             padding: '4px',
             background: 'var(--color-bg-main)',
-            borderRadius: '10px',
+            borderRadius: radius.lg,
             border: '1px solid var(--color-border)',
         }}>
             <div style={optionStyle(isDark)} onClick={() => setThemeById('dark')}>
@@ -406,7 +406,7 @@ const HotkeySettingsRows = () => {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        gap: '20px',
+                        gap: space[8],
                         padding: '20px',
                         borderBottom: `1px solid ${c.border}`,
                     }}>
@@ -423,12 +423,12 @@ const HotkeySettingsRows = () => {
                                 </div>
                             </div>
                         </div>
-                        <div style={{ display: 'flex', gap: '8px', justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap', minWidth: 'fit-content' }}>
+                        <div style={{ display: 'flex', gap: space[4], justifyContent: 'flex-end', alignItems: 'center', flexWrap: 'wrap', minWidth: 'fit-content' }}>
                             <kbd style={{
                                 background: 'var(--color-bg-main)',
                                 color: 'var(--color-text-primary)',
                                 border: `1px solid ${c.borderLight}`,
-                                borderRadius: '6px',
+                                borderRadius: radius.sm,
                                 padding: '6px 10px',
                                 fontFamily: 'monospace',
                                 fontWeight: 800,
@@ -453,7 +453,7 @@ const HotkeySettingsRows = () => {
                                     background: listeningFor === config.name ? 'var(--color-warning)' : 'var(--color-bg-sub-header)',
                                     color: 'var(--color-text-primary)',
                                     border: `1px solid ${c.borderLight}`,
-                                    borderRadius: '6px',
+                                    borderRadius: radius.sm,
                                     padding: '7px 10px',
                                     fontSize: fs.bodySm,
                                     fontWeight: 800,
@@ -615,7 +615,7 @@ const SettingsTab = () => {
                         onClick={openDiscord}
                         style={{
                             background: 'white', color: '#5865F2', border: 'none', padding: '12px 25px',
-                            borderRadius: '8px', fontWeight: 'bold', fontSize: fs.titleSm, cursor: 'pointer',
+                            borderRadius: radius.md, fontWeight: 'bold', fontSize: fs.titleSm, cursor: 'pointer',
                             boxShadow: '0 2px 5px rgba(0,0,0,0.2)', marginLeft: '20px'
                         }}
                     >
@@ -628,8 +628,8 @@ const SettingsTab = () => {
             <div style={{ marginBottom: '40px' }}>
                 <h3 style={styles.sectionTitle}>{t('settings.sections.theme')}</h3>
                 <div style={styles.card}>
-                    <div style={{ padding: '20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '20px' }}>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+                    <div style={{ padding: '20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: space[8] }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: space[6] }}>
                             <div style={styles.iconBox}>
                                 <FaPalette color={c.accent} size={18} />
                             </div>
@@ -689,7 +689,7 @@ const SettingsTab = () => {
                                     background: isResetting ? 'var(--color-bg-card-hover)' : 'var(--color-danger)',
                                     color: '#ffffff',
                                     border: 'none',
-                                    borderRadius: '6px',
+                                    borderRadius: radius.sm,
                                     padding: '8px 14px',
                                     fontSize: fs.bodySm,
                                     fontWeight: 800,

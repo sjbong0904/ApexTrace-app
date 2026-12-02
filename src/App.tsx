@@ -59,7 +59,7 @@ import {
     removeRecentSearch,
     type RecentSearchProfile,
 } from './utils/recentSearches';
-import { fs } from './theme';
+import { fs, space, radius } from './theme';
 
 interface Season {
   id: number;
@@ -86,7 +86,7 @@ const ProfileLoadingOverlay = ({ label }: { label: string }) => (
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            gap: '10px',
+            gap: space[5],
             backdropFilter: 'blur(2px)',
             pointerEvents: 'auto',
         }}
@@ -1399,7 +1399,7 @@ const App = () => {
                     {t('app.title')}
                 </div>
                 
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', paddingRight: '0px' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: space[5], paddingRight: '0px' }}>
                     <HotkeyReminder />
                     <AppSelect
                         sizeVariant="sm"
@@ -1435,9 +1435,9 @@ const App = () => {
                     <NetworkStatus />
                     <OverlayHealthBanner />
                     
-                    <div style={{ height: '60px', borderBottom: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: isNarrowLayout ? '0 12px' : '0 30px', background: 'var(--color-bg-sub-header)', gap: '8px', flexShrink: 0, minWidth: 0 }}>    
-                        <div style={{ fontWeight: 'bold', fontSize: isNarrowLayout ? fs.titleSm : '20px', color: 'var(--color-text-secondary)', display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, overflow: 'hidden' }}>
-                            <span style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
+                    <div style={{ height: '60px', borderBottom: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: isNarrowLayout ? '0 12px' : '0 30px', background: 'var(--color-bg-sub-header)', gap: space[4], flexShrink: 0, minWidth: 0 }}>    
+                        <div style={{ fontWeight: 'bold', fontSize: isNarrowLayout ? fs.titleSm : '20px', color: 'var(--color-text-secondary)', display: 'flex', alignItems: 'center', gap: space[4], minWidth: 0, overflow: 'hidden' }}>
+                            <span style={{ display: 'flex', alignItems: 'center', gap: space[4], minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                             {(mainTab === "DASHBOARD" || mainTab === "STATISTICS") ? (
                                 <>
                                     <FaUser color="var(--color-text-muted)" /> {t('nav.records', { defaultValue: 'Records' })}
@@ -1449,9 +1449,9 @@ const App = () => {
                             </span>
                         </div>
 
-                        <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? '8px' : '15px', flexShrink: 0 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? space[4] : '15px', flexShrink: 0 }}>
                             {isDownloadingArchive && (
-                                <div style={{ fontSize: fs.bodySm, color: 'var(--color-warning)', display: 'flex', alignItems: 'center', gap: '6px', marginRight: isNarrowLayout ? 0 : '10px' }} title={`${t('sync.syncingArchive')} (${downloadProgress})`}>
+                                <div style={{ fontSize: fs.bodySm, color: 'var(--color-warning)', display: 'flex', alignItems: 'center', gap: space[3], marginRight: isNarrowLayout ? 0 : '10px' }} title={`${t('sync.syncingArchive')} (${downloadProgress})`}>
                                     <FaSync className="spin-animation" />
                                     {!isNarrowLayout && <>{t('sync.syncingArchive')} ({downloadProgress})</>}
                                 </div>
@@ -1539,7 +1539,7 @@ const App = () => {
                             <DemoBanner done={demoTasks} onStartTour={startDemoTour} onDismiss={dismissDemo} />
                         )}
                         {demoHandoff && (mainTab === "DASHBOARD" || mainTab === "STATISTICS") && (
-                            <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16, padding: '10px 16px', borderRadius: 12, border: '1px solid color-mix(in srgb, var(--color-success) 45%, var(--color-border))', background: 'color-mix(in srgb, var(--color-success) 10%, var(--color-bg-card))', fontSize: fs.body, color: 'var(--color-text-secondary)' }}>
+                            <div role="status" style={{ display: 'flex', alignItems: 'center', gap: space[6], marginBottom: 16, padding: '10px 16px', borderRadius: radius.xl, border: '1px solid color-mix(in srgb, var(--color-success) 45%, var(--color-border))', background: 'color-mix(in srgb, var(--color-success) 10%, var(--color-bg-card))', fontSize: fs.body, color: 'var(--color-text-secondary)' }}>
                                 <span style={{ flex: 1, minWidth: 0 }}>
                                     {t('demo.handoff', { defaultValue: 'Your account was detected — showing your own records now.' })}
                                 </span>
@@ -1554,13 +1554,13 @@ const App = () => {
                                         justifyContent: 'space-between',
                                         alignItems: 'center',
                                         flexWrap: 'wrap',
-                                        rowGap: 8,
-                                        columnGap: 12,
+                                        rowGap: space[4],
+                                        columnGap: space[6],
                                         minWidth: 0,
                                     }}>
                                         {/* Primary: Matches ↔ Statistics segmented control. Filters (mode + season)
                                             sit on the right for both views so they never move when switching. */}
-                                        <div role="tablist" style={{ display: 'inline-flex', padding: 3, gap: 2, borderRadius: 8, background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', flexShrink: 0 }}>
+                                        <div role="tablist" style={{ display: 'inline-flex', padding: 3, gap: space[1], borderRadius: radius.md, background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', flexShrink: 0 }}>
                                             {([
                                                 { id: 'DASHBOARD', domId: 'records-matches', icon: <FaList size={12} />, label: t('records.matches', { defaultValue: 'Matches' }) },
                                                 { id: 'STATISTICS', domId: 'nav-statistics', icon: <FaChartBar size={12} />, label: t('nav.statistics') },
@@ -1575,9 +1575,9 @@ const App = () => {
                                                         onMouseDown={(e) => e.preventDefault()}
                                                         onClick={() => setMainTab(id)}
                                                         style={{
-                                                            display: 'inline-flex', alignItems: 'center', gap: 6,
+                                                            display: 'inline-flex', alignItems: 'center', gap: space[3],
                                                             padding: isNarrowLayout ? '6px 12px' : '7px 16px',
-                                                            borderRadius: 6, border: 'none', cursor: 'pointer',
+                                                            borderRadius: radius.sm, border: 'none', cursor: 'pointer',
                                                             fontSize: fs.body, fontWeight: 700, whiteSpace: 'nowrap',
                                                             background: active ? 'var(--color-accent)' : 'transparent',
                                                             color: active ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
@@ -1590,8 +1590,8 @@ const App = () => {
                                                 );
                                             })}
                                         </div>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? 8 : 10, flexShrink: 0, marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                                                <div style={{ display: 'flex', gap: 5, background: 'var(--color-bg-deep)', padding: 4, borderRadius: 6, flexShrink: 0 }}>
+                                        <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? space[4] : space[5], flexShrink: 0, marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                                                <div style={{ display: 'flex', gap: 5, background: 'var(--color-bg-deep)', padding: 4, borderRadius: radius.sm, flexShrink: 0 }}>
                                                     {(["BR", "RANKED", "TRIO", "DUO"] as const).map(tab => (
                                                         <button
                                                             key={tab}
@@ -1600,7 +1600,7 @@ const App = () => {
                                                             onClick={() => setActiveTab(tab)}
                                                             style={{
                                                                 padding: '6px 12px', fontSize: fs.label, fontWeight: 'bold',
-                                                                border: 'none', borderRadius: 4, cursor: 'pointer',
+                                                                border: 'none', borderRadius: radius.xs, cursor: 'pointer',
                                                                 background: activeTab === tab ? 'var(--color-bg-card-hover)' : 'transparent',
                                                                 color: activeTab === tab ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
                                                                 outline: 'none', boxShadow: 'none',
@@ -1675,7 +1675,7 @@ const App = () => {
                                 ) : (
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '15px' }}>
                                         {favorites.map(fav => (
-                                            <div key={fav.uid} onClick={() => { if (fav.uid) void handleSelectUser({ ...fav, uid: fav.uid }); }} style={{ background: 'var(--color-bg-card)', padding: '20px', borderRadius: '10px', border: '1px solid var(--color-border)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', transition: 'transform 0.2s, background 0.2s', position: 'relative' }} onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-bg-card-hover)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'var(--color-bg-card)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
+                                            <div key={fav.uid} onClick={() => { if (fav.uid) void handleSelectUser({ ...fav, uid: fav.uid }); }} style={{ background: 'var(--color-bg-card)', padding: '20px', borderRadius: radius.lg, border: '1px solid var(--color-border)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', transition: 'transform 0.2s, background 0.2s', position: 'relative' }} onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-bg-card-hover)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'var(--color-bg-card)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
                                                 <div onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (fav.uid) handleRemoveFavorite(fav.uid); }} style={{ position: 'absolute', top: '10px', right: '10px', width: '24px', height: '24px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)', color: 'var(--color-text-muted)', fontSize: fs.bodyLg, transition: 'all 0.2s', zIndex: 100 }} onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-accent-hover)'; e.currentTarget.style.color = 'var(--color-text-primary)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(0,0,0,0.4)'; e.currentTarget.style.color = 'var(--color-text-dim)'; }}>✕</div>
                                                 <img src={`/images/${(fav.legend || 'unknown').toLowerCase()}.png`} alt={fav.name} style={{ width: '60px', height: '60px', borderRadius: '50%', objectFit: 'cover', marginBottom: '10px', border: '2px solid var(--color-border-light)', background: 'var(--color-bg-deep)' }} onError={(e) => { (e.target as HTMLImageElement).src = '/images/unknown.png'; }} />
                                                 <div style={{ fontSize: fs.title, fontWeight: 'bold', color: 'var(--color-text-primary)', marginBottom: '5px', textAlign: 'center', width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fav.name}</div>
@@ -1725,7 +1725,7 @@ const App = () => {
                                                 color: 'var(--color-text-secondary)',
                                                 padding: '5px 12px',
                                                 cursor: 'pointer',
-                                                borderRadius: 999,
+                                                borderRadius: radius.full,
                                                 fontSize: fs.label,
                                                 fontWeight: 700,
                                                 boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
@@ -1736,7 +1736,7 @@ const App = () => {
                                     </div>
                                 )}
                                 {firstRecordId && mainTab === 'DASHBOARD' && history[0]?.matchId === firstRecordId && (
-                                    <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12, padding: '12px 16px', borderRadius: 12, border: '1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border))', background: 'color-mix(in srgb, var(--color-accent) 12%, var(--color-bg-card))' }}>
+                                    <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12, padding: '12px 16px', borderRadius: radius.xl, border: '1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border))', background: 'color-mix(in srgb, var(--color-accent) 12%, var(--color-bg-card))' }}>
                                         <span style={{ fontSize: fs.bodySm, fontWeight: 900, color: 'var(--color-accent)', whiteSpace: 'nowrap' }}>
                                             {t('firstRun.recordedTitle', { defaultValue: 'First match recorded!' })}
                                         </span>
@@ -1758,11 +1758,11 @@ const App = () => {
                                                 if (result.success && result.window) overwolf.windows.dragMove(result.window.id);
                                             });
                                         }}
-                                        style={{ display: 'flex', flexDirection: 'column', textAlign: 'center', padding: '40px', color: 'var(--color-text-subtle)', border: '2px dashed var(--color-border)', borderRadius: '10px', alignItems: 'center', justifyContent: 'center', cursor: 'default' }}
+                                        style={{ display: 'flex', flexDirection: 'column', textAlign: 'center', padding: '40px', color: 'var(--color-text-subtle)', border: '2px dashed var(--color-border)', borderRadius: radius.lg, alignItems: 'center', justifyContent: 'center', cursor: 'default' }}
                                     >
                                         <>
                                             <div style={{ marginBottom: '15px', fontSize: fs.bodyLg, lineHeight: '1.5', color: 'var(--color-text-muted)' }}>{t('match.emptyTitle')}<br />{t('match.emptyDesc')}</div>
-                                            <button onClick={startTutorial} style={{ background: 'var(--color-warning)', color: 'var(--color-text-primary)', border: 'none', padding: '10px 20px', borderRadius: '6px', fontSize: fs.body, fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.2)', transition: 'transform 0.2s, background 0.2s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-warning-hover)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--color-warning)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
+                                            <button onClick={startTutorial} style={{ background: 'var(--color-warning)', color: 'var(--color-text-primary)', border: 'none', padding: '10px 20px', borderRadius: radius.sm, fontSize: fs.body, fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: space[4], boxShadow: '0 4px 6px rgba(0,0,0,0.2)', transition: 'transform 0.2s, background 0.2s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-warning-hover)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--color-warning)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
                                                 <FaQuestionCircle /> {t('controls.tutorial')}
                                             </button>
                                         </>
@@ -1773,7 +1773,7 @@ const App = () => {
                                             <ProfileLoadingOverlay label={`${t('sync.syncingArchive')} (${downloadProgress})`} />
                                         )}
                                     {/* pt: room for incomplete badge poking above the first card corner */}
-                                    <div style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '8px' }}>
+                                    <div style={{ display: 'flex', flexDirection: 'column', gap: space[6], paddingTop: '8px' }}>
                                         {currentMatches.map((match) => {
                                             const isIncomplete = isIncompleteMatchStats(match);
                                             const displayRank = (match.placement === 1 || match.placement === '1') ? 1 : match.placement;
@@ -1796,7 +1796,7 @@ const App = () => {
                                                 ? t('match.dataQualityTooltip', { signals: incompleteSignals })
                                                 : t('match.dataQualityIncomplete');
                                             return (
-                                                <div key={match.matchId} data-match-id={match.matchId} style={{ position: 'relative', borderRadius: '8px' }}>
+                                                <div key={match.matchId} data-match-id={match.matchId} style={{ position: 'relative', borderRadius: radius.md }}>
                                                     {isIncomplete && (
                                                         <span
                                                             title={incompleteTooltip}
@@ -1826,7 +1826,7 @@ const App = () => {
                                                             </svg>
                                                         </span>
                                                     )}
-                                                    <div style={{ background: 'var(--color-bg-card)', borderRadius: '8px', overflow: 'hidden', boxShadow: '0 2px 5px rgba(0,0,0,0.2)', border: '1px solid var(--color-border)' }}>
+                                                    <div style={{ background: 'var(--color-bg-card)', borderRadius: radius.md, overflow: 'hidden', boxShadow: '0 2px 5px rgba(0,0,0,0.2)', border: '1px solid var(--color-border)' }}>
                                                     <div
                                                         role="button"
                                                         tabIndex={0}
@@ -1837,10 +1837,10 @@ const App = () => {
                                                             if (e.target !== e.currentTarget) return;
                                                             if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); prefetchMatchDetail(match.matchId); e.currentTarget.click(); }
                                                         }}
-                                                        style={{ display: 'flex', alignItems: 'center', padding: isNarrowLayout ? '12px 12px' : '15px 20px', cursor: 'pointer', borderLeft: `6px solid ${isIncomplete ? 'var(--color-warning)' : getRankColor(displayRank)}`, background: isExpanded ? 'var(--color-bg-card-hover)' : 'var(--color-bg-card)', transition: 'background 0.2s', opacity: loadingDetailMatchId === match.matchId ? 0.75 : 1, minWidth: 0, gap: isNarrowLayout ? '10px' : undefined }}
+                                                        style={{ display: 'flex', alignItems: 'center', padding: isNarrowLayout ? '12px 12px' : '15px 20px', cursor: 'pointer', borderLeft: `6px solid ${isIncomplete ? 'var(--color-warning)' : getRankColor(displayRank)}`, background: isExpanded ? 'var(--color-bg-card-hover)' : 'var(--color-bg-card)', transition: 'background 0.2s', opacity: loadingDetailMatchId === match.matchId ? 0.75 : 1, minWidth: 0, gap: isNarrowLayout ? space[5] : undefined }}
                                                     >
                                                         <div style={{ position: 'relative', width: isNarrowLayout ? '42px' : '50px', height: isNarrowLayout ? '42px' : '50px', marginRight: isNarrowLayout ? 0 : '20px', flexShrink: 0 }}>
-                                                            <div style={{ width: '100%', height: '100%', borderRadius: '10px', background: 'var(--color-bg-sub-header)', overflow: 'hidden', border: '2px solid var(--color-border-light)' }}>
+                                                            <div style={{ width: '100%', height: '100%', borderRadius: radius.lg, background: 'var(--color-bg-sub-header)', overflow: 'hidden', border: '2px solid var(--color-border-light)' }}>
                                                                 <img src={`/images/${legendFile}.png`} alt={match.legend || "?"} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.1)' }} onError={(e) => { (e.target as HTMLImageElement).src = '/images/unknown.png'; }} />
                                                             </div>
                                                             <div style={{ position: 'absolute', top: 0, left: 0, background: 'color-mix(in srgb, var(--color-bg-deep) 80%, transparent)', color: 'var(--color-text-secondary)', fontSize: fs.caption, padding: '2px 4px', borderBottomRightRadius: '5px', fontWeight: 'bold', lineHeight: '1', whiteSpace: 'nowrap', pointerEvents: 'none' }}>{timeLabel}</div>
@@ -1852,7 +1852,7 @@ const App = () => {
                                                             gridTemplateColumns: isNarrowLayout
                                                                 ? 'minmax(0, 0.55fr) minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, 0.95fr) minmax(0, 0.85fr)'
                                                                 : 'minmax(0, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.35fr) repeat(4, minmax(0, 1fr))',
-                                                            gap: isNarrowLayout ? '6px' : '10px',
+                                                            gap: isNarrowLayout ? space[3] : space[5],
                                                             alignItems: 'center',
                                                             minWidth: 0,
                                                         }}>
@@ -1931,7 +1931,7 @@ const App = () => {
                                                     style={{
                                                         padding: '8px 14px', background: effectiveCurrentPage === 1 ? 'var(--color-bg-card-hover)' : 'var(--color-border-light)',
                                                         color: effectiveCurrentPage === 1 ? 'var(--color-text-faint)' : 'var(--color-text-primary)', border: 'none',
-                                                        borderRadius: '6px', cursor: effectiveCurrentPage === 1 ? 'not-allowed' : 'pointer',
+                                                        borderRadius: radius.sm, cursor: effectiveCurrentPage === 1 ? 'not-allowed' : 'pointer',
                                                         fontWeight: 'bold', transition: 'background 0.2s'
                                                     }}
                                                 >
@@ -1947,14 +1947,14 @@ const App = () => {
                                                     style={{ 
                                                         padding: '8px 20px', background: effectiveCurrentPage === 1 ? 'var(--color-bg-card-hover)' : 'var(--color-border-light)', 
                                                         color: effectiveCurrentPage === 1 ? 'var(--color-text-faint)' : 'var(--color-text-primary)', border: 'none', 
-                                                        borderRadius: '6px', cursor: effectiveCurrentPage === 1 ? 'not-allowed' : 'pointer',
+                                                        borderRadius: radius.sm, cursor: effectiveCurrentPage === 1 ? 'not-allowed' : 'pointer',
                                                         fontWeight: 'bold', transition: 'background 0.2s'
                                                     }}
                                                 >
                                                     {t('controls.prev')}
                                                 </button>
                                                 
-                                                <span style={{ fontSize: fs.bodyLg, color: 'var(--color-text-dim)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                                <span style={{ fontSize: fs.bodyLg, color: 'var(--color-text-dim)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: space[4] }}>
                                                     {t('controls.page')} <span style={{color: 'var(--color-text-primary)'}}>{effectiveCurrentPage}</span> {t('controls.of')} {totalPages}
                                                     {isFetchingHistoryPage && <FaSync className="spin-animation" size={12} />}
                                                 </span>
@@ -1968,7 +1968,7 @@ const App = () => {
                                                     style={{ 
                                                         padding: '8px 20px', background: effectiveCurrentPage === totalPages ? 'var(--color-bg-card-hover)' : 'var(--color-border-light)', 
                                                         color: effectiveCurrentPage === totalPages ? 'var(--color-text-faint)' : 'var(--color-text-primary)', border: 'none', 
-                                                        borderRadius: '6px', cursor: effectiveCurrentPage === totalPages ? 'not-allowed' : 'pointer',
+                                                        borderRadius: radius.sm, cursor: effectiveCurrentPage === totalPages ? 'not-allowed' : 'pointer',
                                                         fontWeight: 'bold', transition: 'background 0.2s'
                                                     }}
                                                 >
