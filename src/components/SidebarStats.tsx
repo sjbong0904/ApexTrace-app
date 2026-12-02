@@ -464,10 +464,10 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                 </div>
             );
         }
-        // Wide strip: the blocks get the main share and the summary is a narrow column of three rows
-        // (24% of the width, 170–280px) as tall as the two block rows. Blocks stay square: the row height
-        // follows the block width, so wide windows get a taller strip rather than a wider summary.
-        const summaryWidth = Math.round(Math.min(280, Math.max(170, rootWidth * 0.24)));
+        // Wide strip: blocks : summary = 76 : 24 of the width at every window size (the free 1366 look),
+        // summary at least 170px. Blocks stay square: the row height follows the block width, so wider
+        // windows get a taller strip, and the summary rows grow with it.
+        const summaryWidth = Math.round(Math.max(170, rootWidth * 0.24));
         const blockWidth = (rootWidth - summaryWidth - 12 - 9 * 3) / BLOCKS_PER_ROW;
         const rowHeight = Math.max(40, Math.floor(blockWidth));
         return (
