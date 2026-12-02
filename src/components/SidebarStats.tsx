@@ -15,7 +15,7 @@ import {
 } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import { RP_RANGES, rpChartSlots, showRpDots, sliceRpRange, type RpRange } from '../utils/rpRange';
-import { fs, space, radius, c, controlH } from '../theme';
+import { fs, space, radius, c, controlH, segmentedGroup } from '../theme';
 
 interface SidebarStatsProps {
     history: MatchHistory[];
@@ -102,7 +102,7 @@ const axisLabelStyle: React.CSSProperties = {
 const rankNameOf = (m: MatchHistory): string | null => (m as { rank?: { name?: string } }).rank?.name ?? null;
 
 /** Actual RP per ranked game, oldest → newest; line, dots and tier floors use tier colors. */
-const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boolean; slots: number }) => {
+const RpChangeChart = ({ games, dense, slots, toggle }: { games: RpPoint[]; dense: boolean; slots: number; toggle?: React.ReactNode }) => {
     const { t } = useTranslation();
     const dots = showRpDots(slots);
     const values = games.map((g) => g.rp);
@@ -134,17 +134,20 @@ const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boole
     const latest = games[games.length - 1];
     const net = games.length > 1 ? latest.rp - games[0].rp : 0;
     const fmtDelta = (v: number) => (v > 0 ? `+${formatNumber(v)}` : formatNumber(v));
+    const trendTitle = t('sidebarStats.rpTrendTitle', { count: games.length, defaultValue: 'RP · last {{count}} ranked' });
 
     // Min height keeps a ~100px plot when the row is short (free view, compact profile card);
     // premium rows are taller (plot ≥ 103px at 1080), so this never kicks in there.
     return (
         <div style={{ flex: 1, minHeight: dense ? 136 : 140, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: space[4], marginBottom: 4, flexShrink: 0 }}>
-                <span style={{ fontSize: fs.caption, fontWeight: 600, color: 'var(--color-text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                    {t('sidebarStats.rpTrendTitle', { count: games.length, defaultValue: 'RP · last {{count}} ranked' })}
-                </span>
+            {/* Header row: current RP + net change (left), range toggle (right). The "RP · last N ranked"
+                caption is the tooltip, since the toggle already says which range is shown. */}
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: space[4], marginBottom: 6, flexShrink: 0, minWidth: 0 }}>
                 {latest ? (
-                    <span style={{ display: 'inline-flex', gap: space[3], alignItems: 'baseline', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
+                    <span
+                        title={trendTitle}
+                        style={{ display: 'inline-flex', gap: space[3], alignItems: 'baseline', minWidth: 0, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' }}
+                    >
                         <span style={{ fontSize: fs.label, fontWeight: 'bold', color: colors[colors.length - 1] }}>
                             {formatNumber(latest.rp)} RP
                         </span>
@@ -154,7 +157,12 @@ const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boole
                             </span>
                         ) : null}
                     </span>
-                ) : null}
+                ) : (
+                    <span style={{ fontSize: fs.caption, fontWeight: 600, color: 'var(--color-text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {trendTitle}
+                    </span>
+                )}
+                {toggle}
             </div>
             {games.length === 0 ? (
                 <div style={{
@@ -256,6 +264,9 @@ const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boole
     );
 };
 
+/** Gap between placement blocks; the stacked summary row uses the same grid gap so its edges line up. */
+const blocksGap = (dense: boolean): string | number => (dense ? 3 : space[2]);
+
 /** 20 placement blocks, 10 per row; newest game is the top-left block. */
 const PlacementBlocks = ({ games, dense, stacked }: { games: MatchHistory[]; dense: boolean; stacked: boolean }) => {
     const { t } = useTranslation();
@@ -265,7 +276,7 @@ const PlacementBlocks = ({ games, dense, stacked }: { games: MatchHistory[]; den
             display: 'grid',
             gridTemplateColumns: `repeat(${BLOCKS_PER_ROW}, minmax(0, 1fr))`,
             gridTemplateRows: stacked ? 'repeat(2, auto)' : 'repeat(2, minmax(0, 1fr))',
-            gap: dense ? 3 : space[2],
+            gap: blocksGap(dense),
             minWidth: 0,
             height: stacked ? 'auto' : '100%',
         }}>
@@ -402,21 +413,9 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
 
     const gap = dense ? 6 : 8;
 
-    return (
-        <div ref={rootRef} style={{
-            width: '100%',
-            height: '100%',
-            padding: isInline ? (dense ? '10px 8px' : '12px 12px 10px') : '12px 10px',
-            boxSizing: 'border-box',
-            display: 'flex',
-            flexDirection: 'column',
-            gap,
-            background: isInline ? 'transparent' : 'var(--color-bg-sub-header)',
-            minHeight: 0,
-        }}>
-            {/* RP range toggle (20 / 50 / split or season), right-aligned above the chart. */}
-            {allRpGames.length > 0 ? (
-                    <div role="group" aria-label="RP" style={{ alignSelf: 'flex-end', display: 'flex', gap: space[1], background: 'var(--color-bg-deep)', padding: 2, borderRadius: radius.sm, flexShrink: 0 }}>
+    /** RP range toggle (20 / 50 / split or season), shown on the chart header row. */
+    const rangeToggle = allRpGames.length > 0 ? (
+                    <div role="group" aria-label="RP" style={{ ...segmentedGroup, height: 'auto' }}>
                         {RP_RANGES.map((r) => {
                             const active = rpRange === r;
                             return (
@@ -436,20 +435,39 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                             );
                         })}
                     </div>
-            ) : null}
+            ) : null;
 
-            {/* Rows 1–2: RP change per game. */}
-            <RpChangeChart games={rpGames} dense={dense} slots={rpChartSlots(rpGames.length, rpRange)} />
-
+    return (
+        <div ref={rootRef} style={{
+            width: '100%',
+            height: '100%',
+            padding: isInline ? (dense ? '10px 8px' : '12px 12px 10px') : '12px 10px',
+            boxSizing: 'border-box',
+            display: 'flex',
+            flexDirection: 'column',
+            gap,
+            background: isInline ? 'transparent' : 'var(--color-bg-sub-header)',
+            minHeight: 0,
+        }}>
+            {/* Rows 1–2: RP change per game; the range toggle sits on the chart's header row. */}
+            <RpChangeChart games={rpGames} dense={dense} slots={rpChartSlots(rpGames.length, rpRange)} toggle={rangeToggle} />
             {/* Row 3: placement blocks (cols 1–2) | summary stack (col 3). */}
             {stacked ? (
                 <>
                     <PlacementBlocks games={recentMatches} dense={dense} stacked />
                     {summary ? (
-                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: dense ? space[2] : space[3], flexShrink: 0, minWidth: 0 }}>
-                            <SummaryStat stacked dense={dense} label={t('sidebarStats.avgPlacement')} value={`#${summary.avgPlacement}`} color={getAvgPlacementColor(summary.avgPlacement)} />
-                            <SummaryStat stacked dense={dense} label={t('statistics.legends.kd', { defaultValue: 'K/D' })} value={summary.kd} color={getKdColor(summary.kd)} />
-                            <SummaryStat stacked dense={dense} label={t('sidebarStats.avgDamage')} value={formatNumber(summary.avgDamage)} color={getAvgDamageColor(summary.avgDamage)} />
+                        // Same 10-column grid and gap as the placement blocks, cells spanning 3 / 3 / 4
+                        // columns, so the cell edges continue the gaps between the blocks above.
+                        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${BLOCKS_PER_ROW}, minmax(0, 1fr))`, gap: blocksGap(dense), flexShrink: 0, minWidth: 0 }}>
+                            <div style={{ gridColumn: 'span 3', minWidth: 0, display: 'flex' }}>
+                                <SummaryStat stacked dense={dense} label={t('sidebarStats.avgPlacement')} value={`#${summary.avgPlacement}`} color={getAvgPlacementColor(summary.avgPlacement)} />
+                            </div>
+                            <div style={{ gridColumn: 'span 3', minWidth: 0, display: 'flex' }}>
+                                <SummaryStat stacked dense={dense} label={t('statistics.legends.kd', { defaultValue: 'K/D' })} value={summary.kd} color={getKdColor(summary.kd)} />
+                            </div>
+                            <div style={{ gridColumn: 'span 4', minWidth: 0, display: 'flex' }}>
+                                <SummaryStat stacked dense={dense} label={t('sidebarStats.avgDamage')} value={formatNumber(summary.avgDamage)} color={getAvgDamageColor(summary.avgDamage)} />
+                            </div>
                         </div>
                     ) : null}
                 </>

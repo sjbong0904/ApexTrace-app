@@ -101,6 +101,7 @@
   --control-h-xs:   24px;
   --control-h-sm:   32px;
   --control-h-icon: 28px;
+  --control-h-group: 36px;
 }
 
 :root[data-theme="dark"]  { color-scheme: dark; }
@@ -294,6 +295,13 @@ button.btn-tab:focus-visible {
   padding: 0 28px 0 12px;
   font-size: var(--font-size-body);
   min-width: 120px;
+}
+
+/* Same height and surface as the segmented groups it sits next to (control row). */
+.app-select--group {
+  height: var(--control-h-group);
+  background: var(--color-bg-deep);
+  border-color: var(--color-border);
 }
 
 .app-select-wrap__icon {

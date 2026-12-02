@@ -60,7 +60,7 @@ import {
     removeRecentSearch,
     type RecentSearchProfile,
 } from './utils/recentSearches';
-import { fs, space, radius, controlH } from './theme';
+import { fs, space, radius, controlH, segmentedGroup } from './theme';
 
 interface Season {
   id: number;
@@ -1566,7 +1566,7 @@ const App = () => {
                                     }}>
                                         {/* Primary: Matches ↔ Statistics segmented control. Filters (mode + season)
                                             sit on the right for both views so they never move when switching. */}
-                                        <div role="tablist" style={{ display: 'inline-flex', padding: 3, gap: space[1], borderRadius: radius.md, background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', flexShrink: 0 }}>
+                                        <div role="tablist" style={segmentedGroup}>
                                             {([
                                                 { id: 'DASHBOARD', domId: 'records-matches', icon: <FaList size={12} />, label: t('records.matches', { defaultValue: 'Matches' }) },
                                                 { id: 'STATISTICS', domId: 'nav-statistics', icon: <FaChartBar size={12} />, label: t('nav.statistics') },
@@ -1583,7 +1583,7 @@ const App = () => {
                                                         style={{
                                                             display: 'inline-flex', alignItems: 'center', gap: space[3],
                                                             padding: isNarrowLayout ? '6px 12px' : '7px 16px', minHeight: controlH.sm,
-                                                            borderRadius: radius.sm, border: 'none', cursor: 'pointer',
+                                                            borderRadius: radius.xs, border: 'none', cursor: 'pointer',
                                                             fontSize: fs.body, fontWeight: 700, whiteSpace: 'nowrap',
                                                             background: active ? 'var(--color-accent)' : 'transparent',
                                                             color: active ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
@@ -1597,7 +1597,7 @@ const App = () => {
                                             })}
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? space[4] : space[5], flexShrink: 0, marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                                                <div style={{ display: 'flex', gap: space[2], background: 'var(--color-bg-deep)', padding: 2, borderRadius: radius.sm, flexShrink: 0 }}>
+                                                <div style={segmentedGroup}>
                                                     {(["BR", "RANKED", "TRIO", "DUO"] as const).map(tab => (
                                                         <button
                                                             key={tab}

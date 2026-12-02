@@ -40,9 +40,10 @@ export interface SizeTokens {
     radius: { xs: number; sm: number; md: number; lg: number; xl: number; full: number };
     /**
      * Minimum control heights (click area). xs: mini toggles next to text (RP range);
-     * sm: pills / segmented buttons / tabs; icon: icon-only buttons (refresh).
+     * sm: pills / segmented buttons / tabs; icon: icon-only buttons (refresh);
+     * group: a segmented group or select sitting in a control row (sm button + 1px border + 1px padding).
      */
-    controlH: { xs: number; sm: number; icon: number };
+    controlH: { xs: number; sm: number; icon: number; group: number };
 }
 
 export interface SizePreset {
@@ -69,7 +70,7 @@ export const defaultSizes: SizePreset = {
         },
         space: [2, 4, 6, 8, 10, 12, 16, 20, 24],
         radius: { xs: 4, sm: 6, md: 8, lg: 10, xl: 12, full: 999 },
-        controlH: { xs: 24, sm: 32, icon: 28 },
+        controlH: { xs: 24, sm: 32, icon: 28, group: 36 },
     },
 };
 

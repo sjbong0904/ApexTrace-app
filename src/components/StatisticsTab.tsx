@@ -65,7 +65,7 @@ import {
 import { WEAPONS_DB, type WeaponCategory } from '../utils/WeaponsData';
 import RankProgressChart from './RankProgressChart';
 import PremiumBlurGate, { type PremiumTeaser } from './PremiumBlurGate';
-import { fs, fsPx, space, radius, c, CHART_COLORS, controlH } from '../theme';
+import { fs, fsPx, space, radius, c, CHART_COLORS, controlH, segmentedGroup } from '../theme';
 
 const AvgPlacementCell = ({ value, padding = '10px 12px' }: { value: string; padding?: string }) => (
     <td style={{ padding, textAlign: 'center', fontWeight: 'bold', color: value === '-' ? 'var(--color-text-faint)' : getAvgPlacementColor(value) }}>
@@ -4355,7 +4355,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
 
                 {!isModeControlled && (
                 <div style={{ display: 'flex', gap: space[5], alignItems: 'center', flex: '0 0 auto', marginLeft: overviewOnly ? 0 : 'auto' }}>
-                    <div style={{ display: 'flex', gap: space[2], background: 'var(--color-bg-deep)', padding: 2, borderRadius: radius.sm, flexShrink: 0 }}>
+                    <div style={segmentedGroup}>
                         {(['ALL', 'RANKED', 'TRIO', 'DUO'] as const).map(mode => (
                             <button
                                 key={mode}

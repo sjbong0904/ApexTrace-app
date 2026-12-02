@@ -25,7 +25,7 @@ describe('size tokens', () => {
         });
         expect(defaultSizes.tokens.space).toEqual([2, 4, 6, 8, 10, 12, 16, 20, 24]);
         expect(defaultSizes.tokens.radius).toEqual({ xs: 4, sm: 6, md: 8, lg: 10, xl: 12, full: 999 });
-        expect(defaultSizes.tokens.controlH).toEqual({ xs: 24, sm: 32, icon: 28 });
+        expect(defaultSizes.tokens.controlH).toEqual({ xs: 24, sm: 32, icon: 28, group: 36 });
     });
 
     it('no text below 9px, controls at least 24px', () => {

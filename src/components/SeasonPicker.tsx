@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import AppSelect from './AppSelect';
 import type { SeasonBoundary } from '../utils/seasons';
 import { findSeasonGroup, groupSeasons, splitNumberOf } from '../utils/seasonGroups';
-import { fs, space, radius, controlH } from '../theme';
+import { fs, space, radius, controlH, segmentedGroup } from '../theme';
 
 interface SeasonPickerProps {
     seasons: SeasonBoundary[];
@@ -55,7 +55,7 @@ const SeasonPicker = ({ seasons, selectedSeasonId, wholeSeason, onChange, compac
     return (
         <div style={{ display: 'flex', alignItems: 'center', gap: compact ? space[4] : space[5], flexShrink: 0, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             <AppSelect
-                sizeVariant="md"
+                sizeVariant="group"
                 value={group?.key ?? ''}
                 onChange={(e) => {
                     const next = groups.find((g) => g.key === e.target.value);
@@ -67,7 +67,7 @@ const SeasonPicker = ({ seasons, selectedSeasonId, wholeSeason, onChange, compac
                     <option key={g.key} value={g.key}>{seasonLabel(g)}</option>
                 ))}
             </AppSelect>
-            <div role="group" aria-label={t('seasonPicker.splitGroup', { defaultValue: 'Split' })} style={{ display: 'flex', gap: space[2], background: 'var(--color-bg-deep)', padding: 2, borderRadius: radius.sm, flexShrink: 0 }}>
+            <div role="group" aria-label={t('seasonPicker.splitGroup', { defaultValue: 'Split' })} style={segmentedGroup}>
                 {slots.map(({ number, split }) => {
                     const disabled = !split;
                     const active = !disabled && !wholeActive && split.id === selectedSeasonId;
