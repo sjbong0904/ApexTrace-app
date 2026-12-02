@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MatchHistory } from '../utils/match';
 import { hasUsableMatchStats } from '../utils/match';
@@ -28,6 +28,8 @@ interface SidebarStatsProps {
 
 const RECENT_COUNT = 20;
 const BLOCKS_PER_ROW = 10;
+/** Below this own width the summary moves under full-width placement blocks (free view with ads rail). */
+const STACKED_MAX_WIDTH = 560;
 
 type SummaryView = {
     avgPlacement: string;
@@ -48,16 +50,17 @@ const parsePlacement = (m: MatchHistory): number | null => {
     return Number.isFinite(raw) && raw > 0 ? raw : null;
 };
 
-const SummaryStat = ({ label, value, color = 'var(--color-text-primary)', dense }: {
-    label: string; value: string; color?: string; dense: boolean;
+const SummaryStat = ({ label, value, color = 'var(--color-text-primary)', dense, stacked = false }: {
+    label: string; value: string; color?: string; dense: boolean; stacked?: boolean;
 }) => (
     <div style={{
         flex: 1,
         minHeight: 0,
         display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: space[4],
+        ...(stacked ? { flexDirection: 'column' as const } : {}),
+        alignItems: stacked ? 'flex-start' : 'center',
+        justifyContent: stacked ? 'center' : 'space-between',
+        gap: stacked ? space[1] : space[4],
         padding: dense ? '4px 8px' : '6px 10px',
         borderRadius: radius.md,
         border: '1px solid var(--color-border)',
@@ -132,8 +135,10 @@ const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boole
     const net = games.length > 1 ? latest.rp - games[0].rp : 0;
     const fmtDelta = (v: number) => (v > 0 ? `+${formatNumber(v)}` : formatNumber(v));
 
+    // Min height keeps a ~100px plot when the row is short (free view, compact profile card);
+    // premium rows are taller (plot ≥ 103px at 1080), so this never kicks in there.
     return (
-        <div style={{ flex: 1, minHeight: dense ? 84 : 100, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
+        <div style={{ flex: 1, minHeight: dense ? 136 : 140, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: space[4], marginBottom: 4, flexShrink: 0 }}>
                 <span style={{ fontSize: fs.caption, fontWeight: 600, color: 'var(--color-text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                     {t('sidebarStats.rpTrendTitle', { count: games.length, defaultValue: 'RP · last {{count}} ranked' })}
@@ -252,17 +257,17 @@ const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boole
 };
 
 /** 20 placement blocks, 10 per row; newest game is the top-left block. */
-const PlacementBlocks = ({ games, dense }: { games: MatchHistory[]; dense: boolean }) => {
+const PlacementBlocks = ({ games, dense, stacked }: { games: MatchHistory[]; dense: boolean; stacked: boolean }) => {
     const { t } = useTranslation();
     const slots = Array.from({ length: RECENT_COUNT }, (_, i) => games[i] ?? null);
     return (
         <div style={{
             display: 'grid',
             gridTemplateColumns: `repeat(${BLOCKS_PER_ROW}, minmax(0, 1fr))`,
-            gridTemplateRows: 'repeat(2, minmax(0, 1fr))',
+            gridTemplateRows: stacked ? 'repeat(2, auto)' : 'repeat(2, minmax(0, 1fr))',
             gap: dense ? 3 : space[2],
             minWidth: 0,
-            height: '100%',
+            height: stacked ? 'auto' : '100%',
         }}>
             {slots.map((m, i) => {
                 if (!m) {
@@ -271,6 +276,7 @@ const PlacementBlocks = ({ games, dense }: { games: MatchHistory[]; dense: boole
                             borderRadius: radius.sm,
                             border: '1px dashed var(--color-border)',
                             minHeight: dense ? 24 : 28,
+                            ...(stacked ? { aspectRatio: '1 / 1', maxHeight: 36 } : {}),
                         }} />
                     );
                 }
@@ -302,6 +308,7 @@ const PlacementBlocks = ({ games, dense }: { games: MatchHistory[]; dense: boole
                             fontVariantNumeric: 'tabular-nums',
                             cursor: 'default',
                             overflow: 'hidden',
+                            ...(stacked ? { aspectRatio: '1 / 1', maxHeight: 36 } : {}),
                         }}
                     >
                         {place ?? '-'}
@@ -321,6 +328,8 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
     const { t } = useTranslation();
     const isInline = layout === 'inline';
     const [rpRange, setRpRange] = useState<RpRange>(20);
+    const [stacked, setStacked] = useState(false);
+    const rootRef = useRef<HTMLDivElement>(null);
 
     const recentMatches = useMemo(
         () => history.filter(m => isKnownLegend(m.legend) && hasUsableMatchStats(m)).slice(0, RECENT_COUNT),
@@ -358,6 +367,20 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
         };
     }, [recentMatches]);
 
+    useEffect(() => {
+        const el = rootRef.current;
+        if (!el || typeof ResizeObserver === 'undefined') return;
+
+        const update = (width: number) => setStacked(width > 0 && width < STACKED_MAX_WIDTH);
+
+        const observer = new ResizeObserver((entries) => {
+            const width = entries[0]?.contentRect.width ?? 0;
+            update(width);
+        });
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, [recentMatches.length, rpGames.length, summary]);
+
     if (recentMatches.length === 0 && rpGames.length === 0 && !summary) {
         return (
             <div style={{
@@ -381,7 +404,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
     const gap = dense ? 6 : 8;
 
     return (
-        <div style={{
+        <div ref={rootRef} style={{
             width: '100%',
             height: '100%',
             padding: isInline ? (dense ? '10px 8px' : '12px 12px 10px') : '12px 10px',
@@ -440,6 +463,18 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
             <RpChangeChart games={rpGames} dense={dense} slots={rpChartSlots(rpGames.length, rpRange)} />
 
             {/* Row 3: placement blocks (cols 1–2) | summary stack (col 3). */}
+            {stacked ? (
+                <>
+                    <PlacementBlocks games={recentMatches} dense={dense} stacked />
+                    {summary ? (
+                        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: dense ? space[2] : space[3], flexShrink: 0, minWidth: 0 }}>
+                            <SummaryStat stacked dense={dense} label={t('sidebarStats.avgPlacement')} value={`#${summary.avgPlacement}`} color={getAvgPlacementColor(summary.avgPlacement)} />
+                            <SummaryStat stacked dense={dense} label={t('statistics.legends.kd', { defaultValue: 'K/D' })} value={summary.kd} color={getKdColor(summary.kd)} />
+                            <SummaryStat stacked dense={dense} label={t('sidebarStats.avgDamage')} value={formatNumber(summary.avgDamage)} color={getAvgDamageColor(summary.avgDamage)} />
+                        </div>
+                    ) : null}
+                </>
+            ) : (
             <div style={{
                 display: 'grid',
                 gridTemplateColumns: 'minmax(0, 2fr) minmax(0, 1fr)',
@@ -447,7 +482,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                 flexShrink: 0,
                 minWidth: 0,
             }}>
-                <PlacementBlocks games={recentMatches} dense={dense} />
+                <PlacementBlocks games={recentMatches} dense={dense} stacked={false} />
                 <div style={{ display: 'flex', flexDirection: 'column', gap: dense ? 3 : space[2], minWidth: 0 }}>
                     {summary ? (
                         <>
@@ -458,6 +493,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                     ) : null}
                 </div>
             </div>
+            )}
         </div>
     );
 };

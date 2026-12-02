@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import ResizeHandles from './components/ResizeHandle';
-import { CONTENT_MAX_WIDTH, NARROW_LAYOUT_WIDTH, useWindowAutoResize } from './hooks/useWindowAutoResize';
+import { CONTENT_MAX_WIDTH, useWindowAutoResize } from './hooks/useWindowAutoResize';
+import { getLayoutFlags } from './utils/layoutWidth';
 import Navigation from './components/Navigation';
 import InlineProfileSection from './components/InlineProfileSection';
 import type { Match, PlayerCandidate, User } from './types';
@@ -146,7 +147,6 @@ const App = () => {
     const [windowWidth, setWindowWidth] = useState(() =>
         typeof window !== 'undefined' ? window.innerWidth : 1680,
     );
-    const isNarrowLayout = windowWidth < NARROW_LAYOUT_WIDTH;
 
     useEffect(() => {
         // ConfigController 로드 대기 후 window.SEASONS 읽기
@@ -236,6 +236,12 @@ const App = () => {
 
     /** Free: desktop ads. Premium: no ads + unlocked analytics. */
     const showDesktopAds = !isPremium && isDesktopWindow;
+    /**
+     * Layout decisions use the width left for content, not the window: the free view's ads rail
+     * takes ADS_RAIL_WIDTH, so a 1366 window there has less room than a 1080 premium window.
+     * Premium (no rail) gets exactly the old window-width behavior.
+     */
+    const { isNarrowLayout, showAllMatchColumns } = getLayoutFlags(windowWidth, showDesktopAds ? ADS_RAIL_WIDTH : 0);
     /** OW: pause via display:none (settings, covering modal, minimized) — keep instances mounted across tabs. */
     const adsPaused =
         mainTab === 'SETTINGS' || showSearchModal || isWindowMinimized || adsCoveredByDialog;
@@ -1849,9 +1855,11 @@ const App = () => {
                                                             flex: 1,
                                                             display: 'grid',
                                                             /* Rank needs less width → frees space for map/mode/stats when narrow */
-                                                            gridTemplateColumns: isNarrowLayout
-                                                                ? 'minmax(0, 0.55fr) minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, 0.95fr) minmax(0, 0.85fr)'
-                                                                : 'minmax(0, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.35fr) repeat(4, minmax(0, 1fr))',
+                                                            gridTemplateColumns: !isNarrowLayout
+                                                                ? 'minmax(0, 0.7fr) minmax(0, 1.1fr) minmax(0, 1.35fr) repeat(4, minmax(0, 1fr))'
+                                                                : showAllMatchColumns
+                                                                    ? 'minmax(0, 0.55fr) minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, 0.95fr) repeat(3, minmax(0, 0.85fr))'
+                                                                    : 'minmax(0, 0.55fr) minmax(0, 1.15fr) minmax(0, 1.35fr) minmax(0, 0.95fr) minmax(0, 0.85fr)',
                                                             gap: isNarrowLayout ? space[3] : space[5],
                                                             alignItems: 'center',
                                                             minWidth: 0,
@@ -1889,10 +1897,10 @@ const App = () => {
                                                             <div style={{ overflow: 'hidden', minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.map')}</div><div style={{ fontWeight: 'bold', color: 'var(--color-text-dim)', fontSize: isNarrowLayout ? fs.bodySm : fs.bodyLg, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }} title={normalizeMapDisplayName(match.map)}>{normalizeMapDisplayName(match.map)}</div></div>
                                                             <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.damage')}</div><div style={{ fontWeight: 'bold', color: isIncomplete || match.damage == null ? 'var(--color-text-faint)' : getAvgDamageColor(match.damage), fontSize: isNarrowLayout ? fs.bodyLg : fs.title }}>{isIncomplete || match.damage == null ? '-' : Math.round(match.damage)}</div></div>
                                                             <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.kills')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: isNarrowLayout ? fs.bodyLg : fs.title }}>{formatStat(match.kills)}</div></div>
-                                                            {!isNarrowLayout && (
+                                                            {showAllMatchColumns && (
                                                                 <>
-                                                                    <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.assists')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: fs.title }}>{formatStat(match.assists)}</div></div>
-                                                                    <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.knocks')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: fs.title }}>{formatStat(match.knocks)}</div></div>
+                                                                    <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.assists')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: isNarrowLayout ? fs.bodyLg : fs.title }}>{formatStat(match.assists)}</div></div>
+                                                                    <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.knocks')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: isNarrowLayout ? fs.bodyLg : fs.title }}>{formatStat(match.knocks)}</div></div>
                                                                 </>
                                                             )}
                                                         </div>
