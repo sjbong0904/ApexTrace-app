@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import type { ReactNode } from 'react';
 import { type Theme, darkTheme, ALL_THEMES } from './themes';
+import { defaultSizes, sizeCssVariables } from './sizes';
 import { ThemeContext } from './useTheme';
 
 const STORAGE_KEY = 'apex-trace-theme';
@@ -14,6 +15,14 @@ function applyCSSVariables(colors: Theme['colors']): void {
   (Object.entries(colors) as [string, string][]).forEach(([key, value]) => {
     root.style.setProperty(`--color-${toKebab(key)}`, value);
   });
+}
+
+/** Size preset → :root (only the default preset exists yet; see sizes.ts). */
+function applySizeVariables(): void {
+  const root = document.documentElement;
+  for (const [name, value] of Object.entries(sizeCssVariables(defaultSizes.tokens))) {
+    root.style.setProperty(name, value);
+  }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
@@ -33,6 +42,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   const toggleTheme = useCallback(() => {
     setThemeById(theme.id === 'dark' ? 'light' : 'dark');
   }, [theme.id, setThemeById]);
+
+  useEffect(() => {
+    applySizeVariables();
+  }, []);
 
   useEffect(() => {
     applyCSSVariables(theme.colors);

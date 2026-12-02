@@ -5,6 +5,12 @@
  *   node scripts/uicheck/run.mjs [--origin http://localhost:5173] [--out <dir>]
  *        [--sizes 1680x920,1366x768,1280x800,1080x720] [--views matches,statistics,rp-20,rp-50,rp-all]
  *        [--states free,premium] [--channel msedge|chrome]
+ *        [--views all] [--snapshot <file.json>] [--compare <file.json>]
+ *
+ * --snapshot / --compare: computed-style snapshot of every element per run (state × view × size),
+ * compared element by element (font, spacing, radius, colors, shadow, box size; not text).
+ * Used to prove a token conversion changed nothing: exit code 2 when anything differs.
+ * --views all = every view (match detail tabs, statistics sub-tabs, favorites, tier table, settings).
  *
  * Same harness as scripts/loadbench: Overwolf APIs are stubbed, background.html loads first in a
  * hidden iframe, then index.html (desktop) in an iframe of the requested size. First-run demo data
@@ -20,7 +26,7 @@
  * Output: <out>/<state>-<view>-<WxH>.png and <out>/report.json. Exit code 1 when an issue appears
  * only in the free view (ads rail narrows the content), so regressions there stand out.
  */
-import { mkdirSync, writeFileSync } from 'fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'fs';
 import { tmpdir } from 'os';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
@@ -39,15 +45,84 @@ const OUT = opt('out', join(tmpdir(), 'apextrace-uicheck'));
 const SIZES = opt('sizes', '1680x920,1366x768,1280x800,1080x720').split(',').map((s) => s.split('x').map(Number));
 const VIEWS = opt('views', 'matches,statistics').split(',');
 const STATES = opt('states', 'free,premium').split(',');
-/** Clicks (in order) that open each view. rp-*: sidebar RP chart range toggle on the Matches tab. */
+/**
+ * Clicks (in order) that open each view. rp-*: sidebar RP chart range toggle on the Matches tab.
+ * 'expand-first' opens the first match row unless a match is already open.
+ */
 const RP_TOGGLE = '[role="group"][aria-label="RP"] button';
+const MATCH_TAB = (label) => `[data-match-id] button:has-text("${label}")`;
+const STATS_TAB = (label) => `button:has-text("${label}") >> nth=0`;
 const VIEW_BUTTON = {
-    matches: ['#records-matches'],
-    statistics: ['#nav-statistics'],
-    'rp-20': ['#records-matches', `${RP_TOGGLE}:nth-child(1)`],
-    'rp-50': ['#records-matches', `${RP_TOGGLE}:nth-child(2)`],
-    'rp-all': ['#records-matches', `${RP_TOGGLE}:nth-child(3)`],
+    matches: ['#nav-dashboard', '#records-matches'],
+    'match-overview': ['#nav-dashboard', '#records-matches', 'expand-first', MATCH_TAB('Overview')],
+    'match-details': ['#nav-dashboard', '#records-matches', 'expand-first', MATCH_TAB('Details')],
+    'match-combat': ['#nav-dashboard', '#records-matches', 'expand-first', MATCH_TAB('Combat')],
+    'match-loadout': ['#nav-dashboard', '#records-matches', 'expand-first', MATCH_TAB('Loadout')],
+    statistics: ['#nav-dashboard', '#nav-statistics'],
+    'stats-maps': ['#nav-dashboard', '#nav-statistics', STATS_TAB('Maps')],
+    'stats-legends': ['#nav-dashboard', '#nav-statistics', STATS_TAB('Legends')],
+    'stats-weapons': ['#nav-dashboard', '#nav-statistics', STATS_TAB('Weapons')],
+    'stats-teammates': ['#nav-dashboard', '#nav-statistics', STATS_TAB('Teammates')],
+    favorites: ['#nav-favorites'],
+    'tier-table': ['#nav-tier-table'],
+    settings: ['#nav-settings'],
+    'rp-20': ['#nav-dashboard', '#records-matches', `${RP_TOGGLE}:nth-child(1)`],
+    'rp-50': ['#nav-dashboard', '#records-matches', `${RP_TOGGLE}:nth-child(2)`],
+    'rp-all': ['#nav-dashboard', '#records-matches', `${RP_TOGGLE}:nth-child(3)`],
 };
+/** Every view, for --views all (style snapshots before/after a token conversion). */
+const ALL_VIEWS = Object.keys(VIEW_BUTTON).filter((v) => v !== 'rp-20' && v !== 'rp-all');
+if (VIEWS.length === 1 && VIEWS[0] === 'all') VIEWS.splice(0, 1, ...ALL_VIEWS);
+
+const SNAPSHOT_OUT = opt('snapshot', null);
+const COMPARE_WITH = opt('compare', null);
+
+/**
+ * Runs inside the desktop frame: computed style of every element (scrolled out of view or not),
+ * keyed by DOM path. Text content is left out on purpose (demo times like "40m ago" move).
+ */
+const SNAPSHOT = () => {
+    const PROPS = [
+        'font-size', 'font-weight', 'line-height', 'letter-spacing',
+        'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+        'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
+        'row-gap', 'column-gap',
+        'border-top-left-radius', 'border-top-right-radius', 'border-bottom-right-radius', 'border-bottom-left-radius',
+        'border-top-width', 'border-top-color', 'border-left-color',
+        'color', 'background-color', 'background-image', 'box-shadow', 'opacity', 'outline-color',
+        'fill', 'stroke',
+    ];
+    const out = {};
+    const pathOf = (el) => {
+        const parts = [];
+        for (let e = el; e && e !== document.body; e = e.parentElement) {
+            let i = 1;
+            for (let s = e.previousElementSibling; s; s = s.previousElementSibling) if (s.tagName === e.tagName) i++;
+            parts.push(`${e.tagName.toLowerCase()}:${i}`);
+        }
+        return parts.reverse().join('>');
+    };
+    for (const el of document.body.querySelectorAll('*')) {
+        if (el.tagName === 'SCRIPT' || el.tagName === 'STYLE') continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none') continue;
+        const row = PROPS.map((p) => cs.getPropertyValue(p)).join('|');
+        const r = el.getBoundingClientRect();
+        out[pathOf(el)] = `${row}|${Math.round(r.width)}x${Math.round(r.height)}`;
+    }
+    return out;
+};
+const SNAPSHOT_PROPS = [
+    'font-size', 'font-weight', 'line-height', 'letter-spacing',
+    'padding-top', 'padding-right', 'padding-bottom', 'padding-left',
+    'margin-top', 'margin-right', 'margin-bottom', 'margin-left',
+    'row-gap', 'column-gap',
+    'radius-tl', 'radius-tr', 'radius-br', 'radius-bl',
+    'border-top-width', 'border-top-color', 'border-left-color',
+    'color', 'background-color', 'background-image', 'box-shadow', 'opacity', 'outline-color',
+    'fill', 'stroke', 'size',
+];
+const snapshots = {};
 
 mkdirSync(OUT, { recursive: true });
 
@@ -176,10 +251,16 @@ try {
             await page.waitForTimeout(2500);
             for (const view of VIEWS) {
                 for (const sel of VIEW_BUTTON[view] ?? []) {
-                    const ok = await frame.click(sel, { timeout: 5000 }).then(() => true, () => false);
-                    if (!ok) errors.push(`uicheck: could not click ${sel}`);
-                    await page.waitForTimeout(1500);
+                    if (sel === 'expand-first') {
+                        const open = await frame.$('[data-match-id] [aria-expanded="true"]');
+                        if (open) continue;
+                    }
+                    const target = sel === 'expand-first' ? '[data-match-id] [aria-expanded="false"] >> nth=0' : sel;
+                    const ok = await frame.click(target, { timeout: 5000 }).then(() => true, () => false);
+                    if (!ok) errors.push(`uicheck: could not click ${sel} (${view})`);
+                    await page.waitForTimeout(sel === 'expand-first' ? 2500 : 1500);
                 }
+                if (SNAPSHOT_OUT || COMPARE_WITH) snapshots[`${state}|${view}|${w}x${h}`] = await frame.evaluate(SNAPSHOT);
                 const shot = `${state}-${view}-${w}x${h}.png`;
                 await frameEl.screenshot({ path: join(OUT, shot) });
                 // Scan every screenful of the main scroll area (the largest vertical scroller).
@@ -238,3 +319,39 @@ console.log(`\nfree-only issues: ${freeOnly.length}`);
 for (const i of freeOnly) console.log(`  [${i.view} ${i.size}] ${i.type}: ${i.what} (${i.by ?? ''})`);
 console.log(`report: ${join(OUT, 'report.json')}`);
 process.exitCode = freeOnly.length ? 1 : 0;
+
+// ---------- style snapshots ----------
+if (SNAPSHOT_OUT) {
+    writeFileSync(SNAPSHOT_OUT, JSON.stringify(snapshots));
+    console.log(`snapshot: ${SNAPSHOT_OUT} (${Object.keys(snapshots).length} runs)`);
+}
+if (COMPARE_WITH) {
+    const base = JSON.parse(readFileSync(COMPARE_WITH, 'utf8'));
+    let total = 0;
+    const lines = [];
+    for (const [run, now] of Object.entries(snapshots)) {
+        const before = base[run];
+        if (!before) { lines.push(`[${run}] not in base snapshot`); continue; }
+        const keys = new Set([...Object.keys(before), ...Object.keys(now)]);
+        let diffs = 0;
+        // Object URLs (blob:…/<uuid>) are new on every load: compare them as equal.
+        const norm = (v) => v?.replace(/blob:[^")\s]+/g, 'blob:*');
+        for (const k of keys) {
+            const a = norm(before[k]);
+            const b = norm(now[k]);
+            if (a === b) continue;
+            diffs++;
+            if (diffs > 15) continue;
+            if (!a || !b) { lines.push(`[${run}] ${a ? 'removed' : 'added'}: ${k}`); continue; }
+            const av = a.split('|');
+            const bv = b.split('|');
+            const changed = SNAPSHOT_PROPS.map((p, i) => (av[i] !== bv[i] ? `${p}: ${av[i]} → ${bv[i]}` : null)).filter(Boolean);
+            lines.push(`[${run}] ${k.split('>').slice(-4).join('>')}\n      ${changed.join('; ')}`);
+        }
+        if (diffs > 15) lines.push(`[${run}] … ${diffs - 15} more`);
+        total += diffs;
+    }
+    console.log(`\nstyle diff vs ${COMPARE_WITH}: ${total} element(s)`);
+    for (const l of lines) console.log(`  ${l}`);
+    if (total > 0) process.exitCode = 2;
+}

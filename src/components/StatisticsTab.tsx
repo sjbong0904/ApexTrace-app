@@ -65,6 +65,7 @@ import {
 import { WEAPONS_DB, type WeaponCategory } from '../utils/WeaponsData';
 import RankProgressChart from './RankProgressChart';
 import PremiumBlurGate, { type PremiumTeaser } from './PremiumBlurGate';
+import { fs, fsPx } from '../theme';
 
 const AvgPlacementCell = ({ value, padding = '10px 12px' }: { value: string; padding?: string }) => (
     <td style={{ padding, textAlign: 'center', fontWeight: 'bold', color: value === '-' ? 'var(--color-text-faint)' : getAvgPlacementColor(value) }}>
@@ -103,14 +104,14 @@ const mapBreakdownTableStyle: React.CSSProperties = {
     width: '100%',
     borderCollapse: 'collapse',
     tableLayout: 'fixed',
-    fontSize: '12px',
+    fontSize: fs.bodySm,
 };
 
 const mapBreakdownHeadCellStyle: React.CSSProperties = {
     padding: '10px 12px',
     background: 'var(--color-bg-table-header)',
     color: 'var(--color-text-muted)',
-    fontSize: '10px',
+    fontSize: fs.caption,
     fontWeight: 600,
     lineHeight: 1.25,
     minHeight: '40px',
@@ -455,7 +456,7 @@ const StatsNavContext = React.createContext<StatsNavigation | null>(null);
 const useStatsNav = () => React.useContext(StatsNavContext);
 
 const PanelEmpty = ({ msg }: { msg: string }) => (
-    <div style={{ padding: '36px 20px', textAlign: 'center', color: 'var(--color-text-faint)', fontSize: '12px', lineHeight: 1.5 }}>
+    <div style={{ padding: '36px 20px', textAlign: 'center', color: 'var(--color-text-faint)', fontSize: fs.bodySm, lineHeight: 1.5 }}>
         {msg}
     </div>
 );
@@ -496,14 +497,14 @@ const CatalogHero = ({
 }) => {
     const text = (
         <div style={{ minWidth: 0 }}>
-            <div style={{ fontSize: '11px', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
+            <div style={{ fontSize: fs.label, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
                 {eyebrow}
             </div>
-            <h3 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: '22px', fontWeight: 900, textTransform: titleTransform }}>
+            <h3 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: fs.heading, fontWeight: 900, textTransform: titleTransform }}>
                 {title}
             </h3>
             {subtitle ? (
-                <div style={{ marginTop: '6px', fontSize: '12px', color: 'var(--color-text-dim)' }}>{subtitle}</div>
+                <div style={{ marginTop: '6px', fontSize: fs.bodySm, color: 'var(--color-text-dim)' }}>{subtitle}</div>
             ) : null}
         </div>
     );
@@ -552,7 +553,7 @@ const CatalogHeroMedia = ({ kind, src, alt }: { kind: 'legend' | 'weapon'; src: 
                 }}
             />
         ) : (
-            <span style={{ fontSize: 11, color: 'rgba(255,255,255,0.55)', fontWeight: 700 }}>?</span>
+            <span style={{ fontSize: fs.label, color: 'rgba(255,255,255,0.55)', fontWeight: 700 }}>?</span>
         )}
     </div>
 );
@@ -599,9 +600,9 @@ const BreakdownPanel = ({
 }) => (
     <div style={legendBreakdownPanelStyle}>
         <div style={mapBreakdownPanelHeaderStyle}>
-            <h4 style={{ margin: 0, color: 'var(--color-text-secondary)', fontSize: '13px', lineHeight: '18px' }}>{title}</h4>
+            <h4 style={{ margin: 0, color: 'var(--color-text-secondary)', fontSize: fs.body, lineHeight: '18px' }}>{title}</h4>
             {subtitle ? (
-                <div style={{ fontSize: '11px', color: 'var(--color-text-faint)', marginTop: '2px', lineHeight: '15px' }}>{subtitle}</div>
+                <div style={{ fontSize: fs.label, color: 'var(--color-text-faint)', marginTop: '2px', lineHeight: '15px' }}>{subtitle}</div>
             ) : null}
         </div>
         {isEmpty ? (
@@ -760,15 +761,15 @@ function LegendMapShare({
         <div style={{ marginBottom: last ? 0 : 14 }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px', gap: '8px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0 }}>
-                    <span style={{ color: 'var(--color-text-faint)', fontSize: '11px', fontWeight: 'bold', width: '16px' }}>{index + 1}</span>
-                    <span style={{ color: 'var(--color-text-dim)', fontSize: '12px', fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={name}>{name}</span>
+                    <span style={{ color: 'var(--color-text-faint)', fontSize: fs.label, fontWeight: 'bold', width: '16px' }}>{index + 1}</span>
+                    <span style={{ color: 'var(--color-text-dim)', fontSize: fs.bodySm, fontWeight: 'bold', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }} title={name}>{name}</span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexShrink: 0 }}>
-                    <div style={{ fontSize: '11px', color: STATS_INFO_BLUE, whiteSpace: 'nowrap', fontWeight: '600' }}>
+                    <div style={{ fontSize: fs.label, color: STATS_INFO_BLUE, whiteSpace: 'nowrap', fontWeight: '600' }}>
                         {t('statistics.legends.mapShareLabel', { count: Number(games) || 0, percent: shareNum.toFixed(1) })}
                     </div>
                     <div style={{
-                        fontSize: '10px',
+                        fontSize: fs.caption,
                         fontWeight: 'bold',
                         padding: '2px 7px',
                         borderRadius: '4px',
@@ -1385,7 +1386,7 @@ const MapOverviewStat = ({ label, value, color = 'var(--color-text-primary)' }: 
         boxSizing: 'border-box',
     }}>
         <div style={{
-            fontSize: compact ? '8px' : '10px',
+            fontSize: compact ? fs.micro : fs.caption,
             color: 'var(--color-text-muted)',
             marginBottom: compact ? '4px' : '6px',
             fontWeight: 600,
@@ -1399,7 +1400,7 @@ const MapOverviewStat = ({ label, value, color = 'var(--color-text-primary)' }: 
             {label}
         </div>
         <div style={{
-            fontSize: compact ? '13px' : '18px',
+            fontSize: compact ? fs.body : fs.titleLg,
             fontWeight: 'bold',
             color,
             lineHeight: 1.2,
@@ -1415,8 +1416,8 @@ const MapOverviewStat = ({ label, value, color = 'var(--color-text-primary)' }: 
 
 const MapOverviewTopCardStat = ({ label, value, color = 'var(--color-text-primary)' }: { label: string; value: string | number; color?: string }) => (
     <div style={{ textAlign: 'center', minWidth: 0, flex: 1 }}>
-        <div style={{ fontSize: '9px', color: 'var(--color-text-muted)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</div>
-        <div style={{ fontSize: '12px', fontWeight: 'bold', color }}>{value}</div>
+        <div style={{ fontSize: fs.captionSm, color: 'var(--color-text-muted)', marginBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</div>
+        <div style={{ fontSize: fs.bodySm, fontWeight: 'bold', color }}>{value}</div>
     </div>
 );
 
@@ -1435,9 +1436,9 @@ const InlineStat = ({ label, value, color, size = 'sm' }: {
     size?: 'sm' | 'md';
 }) => (
     <span style={{ display: 'inline-flex', alignItems: 'baseline', gap: 6, whiteSpace: 'nowrap' }}>
-        <span style={{ fontSize: 11, color: 'var(--color-text-muted)', fontWeight: 600 }}>{label}</span>
+        <span style={{ fontSize: fs.label, color: 'var(--color-text-muted)', fontWeight: 600 }}>{label}</span>
         <span style={{
-            fontSize: size === 'md' ? 15 : 13,
+            fontSize: size === 'md' ? fs.titleSm : fs.body,
             fontWeight: 700,
             color: color ?? 'var(--color-text-primary)',
             fontVariantNumeric: 'tabular-nums',
@@ -1598,7 +1599,7 @@ const OverviewRankCard = ({
                 />
             </div>
             <div style={{
-                fontSize: '11px',
+                fontSize: fs.label,
                 fontWeight: 'bold',
                 color: 'var(--color-text-dim)',
                 textAlign: 'center',
@@ -1626,7 +1627,7 @@ const OverviewRankCardRow = ({ children }: { children: React.ReactNode }) => (
 
 const OverviewRankSection = ({ title, children }: { title: string; children: React.ReactNode }) => (
     <div style={{ display: 'flex', flexDirection: 'column', minHeight: 0, height: '100%' }}>
-        <h4 style={{ margin: '0 0 14px 0', color: 'var(--color-text-secondary)', fontSize: '13px', flexShrink: 0 }}>{title}</h4>
+        <h4 style={{ margin: '0 0 14px 0', color: 'var(--color-text-secondary)', fontSize: fs.body, flexShrink: 0 }}>{title}</h4>
         {children}
     </div>
 );
@@ -1637,7 +1638,7 @@ const OverviewRankEmpty = ({ msg }: { msg: string }) => (
         padding: '24px 12px',
         textAlign: 'center',
         color: 'var(--color-text-faint)',
-        fontSize: '12px',
+        fontSize: fs.bodySm,
         background: 'var(--color-bg-sub-header)',
         borderRadius: '10px',
         border: '1px solid var(--color-border)',
@@ -1696,7 +1697,7 @@ const OverviewBestPickCard = ({
         {children}
         <div style={{ position: 'relative', zIndex: 2, minWidth: 0 }}>
             <div style={{
-                fontSize: 9,
+                fontSize: fs.captionSm,
                 fontWeight: 600,
                 color: 'rgba(255,255,255,0.72)',
                 letterSpacing: '0.04em',
@@ -1707,7 +1708,7 @@ const OverviewBestPickCard = ({
                 {label}
             </div>
             <div style={{
-                fontSize: compact ? 14 : 15,
+                fontSize: compact ? fs.bodyLg : fs.titleSm,
                 fontWeight: 800,
                 color: '#fff',
                 whiteSpace: 'nowrap',
@@ -1744,7 +1745,7 @@ const OverviewBestPickCard = ({
                             }}
                         >
                             <div style={{
-                                fontSize: 9,
+                                fontSize: fs.captionSm,
                                 color: 'rgba(255,255,255,0.62)',
                                 fontWeight: 600,
                                 marginBottom: compact ? 0 : 2,
@@ -1755,7 +1756,7 @@ const OverviewBestPickCard = ({
                                 {stat.label}
                             </div>
                             <div style={{
-                                fontSize: 12,
+                                fontSize: fs.bodySm,
                                 fontWeight: 800,
                                 color: stat.color || '#fff',
                                 whiteSpace: 'nowrap',
@@ -1778,7 +1779,7 @@ const OverviewBestPickCard = ({
 const OVERVIEW_CHART_MARGIN = { top: 4, right: 12, left: 8, bottom: 18 };
 const OVERVIEW_Y_AXIS_WIDTH = 44;
 
-const overviewXAxisTick = { fill: 'var(--color-text-faint)', fontSize: 9 };
+const overviewXAxisTick = { fill: 'var(--color-text-faint)', fontSize: fsPx.captionSm };
 
 type RadarAxisKey = 'combat' | 'damage' | 'macro' | 'team' | 'peak';
 
@@ -1808,7 +1809,7 @@ const getMatchSurvivalLabel = (m: MatchWithMeta): string | null => {
 };
 
 const RadarTooltipRow = ({ label, value, color }: { label: string; value: React.ReactNode; color?: string }) => (
-    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '11px', lineHeight: 1.45 }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: fs.label, lineHeight: 1.45 }}>
         <span style={{ color: 'var(--color-text-muted)' }}>{label}</span>
         <span style={{ color: color ?? 'var(--color-text-primary)', fontWeight: 600, textAlign: 'right' }}>{value}</span>
     </div>
@@ -1858,7 +1859,7 @@ const OverviewRadarChart = ({
                 y={y}
                 textAnchor={textAnchor}
                 fill={isHovered ? COLORS.NEON_ORANGE : 'var(--color-text-dim)'}
-                fontSize={10}
+                fontSize={fsPx.caption}
                 fontWeight="bold"
             >
                 {payload?.value}
@@ -1874,8 +1875,8 @@ const OverviewRadarChart = ({
 
         const header = (
             <div key="header" style={{ marginBottom: '6px', paddingBottom: '6px', borderBottom: '1px solid var(--color-border)' }}>
-                <div style={{ fontSize: '12px', fontWeight: 700, color: COLORS.NEON_ORANGE }}>{title}</div>
-                <div style={{ fontSize: '10px', color: 'var(--color-text-muted)', marginTop: '2px' }}>
+                <div style={{ fontSize: fs.bodySm, fontWeight: 700, color: COLORS.NEON_ORANGE }}>{title}</div>
+                <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)', marginTop: '2px' }}>
                     {t('statistics.overview.radarTooltipScore', { score })}
                 </div>
             </div>
@@ -1891,7 +1892,7 @@ const OverviewRadarChart = ({
             case 'damage':
                 rows.push(
                     <RadarTooltipRow key="avg" label={t('statistics.maps.avgDamage')} value={formatNumber(stats.avgDamage)} color={getAvgDamageColor(stats.avgDamage)} />,
-                    <div key="total" style={{ fontSize: '10px', color: 'var(--color-text-faint)', marginTop: '2px' }}>
+                    <div key="total" style={{ fontSize: fs.caption, color: 'var(--color-text-faint)', marginTop: '2px' }}>
                         {t('statistics.overview.totalDamage', { count: stats.totalDamage })}
                     </div>,
                 );
@@ -1925,7 +1926,7 @@ const OverviewRadarChart = ({
                     );
                 } else {
                     rows.push(
-                        <div key="empty" style={{ fontSize: '11px', color: 'var(--color-text-faint)' }}>
+                        <div key="empty" style={{ fontSize: fs.label, color: 'var(--color-text-faint)' }}>
                             {t('statistics.overview.radarTooltipCarryNoData')}
                         </div>,
                     );
@@ -2067,7 +2068,7 @@ const OverviewTrendChart = ({
             reversed={reversedY}
             domain={reversedY ? [1, 20] : [0, 'auto']}
             allowDecimals={!reversedY}
-            tick={{ fill: 'var(--color-text-faint)', fontSize: 9 }}
+            tick={{ fill: 'var(--color-text-faint)', fontSize: fsPx.captionSm }}
             axisLine={false}
             tickLine={false}
             width={OVERVIEW_Y_AXIS_WIDTH}
@@ -2214,11 +2215,11 @@ const OverviewPerformanceCharts = ({
                                 />
                             </div>
                             <div style={{ minWidth: 0, flex: 1 }}>
-                                <div style={{ fontSize: '11px', color: 'var(--color-text-muted)', marginBottom: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                                <div style={{ fontSize: fs.label, color: 'var(--color-text-muted)', marginBottom: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                     {t('statistics.overview.tooltipMatch', { n: hovered.name })}
                                     <span style={{ marginLeft: '8px', color: 'var(--color-text-dim)', fontWeight: 600 }}>{hovered.legendName}</span>
                                 </div>
-                                <div style={{ display: 'flex', gap: '12px', fontSize: '13px', fontWeight: 'bold', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                <div style={{ display: 'flex', gap: '12px', fontSize: fs.body, fontWeight: 'bold', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                     <span style={{ color: getAvgPlacementColor(String(hovered.placement)) }}>#{hovered.placement}</span>
                                     <span style={{ color: 'var(--color-danger)' }}>{hovered.kills} {t('statistics.overview.chartKills')}</span>
                                     <span style={{ color: '#f1c40f' }}>{hovered.assists} {t('statistics.overview.chartAssists')}</span>
@@ -2235,7 +2236,7 @@ const OverviewPerformanceCharts = ({
                     alignItems: 'center',
                     justifyContent: 'center',
                     padding: '0 16px',
-                    fontSize: '11px',
+                    fontSize: fs.label,
                     color: 'var(--color-text-faint)',
                     textAlign: 'center',
                     opacity: hovered ? 0 : 1,
@@ -2251,7 +2252,7 @@ const OverviewPerformanceCharts = ({
                         <div
                             key={`${row.valueKey}-label`}
                             style={{
-                                fontSize: '11px',
+                                fontSize: fs.label,
                                 fontWeight: 'bold',
                                 color: 'var(--color-text-secondary)',
                                 lineHeight: 1.3,
@@ -2351,10 +2352,10 @@ const AccountSeasonCard = ({
         }}>
             {/* Official account-wide numbers: one compact line, so the tracked stats below stay the focus. */}
             <div style={{ padding: '14px 24px 0' }}>
-                <div style={{ fontSize: '11px', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
+                <div style={{ fontSize: fs.label, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '4px' }}>
                     {t('statistics.overview.accountSeasonTitle', { season: ranked.season, defaultValue: 'Account · Ranked Season {{season}}' })}
                 </div>
-                <div style={{ fontSize: '11px', color: 'var(--color-text-faint)' }}>
+                <div style={{ fontSize: fs.label, color: 'var(--color-text-faint)' }}>
                     {t('statistics.overview.accountSeasonHint', { defaultValue: 'All ranked games on this account this season, including ones played without ApexTrace.' })}                </div>
             </div>
             <InlineStatLine padding="10px 24px 14px" align="flex-start">
@@ -2370,7 +2371,7 @@ const AccountSeasonCard = ({
 
             {coverage && (
                 <div style={{ padding: '12px 24px' }}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: '11px', color: 'var(--color-text-muted)', marginBottom: 6 }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', gap: 12, fontSize: fs.label, color: 'var(--color-text-muted)', marginBottom: 6 }}>
                         <span>{t('statistics.overview.accountCoverage', { defaultValue: 'Tracked by ApexTrace' })}</span>
                         <span style={{ color: 'var(--color-text-dim)', fontVariantNumeric: 'tabular-nums' }}>
                             {t('statistics.overview.accountCoverageValue', {
@@ -2629,9 +2630,9 @@ const TrackedOverviewView = ({
                                     minWidth: '68px',
                                     boxSizing: 'border-box',
                                 }}>
-                                    <div style={{ fontSize: '10px', color: COLORS.NEON_RED, fontWeight: 'bold', letterSpacing: '0.06em', lineHeight: 1.2 }}>{t('statistics.overview.tier')}</div>
-                                    <div style={{ fontSize: '24px', fontWeight: 900, color: tierColor, letterSpacing: '-1px', lineHeight: 1.1, margin: '1px 0' }}>{totalTier}</div>
-                                    <div style={{ fontSize: '10px', color: 'var(--color-text-muted)', lineHeight: 1.2 }}>{totalScore}/100</div>
+                                    <div style={{ fontSize: fs.caption, color: COLORS.NEON_RED, fontWeight: 'bold', letterSpacing: '0.06em', lineHeight: 1.2 }}>{t('statistics.overview.tier')}</div>
+                                    <div style={{ fontSize: fs.display, fontWeight: 900, color: tierColor, letterSpacing: '-1px', lineHeight: 1.1, margin: '1px 0' }}>{totalTier}</div>
+                                    <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)', lineHeight: 1.2 }}>{totalScore}/100</div>
                                 </div>
                             ) : null}
                         </div>
@@ -2649,13 +2650,13 @@ const TrackedOverviewView = ({
                                 borderTop: '1px solid var(--color-border)',
                                 background: 'rgba(0,0,0,0.22)',
                             }}>
-                                <div style={{ fontSize: '10px', color: COLORS.NEON_RED, fontWeight: 'bold', letterSpacing: '0.06em' }}>
+                                <div style={{ fontSize: fs.caption, color: COLORS.NEON_RED, fontWeight: 'bold', letterSpacing: '0.06em' }}>
                                     {t('statistics.overview.tier')}
                                 </div>
-                                <div style={{ fontSize: '22px', fontWeight: 900, color: tierColor, letterSpacing: '-1px', lineHeight: 1 }}>
+                                <div style={{ fontSize: fs.heading, fontWeight: 900, color: tierColor, letterSpacing: '-1px', lineHeight: 1 }}>
                                     {totalTier}
                                 </div>
-                                <div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>
+                                <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>
                                     {totalScore}/100
                                 </div>
                             </div>
@@ -2790,7 +2791,7 @@ const TrackedOverviewView = ({
 
             <div style={{ background: 'var(--color-bg-sub-header)', borderRadius: '12px', border: '1px solid var(--color-border)', overflow: 'hidden' }}>
                 <div style={{ padding: '14px 16px', borderBottom: '1px solid var(--color-border)', background: 'var(--color-bg-table-header)' }}>
-                    <h4 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: '14px' }}>{t('statistics.overview.performanceChartTitle')}</h4>
+                    <h4 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: fs.bodyLg }}>{t('statistics.overview.performanceChartTitle')}</h4>
                 </div>
                 <OverviewPerformanceCharts data={trendData} />
             </div>
@@ -2973,7 +2974,7 @@ function MapSelectChip({ mapName, selected, onSelect }: { mapName: string; selec
                 boxShadow: selected ? '0 0 10px color-mix(in srgb, var(--color-accent) 35%, transparent)' : 'none',
             }}
         >
-            <span style={{ color: '#fff', fontWeight: 'bold', fontSize: '14px', textAlign: 'center', padding: '0 5px', textShadow: '0 2px 4px rgba(0,0,0,0.8)' }}>
+            <span style={{ color: '#fff', fontWeight: 'bold', fontSize: fs.bodyLg, textAlign: 'center', padding: '0 5px', textShadow: '0 2px 4px rgba(0,0,0,0.8)' }}>
                 {mapName}
             </span>
         </button>
@@ -3522,7 +3523,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
 
     const statLabelStyle: React.CSSProperties = {
         color: 'var(--color-text-muted)',
-        fontSize: '9px',
+        fontSize: fs.captionSm,
         whiteSpace: 'nowrap',
         overflow: 'hidden',
         textOverflow: 'ellipsis',
@@ -3564,7 +3565,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                     <div
                         title={deltaTooltip}
                         style={{
-                            fontSize: '9px',
+                            fontSize: fs.captionSm,
                             fontWeight: 'bold',
                             color: getPerformanceDeltaColor(delta, higherIsBetter),
                             marginTop: '2px',
@@ -3679,7 +3680,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                     <div
                         title={deltaTooltip}
                         style={{
-                            fontSize: '10px',
+                            fontSize: fs.caption,
                             fontWeight: 'bold',
                             marginTop: '2px',
                             lineHeight: 1.2,
@@ -3694,7 +3695,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
     };
 
     const disclaimer = (
-        <div style={{ marginBottom: '20px', padding: '10px 14px', borderRadius: '8px', background: STATS_SUBTLE_TILE_BG, border: '1px solid var(--color-border)', fontSize: '12px', color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
+        <div style={{ marginBottom: '20px', padding: '10px 14px', borderRadius: '8px', background: STATS_SUBTLE_TILE_BG, border: '1px solid var(--color-border)', fontSize: fs.bodySm, color: 'var(--color-text-muted)', lineHeight: 1.5 }}>
             {t('statistics.teammates.statsDisclaimer')}
         </div>
     );
@@ -3725,30 +3726,30 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                         padding: '20px', position: 'relative', minWidth: 0, overflow: 'hidden',
                         boxShadow: i === 0 ? '0 0 15px rgba(230, 126, 34, 0.3)' : 'none'
                     }}>
-                        <div style={{ fontSize: '12px', color: 'var(--color-text-dim)', marginBottom: '5px', lineHeight: 1.35, wordBreak: 'keep-all', minHeight: '32px' }}>
+                        <div style={{ fontSize: fs.bodySm, color: 'var(--color-text-dim)', marginBottom: '5px', lineHeight: 1.35, wordBreak: 'keep-all', minHeight: '32px' }}>
                             {i === 0 ? t('statistics.teammates.mostPlayed') : t('statistics.teammates.pick', { rank: i + 1 })}
                         </div>
                         <div style={{ height: '24px', marginBottom: '10px', minWidth: 0 }} title={tm.uid ?? undefined}>
                             <MarqueeOverflowText
                                 text={tm.name}
                                 textStyle={{
-                                    fontSize: '18px',
+                                    fontSize: fs.titleLg,
                                     fontWeight: 900,
                                     color: 'var(--color-text-primary)',
                                 }}
                             />
                         </div>
-                        <div style={{ fontSize: '10px', color: 'var(--color-text-primary)', textAlign: 'center', marginBottom: '6px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
+                        <div style={{ fontSize: fs.caption, color: 'var(--color-text-primary)', textAlign: 'center', marginBottom: '6px', letterSpacing: '0.04em', textTransform: 'uppercase' }}>
                             {t('statistics.teammates.teammatePicks')}
                         </div>
                         <div style={{ height: '88px', background: 'color-mix(in srgb, var(--color-bg-deep) 70%, transparent)', borderRadius: '8px', marginBottom: '14px', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', overflow: 'hidden' }}>
                             {renderLegendPodium(tm.topLegends)}
                         </div>
                         <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: '12px', marginBottom: '10px' }}>
-                            <div style={{ fontSize: '11px', fontWeight: 'bold', color: 'var(--color-text-primary)', marginBottom: '10px' }}>
+                            <div style={{ fontSize: fs.label, fontWeight: 'bold', color: 'var(--color-text-primary)', marginBottom: '10px' }}>
                                 {t('statistics.teammates.myStatsWhenTogether')}
                             </div>
-                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: '4px', fontSize: '12px' }}>
+                            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: '4px', fontSize: fs.bodySm }}>
                             {renderStatCell(t('statistics.teammates.matches'), tm.games)}
                             {renderStatCell(t('statistics.teammates.kd'), tm.kd, {
                                 valueStyle: { color: getKdColor(tm.kd) },
@@ -3789,9 +3790,9 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                 isEmpty={false}
                 emptyMsg={t('statistics.teammates.noTeammateData')}
             >
-                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '13px', textAlign: 'left' }}>
+                    <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: fs.body, textAlign: 'left' }}>
                         <thead style={{ position: 'sticky', top: 0, background: 'var(--color-bg-table-header)', zIndex: 1 }}>
-                            <tr style={{ color: 'var(--color-text-primary)', fontSize: '10px', borderBottom: '1px solid var(--color-border)' }}>
+                            <tr style={{ color: 'var(--color-text-primary)', fontSize: fs.caption, borderBottom: '1px solid var(--color-border)' }}>
                                 <th
                                     colSpan={2}
                                     style={{
@@ -3819,7 +3820,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                                     {t('statistics.teammates.myStatsColumnGroup')}
                                 </th>
                             </tr>
-                            <tr style={{ color: 'var(--color-text-muted)', fontSize: '11px', borderBottom: '1px solid var(--color-border)' }}>
+                            <tr style={{ color: 'var(--color-text-muted)', fontSize: fs.label, borderBottom: '1px solid var(--color-border)' }}>
                                 <th style={{ ...mainTableHeadCellStyle, width: '50px', textAlign: 'center' }}>{t('statistics.teammates.rank')}</th>
                                 <SortableTh column="name" sortState={teammateSort} onSort={(col) => setTeammateSort((prev) => toggleCatalogNameTableSort(prev, col))} style={mainTableHeadCellStyle}>
                                     {t('statistics.teammates.teammate')}
@@ -3855,7 +3856,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                             {overallBaseline && (
                                 <tr style={{ background: `color-mix(in srgb, ${STATS_INFO_BLUE} 8%, transparent)`, borderBottom: '2px solid var(--color-border)' }}>
                                     <td style={{ padding: '12px 20px', textAlign: 'center', color: 'var(--color-text-faint)', fontWeight: 'bold' }}>—</td>
-                                    <td style={{ padding: '12px 20px', fontWeight: 'bold', color: 'var(--color-text-secondary)', fontSize: '12px' }}>
+                                    <td style={{ padding: '12px 20px', fontWeight: 'bold', color: 'var(--color-text-secondary)', fontSize: fs.bodySm }}>
                                         {t('statistics.teammates.overallBaselineRowLabel')}
                                     </td>
                                     <td style={{ padding: '12px 20px', textAlign: 'center', color: 'var(--color-text-dim)', fontWeight: 'bold', borderLeft: '2px solid var(--color-border)' }}>
@@ -4151,7 +4152,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
             return (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', color: 'var(--color-text-muted)', gap: '12px' }}>
                     <FaSync className="spin-animation" size={22} />
-                    <span style={{ fontSize: '13px', fontWeight: 'bold' }}>{t('statistics.loadingServerStats', { defaultValue: 'Loading season statistics…' })}</span>
+                    <span style={{ fontSize: fs.body, fontWeight: 'bold' }}>{t('statistics.loadingServerStats', { defaultValue: 'Loading season statistics…' })}</span>
                 </div>
             );
         }
@@ -4160,7 +4161,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
             return (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '60px 20px', color: 'var(--color-text-faint)', gap: '8px', border: '2px dashed var(--color-border)', borderRadius: '10px' }}>
                     <FaInfoCircle size={18} />
-                    <span style={{ fontSize: '13px' }}>{t('statistics.noServerStats', { defaultValue: 'No ranked statistics for this season yet.' })}</span>
+                    <span style={{ fontSize: fs.body }}>{t('statistics.noServerStats', { defaultValue: 'No ranked statistics for this season yet.' })}</span>
                 </div>
             );
         }
@@ -4323,7 +4324,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                                     border: 'none',
                                     borderBottom: isActive ? '2px solid var(--color-accent)' : '2px solid transparent',
                                     borderRadius: 0,
-                                    fontSize: '13px',
+                                    fontSize: fs.body,
                                     fontWeight: 'bold', cursor: 'pointer', transition: '0.2s',
                                     display: 'inline-flex', alignItems: 'center', gap: '6px',
                                     outline: 'none', boxShadow: 'none',
@@ -4343,7 +4344,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                             >
                                 {TAB_LABELS[tab]}
                                 {isLocked && (
-                                    <span style={{ fontSize: 9, fontWeight: 900, letterSpacing: '0.04em', color: isActive && !isModeControlled ? 'var(--color-text-primary)' : 'var(--color-rank-first)', flexShrink: 0 }}>PRO</span>
+                                    <span style={{ fontSize: fs.captionSm, fontWeight: 900, letterSpacing: '0.04em', color: isActive && !isModeControlled ? 'var(--color-text-primary)' : 'var(--color-rank-first)', flexShrink: 0 }}>PRO</span>
                                 )}
                             </button>
                         );
@@ -4361,7 +4362,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                                 onMouseDown={(e) => e.preventDefault()}
                                 onClick={() => setSelectedMode(mode)}
                                 style={{
-                                    padding: '6px 12px', fontSize: '11px', fontWeight: 'bold',
+                                    padding: '6px 12px', fontSize: fs.label, fontWeight: 'bold',
                                     border: 'none', borderRadius: '4px', cursor: 'pointer',
                                     background: selectedMode === mode ? 'var(--color-bg-card-hover)' : 'transparent',
                                     color: selectedMode === mode ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
@@ -4382,7 +4383,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
             </div>
             )}
 
-            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '15px', color: 'var(--color-text-faint)', fontSize: '11px', fontStyle: 'italic', gap: '5px', alignItems: 'center' }}>
+            <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: '15px', color: 'var(--color-text-faint)', fontSize: fs.label, fontStyle: 'italic', gap: '5px', alignItems: 'center' }}>
                 <FaHistory /> {t('statistics.showingStatsFor')} <span style={{ color: COLORS.NEON_ORANGE, fontWeight: 'bold' }}>{wholeSeason ? wholeSeasonName : selectedSeason?.name}</span> ({selectedMode === 'ALL' ? t('statistics.allBrModes') : MODE_LABELS[selectedMode]})
                 {statsLoading && <FaSync className="spin-animation" size={10} />}
                 {!statsLoading && matchCount > 0 && (
