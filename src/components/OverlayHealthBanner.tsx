@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FaExclamationTriangle } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
+import { fs } from '../theme';
 
 type OverlayHealth = { hookError?: boolean; at?: number };
 
@@ -72,10 +73,10 @@ const OverlayHealthBanner = () => {
             }}>
                 <FaExclamationTriangle size={20} color="#ffeca0" style={{ flexShrink: 0 }} />
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                    <span style={{ fontWeight: 'bold', fontSize: '14px' }}>
+                    <span style={{ fontWeight: 'bold', fontSize: fs.bodyLg }}>
                         {t('overlayHealth.title', { defaultValue: 'In-game overlay input failed' })}
                     </span>
-                    <span style={{ fontSize: '11px', opacity: 0.9, lineHeight: 1.4 }}>
+                    <span style={{ fontSize: fs.label, opacity: 0.9, lineHeight: 1.4 }}>
                         {t('overlayHealth.message', {
                             defaultValue: 'Restart your PC, then relaunch Apex Legends and Overwolf. Desktop tracking still works.',
                         })}

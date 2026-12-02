@@ -2,6 +2,7 @@ import React, { memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import AdUnit from './AdUnit';
 import mapBg from '../assets/worlds-edge-decor.webp';
+import { fs } from '../theme';
 
 const MemoAdUnit = memo(AdUnit);
 
@@ -121,7 +122,7 @@ const AdsRail: React.FC<{ paused?: boolean }> = ({ paused = false }) => {
 
                 <div
                     style={{
-                        fontSize: 10,
+                        fontSize: fs.caption,
                         color: 'rgba(230,236,245,0.78)',
                         textAlign: 'center',
                         lineHeight: 1.35,

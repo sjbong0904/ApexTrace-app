@@ -8,6 +8,7 @@ import { GiCrossedSwords } from 'react-icons/gi';
 import { useTranslation } from 'react-i18next';
 import { getWeaponDisplayName, getWeaponSilhouetteUrl, WHITE_SILHOUETTE_FILTER } from '../utils/weaponTheme';
 import { MATCH_PANEL_BODY_PADDING, MATCH_PANEL_HEADER, matchTimelineContentStyle, matchTimelineRowGap, matchTimelineRowStyle, matchTimelineTimeStyle } from './matchPanelStyles';
+import { fs } from '../theme';
 
 /**
  * Fixed kill-feed columns: attacker | weapon | event icon | victim.
@@ -98,7 +99,7 @@ const CombatLog = ({ match, hideHeader = false, onSeek, activeTimestamp = null }
 
     if (validEvents.length === 0) {
         return (
-            <div style={{ width: '100%', height: '100%', background: 'var(--color-bg-sub-header)', color: 'var(--color-text-faint)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '13px' }}>
+            <div style={{ width: '100%', height: '100%', background: 'var(--color-bg-sub-header)', color: 'var(--color-text-faint)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: fs.body }}>
                 {t('combatLog.noEvents')}
             </div>
         );

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaKeyboard } from 'react-icons/fa';
+import { fs } from '../theme';
 
 const HOTKEYS = [
     {
@@ -155,7 +156,7 @@ const HotkeyReminder = () => {
                         color: 'var(--color-text-muted)',
                         padding: '10px 14px',
                         borderRadius: '8px',
-                        fontSize: '12px',
+                        fontSize: fs.bodySm,
                         zIndex: 10000,
                         border: '1px solid var(--color-border-light)',
                         display: 'flex',

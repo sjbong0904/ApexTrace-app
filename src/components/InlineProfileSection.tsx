@@ -3,6 +3,7 @@ import type { Match } from '../types';
 import type { MatchHistory } from '../utils/match';
 import Sidebar from './Sidebar';
 import SidebarStats from './SidebarStats';
+import { fs } from '../theme';
 
 interface UserData {
     uid: string | null;
@@ -96,7 +97,7 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                     {statusMessage ? (
                         <div style={{
                             color: 'var(--color-danger)',
-                            fontSize: 11,
+                            fontSize: fs.label,
                             marginTop: 6,
                             fontWeight: 'bold',
                         }}>

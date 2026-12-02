@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { FaCheck, FaCrown, FaGamepad, FaRoute, FaTimes } from 'react-icons/fa';
 import { useApexRunning } from '../hooks/useApexRunning';
+import { fs } from '../theme';
 
 export type DemoTask = 'open' | 'replay' | 'stats';
 
@@ -38,19 +39,19 @@ const DemoBanner = ({ done, onStartTour, onDismiss }: DemoBannerProps) => {
         >
             <div style={{ display: 'flex', flexDirection: 'column', gap: 4, flex: '1 1 260px', minWidth: 0 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                    <span style={{ fontSize: 10, fontWeight: 900, letterSpacing: '0.08em', color: 'var(--color-bg-main)', background: 'var(--color-accent)', borderRadius: 4, padding: '2px 7px' }}>
+                    <span style={{ fontSize: fs.caption, fontWeight: 900, letterSpacing: '0.08em', color: 'var(--color-bg-main)', background: 'var(--color-accent)', borderRadius: 4, padding: '2px 7px' }}>
                         {t('demo.badge', { defaultValue: 'SAMPLE' })}
                     </span>
-                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: 10, fontWeight: 900, color: 'var(--color-rank-first)' }}>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4, fontSize: fs.caption, fontWeight: 900, color: 'var(--color-rank-first)' }}>
                         <FaCrown size={10} /> {t('demo.proUnlocked', { defaultValue: 'Premium preview' })}
                     </span>
-                    <span style={{ fontSize: 14, fontWeight: 800, color: 'var(--color-text-primary)' }}>
+                    <span style={{ fontSize: fs.bodyLg, fontWeight: 800, color: 'var(--color-text-primary)' }}>
                         {allDone
                             ? t('demo.titleDone', { defaultValue: "That's the tour. Your own games come next." })
                             : t('demo.title', { defaultValue: 'Explore a sample profile while you wait for your first match' })}
                     </span>
                 </div>
-                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 12, color: 'var(--color-text-dim)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: fs.bodySm, color: 'var(--color-text-dim)' }}>
                     <FaGamepad size={12} color={running ? 'var(--color-success)' : 'var(--color-text-muted)'} />
                     {running
                         ? t('demo.waitingAccountMatch', { defaultValue: 'Apex detected. Enter a match and this switches to your account automatically.' })
@@ -58,7 +59,7 @@ const DemoBanner = ({ done, onStartTour, onDismiss }: DemoBannerProps) => {
                 </div>
             </div>
 
-            <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', fontSize: 12 }}>
+            <ol style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', alignItems: 'center', gap: 14, flexWrap: 'wrap', fontSize: fs.bodySm }}>
                 {tasks.map((task) => {
                     const isDone = done[task.id];
                     return (
@@ -72,7 +73,7 @@ const DemoBanner = ({ done, onStartTour, onDismiss }: DemoBannerProps) => {
                                 {isDone && <FaCheck size={9} />}
                             </span>
                             <span style={{ textDecoration: isDone ? 'line-through' : 'none', opacity: isDone ? 0.8 : 1 }}>{task.label}</span>
-                            {task.pro && <span style={{ fontSize: 9, fontWeight: 900, color: 'var(--color-rank-first)' }}>PRO</span>}
+                            {task.pro && <span style={{ fontSize: fs.captionSm, fontWeight: 900, color: 'var(--color-rank-first)' }}>PRO</span>}
                         </li>
                     );
                 })}
@@ -83,7 +84,7 @@ const DemoBanner = ({ done, onStartTour, onDismiss }: DemoBannerProps) => {
                     type="button"
                     onClick={onStartTour}
                     className="apex-btn"
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 32, padding: '0 12px', border: 'none', borderRadius: 8, background: 'var(--color-accent)', color: 'var(--color-text-primary)', fontSize: 12, fontWeight: 800, cursor: 'pointer' }}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 32, padding: '0 12px', border: 'none', borderRadius: 8, background: 'var(--color-accent)', color: 'var(--color-text-primary)', fontSize: fs.bodySm, fontWeight: 800, cursor: 'pointer' }}
                 >
                     <FaRoute size={11} /> {t('demo.startTour', { defaultValue: 'Guided tour' })}
                 </button>

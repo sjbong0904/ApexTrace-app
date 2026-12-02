@@ -8,7 +8,7 @@ import type { Match } from '../types';
 import { FaExpand, FaCompress, FaRegCircle, FaPlay, FaPause, FaHistory, FaCrown, FaSync } from 'react-icons/fa';
 import { PREMIUM_STATE_EVENT, consumeFreeReplay, getFreeReplayState, openPremiumDialog, type FreeReplayState } from '../utils/premium';
 import { useTranslation } from 'react-i18next';
-import { useTheme } from '../theme';
+import { fs, useTheme } from '../theme';
 import { REPLAY_PLAYED_EVENT } from '../utils/demoMode';
 
 const PATH_COLORS = [
@@ -571,7 +571,7 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                         }} 
                         onDragStart={(e) => e.preventDefault()} 
                     /> 
-                    : <div style={{ color: 'var(--color-text-faint)', textAlign: 'center', paddingTop: '45%', fontSize: '12px' }}>Map image not available</div>
+                    : <div style={{ color: 'var(--color-text-faint)', textAlign: 'center', paddingTop: '45%', fontSize: fs.bodySm }}>Map image not available</div>
                 }
 
                 {/* While the replay plays, the overlay repaints ~30×/s: keep it on its own layer so the
@@ -772,12 +772,12 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                 <button onClick={() => handleZoom('out')} className="apex-btn zoom-btn" title="Zoom Out">-</button>
             </div>
 
-            <div style={{ position: 'absolute', bottom: '10px', left: '10px', color: 'rgba(255,255,255,0.7)', fontSize: '10px', background: 'rgba(0,0,0,0.5)', padding: '2px 6px', borderRadius: '4px', pointerEvents: 'none' }}>
+            <div style={{ position: 'absolute', bottom: '10px', left: '10px', color: 'rgba(255,255,255,0.7)', fontSize: fs.caption, background: 'rgba(0,0,0,0.5)', padding: '2px 6px', borderRadius: '4px', pointerEvents: 'none' }}>
                 x{scale.toFixed(1)}
             </div>
 
             {isMapLoading && (
-                <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, color: 'rgba(255,255,255,0.75)', fontSize: '11px', background: 'var(--color-bg-deep)', pointerEvents: 'none', zIndex: 50 }}>
+                <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8, color: 'rgba(255,255,255,0.75)', fontSize: fs.label, background: 'var(--color-bg-deep)', pointerEvents: 'none', zIndex: 50 }}>
                     <FaSync className="spin-animation" size={16} />
                     {t('map.loading', { defaultValue: 'Loading map…' })}
                 </div>
@@ -802,7 +802,7 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                         transition: 'box-shadow 0.2s, border-color 0.2s',
                         borderRadius: '8px',
                         color: 'rgba(255,255,255,0.9)',
-                        fontSize: '11px',
+                        fontSize: fs.label,
                         fontWeight: 600,
                         whiteSpace: 'nowrap',
                         zIndex: 100,
@@ -825,7 +825,7 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                                     }
                                     setIsPlaying(true);
                                 }}
-                                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 26, padding: '0 10px', border: 'none', borderRadius: 6, background: 'var(--color-rank-first)', color: '#1a1408', fontSize: 11, fontWeight: 900, cursor: 'pointer' }}
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 26, padding: '0 10px', border: 'none', borderRadius: 6, background: 'var(--color-rank-first)', color: '#1a1408', fontSize: fs.label, fontWeight: 900, cursor: 'pointer' }}
                             >
                                 <FaPlay size={9} /> {t('map.replayFreeCta', { defaultValue: 'Watch replay' })}
                             </button>
@@ -841,7 +841,7 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                             <button
                                 type="button"
                                 onClick={(e) => { e.stopPropagation(); openPremiumDialog('replay'); }}
-                                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 26, padding: '0 10px', border: '1px solid var(--color-rank-first)', borderRadius: 6, background: 'transparent', color: 'var(--color-rank-first)', fontSize: 11, fontWeight: 800, cursor: 'pointer' }}
+                                style={{ display: 'inline-flex', alignItems: 'center', gap: 6, height: 26, padding: '0 10px', border: '1px solid var(--color-rank-first)', borderRadius: 6, background: 'transparent', color: 'var(--color-rank-first)', fontSize: fs.label, fontWeight: 800, cursor: 'pointer' }}
                             >
                                 <FaCrown size={10} /> {t('map.replayUnlimited', { defaultValue: 'Unlimited with Premium' })}
                             </button>
@@ -882,7 +882,7 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                         onClick={(e) => { e.stopPropagation(); cycleSpeed(); }}
                         className="apex-btn zoom-btn"
                         title="Playback speed"
-                        style={{ width: 26, height: 26, flex: '0 0 auto', fontSize: '10px', fontVariantNumeric: 'tabular-nums' }}
+                        style={{ width: 26, height: 26, flex: '0 0 auto', fontSize: fs.caption, fontVariantNumeric: 'tabular-nums' }}
                     >
                         {REPLAY_SPEEDS[speedIdx]}x
                     </button>
@@ -896,7 +896,7 @@ const MapVisualizer: React.FC<MapVisualizerProps> = ({ match, isPremium = false,
                         onChange={(e) => seekReplay(Number(e.target.value))}
                         style={{ flex: '1 1 auto', minWidth: 0, accentColor: '#fff', cursor: 'pointer' }}
                     />
-                    <span style={{ color: 'rgba(255,255,255,0.8)', fontSize: '10px', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', flex: '0 0 auto' }}>
+                    <span style={{ color: 'rgba(255,255,255,0.8)', fontSize: fs.caption, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', flex: '0 0 auto' }}>
                         {formatReplayClock(replayClockLead + clampedOffset)} / {formatReplayClock(replayClockLead + replayDuration)}
                     </span>
                 </div>

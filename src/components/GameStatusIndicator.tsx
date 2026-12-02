@@ -10,6 +10,7 @@ import {
     type GepGroupedIssue,
     type GepStatusResponse,
 } from '../utils/gepStatus';
+import { fs } from '../theme';
 
 const getOverallStatusInfo = (state: number, t: (key: string, options?: { defaultValue?: string }) => string) => {
     switch (state) {
@@ -134,15 +135,15 @@ const GameStatusIndicator: React.FC = () => {
                 }}
             >
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                    <span style={{ fontWeight: 700, fontSize: '12px', color: 'var(--color-text-secondary)' }}>
+                    <span style={{ fontWeight: 700, fontSize: fs.bodySm, color: 'var(--color-text-secondary)' }}>
                         {label}
                     </span>
-                    <span style={{ fontSize: '10px', fontWeight: 700, color: severityColor, whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: fs.caption, fontWeight: 700, color: severityColor, whiteSpace: 'nowrap' }}>
                         {getIssueStatusLabel(group.state, t)}
                     </span>
                 </div>
                 {impact && (
-                    <div style={{ marginTop: '6px', fontSize: '11px', lineHeight: 1.45, color: 'var(--color-text-muted)' }}>
+                    <div style={{ marginTop: '6px', fontSize: fs.label, lineHeight: 1.45, color: 'var(--color-text-muted)' }}>
                         {impact}
                     </div>
                 )}
@@ -208,11 +209,11 @@ const GameStatusIndicator: React.FC = () => {
                                     flexShrink: 0,
                                 }}
                             />
-                            <span style={{ fontSize: '13px', fontWeight: 700, color: 'var(--color-text-primary)' }}>
+                            <span style={{ fontSize: fs.body, fontWeight: 700, color: 'var(--color-text-primary)' }}>
                                 {info.title}
                             </span>
                         </div>
-                        <div style={{ fontSize: '11px', lineHeight: 1.5, color: 'var(--color-text-muted)' }}>
+                        <div style={{ fontSize: fs.label, lineHeight: 1.5, color: 'var(--color-text-muted)' }}>
                             {loading
                                 ? t('gameStatus.panel.loading', { defaultValue: 'Loading game event health report...' })
                                 : info.summary}
@@ -221,7 +222,7 @@ const GameStatusIndicator: React.FC = () => {
 
                     {!loading && groupedIssues.length > 0 && (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginBottom: '12px' }}>
-                            <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-text-dim)' }}>
+                            <div style={{ fontSize: fs.label, fontWeight: 700, color: 'var(--color-text-dim)' }}>
                                 {t('gameStatus.panel.affectedTitle', { defaultValue: 'Recording impact in ApexTrace' })}
                             </div>
                             {groupedIssues.map(renderGroup)}
@@ -234,7 +235,7 @@ const GameStatusIndicator: React.FC = () => {
                                 padding: '10px 12px',
                                 borderRadius: '8px',
                                 background: 'var(--color-bg-sub-header)',
-                                fontSize: '11px',
+                                fontSize: fs.label,
                                 color: 'var(--color-text-muted)',
                                 marginBottom: '12px',
                             }}
@@ -247,20 +248,20 @@ const GameStatusIndicator: React.FC = () => {
 
                     {!loading && otherIssues.length > 0 && (
                         <div style={{ marginBottom: '12px' }}>
-                            <div style={{ fontSize: '11px', fontWeight: 700, color: 'var(--color-text-dim)', marginBottom: '6px' }}>
+                            <div style={{ fontSize: fs.label, fontWeight: 700, color: 'var(--color-text-dim)', marginBottom: '6px' }}>
                                 {t('gameStatus.panel.otherIssuesTitle', {
                                     count: otherIssues.length,
                                     defaultValue: `Other affected events (${otherIssues.length})`,
                                 })}
                             </div>
-                            <div style={{ fontSize: '11px', color: 'var(--color-text-muted)', lineHeight: 1.45 }}>
+                            <div style={{ fontSize: fs.label, color: 'var(--color-text-muted)', lineHeight: 1.45 }}>
                                 {otherIssues.map((issue) => issue.keyName).join(', ')}
                             </div>
                         </div>
                     )}
 
                     {!loading && !statusData && (
-                        <div style={{ fontSize: '11px', color: 'var(--color-text-muted)', marginBottom: '12px' }}>
+                        <div style={{ fontSize: fs.label, color: 'var(--color-text-muted)', marginBottom: '12px' }}>
                             {t('gameStatus.panel.fetchFailed', {
                                 defaultValue: 'Failed to fetch the game event status report.',
                             })}
@@ -273,7 +274,7 @@ const GameStatusIndicator: React.FC = () => {
                             borderRadius: '8px',
                             background: 'rgba(241, 196, 15, 0.08)',
                             border: '1px solid rgba(241, 196, 15, 0.25)',
-                            fontSize: '11px',
+                            fontSize: fs.label,
                             lineHeight: 1.45,
                             color: 'var(--color-text-muted)',
                             marginBottom: '12px',
@@ -288,7 +289,7 @@ const GameStatusIndicator: React.FC = () => {
                         style={{
                             borderTop: '1px solid var(--color-border-light)',
                             paddingTop: '10px',
-                            fontSize: '10px',
+                            fontSize: fs.caption,
                             color: 'var(--color-text-faint)',
                             lineHeight: 1.45,
                         }}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CloseAction } from '../utils/closePreference';
+import { fs } from '../theme';
 
 const ADS_COVER_EVENT = 'apex-ads-cover';
 
@@ -64,10 +65,10 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
                 }}
             >
                 <div style={{ padding: '20px 22px 0' }}>
-                    <h3 id="close-dialog-title" style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: '18px', fontWeight: 800 }}>
+                    <h3 id="close-dialog-title" style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: fs.titleLg, fontWeight: 800 }}>
                         {t('controls.closeDialog.title', { defaultValue: 'Close ApexTrace?' })}
                     </h3>
-                    <p style={{ margin: '10px 0 0', color: 'var(--color-text-muted)', fontSize: '13px', lineHeight: 1.5 }}>
+                    <p style={{ margin: '10px 0 0', color: 'var(--color-text-muted)', fontSize: fs.body, lineHeight: 1.5 }}>
                         {t('controls.closeDialog.description', { defaultValue: 'Choose whether to hide the window or quit the app completely.' })}
                     </p>
                 </div>
@@ -82,10 +83,10 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
                             style={{ marginTop: '3px', accentColor: 'var(--color-warning)' }}
                         />
                         <span>
-                            <div style={{ color: 'var(--color-text-primary)', fontSize: '13px', fontWeight: 700 }}>
+                            <div style={{ color: 'var(--color-text-primary)', fontSize: fs.body, fontWeight: 700 }}>
                                 {t('controls.closeDialog.hideOption', { defaultValue: 'Hide window (keep background running)' })}
                             </div>
-                            <div style={{ color: 'var(--color-text-faint)', fontSize: '11px', marginTop: '4px', lineHeight: 1.45 }}>
+                            <div style={{ color: 'var(--color-text-faint)', fontSize: fs.label, marginTop: '4px', lineHeight: 1.45 }}>
                                 {t('controls.closeDialog.hideHint', { defaultValue: 'Match tracking continues. Right-click the ApexTrace icon in the notification area (hidden icons) to reopen.' })}
                             </div>
                         </span>
@@ -100,10 +101,10 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
                             style={{ marginTop: '3px', accentColor: 'var(--color-warning)' }}
                         />
                         <span>
-                            <div style={{ color: 'var(--color-text-primary)', fontSize: '13px', fontWeight: 700 }}>
+                            <div style={{ color: 'var(--color-text-primary)', fontSize: fs.body, fontWeight: 700 }}>
                                 {t('controls.closeDialog.quitOption', { defaultValue: 'Quit completely' })}
                             </div>
-                            <div style={{ color: 'var(--color-text-faint)', fontSize: '11px', marginTop: '4px', lineHeight: 1.45 }}>
+                            <div style={{ color: 'var(--color-text-faint)', fontSize: fs.label, marginTop: '4px', lineHeight: 1.45 }}>
                                 {t('controls.closeDialog.quitHint', { defaultValue: 'Stops the background process and match tracking.' })}
                             </div>
                         </span>
@@ -116,7 +117,7 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
                             gap: '8px',
                             marginTop: '4px',
                             color: 'var(--color-text-dim)',
-                            fontSize: '12px',
+                            fontSize: fs.bodySm,
                             cursor: 'pointer',
                             userSelect: 'none',
                         }}

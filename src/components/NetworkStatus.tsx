@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { FaExclamationTriangle, FaWifi } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
+import { fs } from '../theme';
 
 const NetworkStatus = () => {
     const { t } = useTranslation();
@@ -27,8 +28,8 @@ const NetworkStatus = () => {
                 <FaExclamationTriangle size={20} color="#ffeca0" />
                 
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>
-                    <span style={{ fontWeight: 'bold', fontSize: '14px' }}>{t('networkStatus.disconnected')}</span>
-                    <span style={{ fontSize: '11px', opacity: 0.9, display: 'flex', alignItems: 'center', gap: '5px' }}>
+                    <span style={{ fontWeight: 'bold', fontSize: fs.bodyLg }}>{t('networkStatus.disconnected')}</span>
+                    <span style={{ fontSize: fs.label, opacity: 0.9, display: 'flex', alignItems: 'center', gap: '5px' }}>
                         <FaWifi size={10}/> {t('networkStatus.reconnecting')}
                     </span>
                 </div>

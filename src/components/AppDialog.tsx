@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { fs } from '../theme';
 
 const ADS_COVER_EVENT = 'apex-ads-cover';
 
@@ -85,7 +86,7 @@ const AppDialog: React.FC<AppDialogProps> = ({
                     {title && (
                         <h3
                             id="app-dialog-title"
-                            style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: '18px', fontWeight: 800 }}
+                            style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: fs.titleLg, fontWeight: 800 }}
                         >
                             {title}
                         </h3>
@@ -94,7 +95,7 @@ const AppDialog: React.FC<AppDialogProps> = ({
                         style={{
                             margin: title ? '10px 0 0' : 0,
                             color: 'var(--color-text-muted)',
-                            fontSize: '13px',
+                            fontSize: fs.body,
                             lineHeight: 1.5,
                         }}
                     >
@@ -109,7 +110,7 @@ const AppDialog: React.FC<AppDialogProps> = ({
                                 background: 'var(--color-bg-card)',
                                 border: '1px solid var(--color-border)',
                                 color: 'var(--color-text-dim)',
-                                fontSize: '11px',
+                                fontSize: fs.label,
                                 lineHeight: 1.45,
                                 whiteSpace: 'pre-wrap',
                                 wordBreak: 'break-all',

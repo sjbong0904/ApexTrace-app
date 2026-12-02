@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { FaChartBar, FaList, FaStar, FaCog, FaThList, FaUser, FaCrown } from 'react-icons/fa';
 import { openPremiumDialog } from '../utils/premium';
 import { useTranslation } from 'react-i18next';
-import { c, useTheme } from '../theme';
+import { c, fs, useTheme } from '../theme';
 
 export type NavTabId = 'DASHBOARD' | 'STATISTICS' | 'FAVORITES' | 'TIER_TABLE' | 'SETTINGS';
 
@@ -84,7 +84,7 @@ const Navigation = ({ activeTab, onTabChange, visibleTabs = DEFAULT_TABS, mergeR
             <div style={navItemStyle(isActive, tabId)}>{icon}</div>
             {showLabels && (
                 <div style={{
-                    fontSize: '10px',
+                    fontSize: fs.caption,
                     lineHeight: 1.2,
                     fontWeight: isActive ? 700 : 500,
                     color: isActive ? c.textPrimary : c.textMuted,
@@ -148,7 +148,7 @@ const Navigation = ({ activeTab, onTabChange, visibleTabs = DEFAULT_TABS, mergeR
                                 <FaCrown size={18} />
                             </div>
                             {showLabels && (
-                                <div style={{ fontSize: '10px', lineHeight: 1.2, fontWeight: 700, color: 'var(--color-rank-first)' }}>
+                                <div style={{ fontSize: fs.caption, lineHeight: 1.2, fontWeight: 700, color: 'var(--color-rank-first)' }}>
                                     {t('premium.nav', { defaultValue: 'Premium' })}
                                 </div>
                             )}
