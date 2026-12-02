@@ -14,7 +14,7 @@ import ProfileTagIcon from './ProfileTagIcon';
 import ProfileRecordView from './ProfileRecordView';
 import { hasAccountRecord } from '../utils/accountRecord';
 import { useAccountStats } from '../hooks/useAccountStats';
-import { fs, space, radius } from '../theme';
+import { fs, space, radius, FAVORITE_STAR } from '../theme';
 
 interface UserData {
     uid: string | null;
@@ -513,7 +513,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     <button
                         onClick={onToggleFavorite}
                         title={t('nav.favorites')}
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: dense ? fs.titleLg : fs.heading, color: isFavorite ? '#f1c40f' : 'var(--color-text-subtle)', transition: 'color 0.2s ease', transform: 'none', padding: '5px', filter: isFavorite ? 'drop-shadow(0 0 5px rgba(241, 196, 15, 0.5))' : 'none' }}
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: dense ? fs.titleLg : fs.heading, color: isFavorite ? FAVORITE_STAR : 'var(--color-text-subtle)', transition: 'color 0.2s ease', transform: 'none', padding: '5px', filter: isFavorite ? 'drop-shadow(0 0 5px rgba(241, 196, 15, 0.5))' : 'none' }}
                     >
                         {isFavorite ? <FaStar /> : <FaRegStar />}
                     </button>

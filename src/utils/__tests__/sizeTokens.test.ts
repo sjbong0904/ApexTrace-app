@@ -3,6 +3,8 @@ import { join } from 'path';
 import { describe, expect, it } from 'vitest';
 import { defaultSizes, sizeCssVariables } from '../../theme/sizes';
 import { fs, fsPx, radius, space } from '../../theme/tokens';
+import { darkTheme, lightTheme } from '../../theme/themes';
+import { c } from '../../theme/vars';
 
 const indexCss = readFileSync(join(__dirname, '..', '..', 'index.css'), 'utf8');
 const rootBlock = indexCss.slice(indexCss.indexOf(':root {'), indexCss.indexOf('}', indexCss.indexOf(':root {')));
@@ -23,6 +25,17 @@ describe('size tokens', () => {
         });
         expect(defaultSizes.tokens.space).toEqual([2, 4, 6, 8, 10, 12, 16, 20, 24]);
         expect(defaultSizes.tokens.radius).toEqual({ xs: 4, sm: 6, md: 8, lg: 10, xl: 12, full: 999 });
+    });
+
+    it('phase-3 color variables: dark theme equals index.css fallbacks, light keeps white text', () => {
+        const kebab = (k: string) => k.replace(/([A-Z])/g, '-$1').toLowerCase();
+        const norm = (v: string) => v.replace(/\s+/g, '');
+        for (const key of ['textOnColor', 'overlay', 'surfaceTint', 'surfaceTintRaised'] as const) {
+            const m = rootBlock.match(new RegExp(`--color-${kebab(key)}:\\s*([^;]+);`));
+            expect(norm(m?.[1] ?? ''), key).toBe(norm(darkTheme.colors[key]));
+        }
+        expect(lightTheme.colors.textOnColor).toBe('#ffffff');
+        expect(c.surfaceTint).toBe('var(--color-surface-tint)');
     });
 
     it('references map to the matching CSS variables', () => {

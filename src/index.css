@@ -62,6 +62,11 @@
   --color-playstyle-icon:       rgba(255, 255, 255, 0.6);
   --color-playstyle-text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45);
 
+  --color-text-on-color:        #ffffff;
+  --color-overlay:              rgba(0, 0, 0, 0.78);
+  --color-surface-tint:         rgba(255, 255, 255, 0.02);
+  --color-surface-tint-raised:  rgba(255, 255, 255, 0.03);
+
   /* ── Default size preset (src/theme/sizes.ts; a test keeps these equal) ── */
   --font-size-micro:      8px;
   --font-size-caption-sm: 9px;

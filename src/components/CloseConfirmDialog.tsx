@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CloseAction } from '../utils/closePreference';
-import { fs, space, radius } from '../theme';
+import { fs, space, radius, c } from '../theme';
 
 const ADS_COVER_EVENT = 'apex-ads-cover';
 
@@ -40,7 +40,7 @@ const CloseConfirmDialog: React.FC<CloseConfirmDialogProps> = ({ onConfirm, onCa
                 position: 'fixed',
                 inset: 0,
                 zIndex: 10000,
-                backgroundColor: 'rgba(0, 0, 0, 0.78)',
+                backgroundColor: c.overlay,
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',

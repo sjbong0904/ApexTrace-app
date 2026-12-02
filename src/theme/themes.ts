@@ -52,6 +52,12 @@ export interface ThemeColors {
   playstyleLabel:      string;
   playstyleIcon:       string;
   playstyleTextShadow: string;
+
+  // UI phase 3 (docs/DESIGN-TOKENS.md §5.1)
+  textOnColor:       string; // text on accent / colored / image backgrounds (white in every theme)
+  overlay:           string; // backdrop behind modal dialogs
+  surfaceTint:       string; // faint fill inside cards (chart wells)
+  surfaceTintRaised: string; // slightly stronger fill (summary tiles)
 }
 
 export interface Theme {
@@ -111,6 +117,11 @@ export const darkTheme: Theme = {
     playstyleLabel:      'rgba(255, 255, 255, 0.75)',
     playstyleIcon:       'rgba(255, 255, 255, 0.6)',
     playstyleTextShadow: '0 2px 4px rgba(0, 0, 0, 0.45)',
+
+    textOnColor:       '#ffffff',
+    overlay:           'rgba(0, 0, 0, 0.78)',
+    surfaceTint:       'rgba(255, 255, 255, 0.02)',
+    surfaceTintRaised: 'rgba(255, 255, 255, 0.03)',
   },
 };
 
@@ -164,6 +175,12 @@ export const lightTheme: Theme = {
     playstyleLabel:      'rgba(255, 255, 255, 0.85)',
     playstyleIcon:       'rgba(255, 255, 255, 0.7)',
     playstyleTextShadow: '0 1px 3px rgba(0, 0, 0, 0.35)',
+
+    textOnColor:       '#ffffff',
+    overlay:           'rgba(0, 0, 0, 0.78)',
+    // White tints vanish on light surfaces: use the same strength of black instead.
+    surfaceTint:       'rgba(0, 0, 0, 0.02)',
+    surfaceTintRaised: 'rgba(0, 0, 0, 0.03)',
   },
 };
 

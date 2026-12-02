@@ -15,7 +15,7 @@ import {
 } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import { RP_RANGES, rpChartSlots, showRpDots, sliceRpRange, type RpRange } from '../utils/rpRange';
-import { fs, space, radius } from '../theme';
+import { fs, space, radius, c } from '../theme';
 
 interface SidebarStatsProps {
     history: MatchHistory[];
@@ -61,7 +61,7 @@ const SummaryStat = ({ label, value, color = 'var(--color-text-primary)', dense 
         padding: dense ? '4px 8px' : '6px 10px',
         borderRadius: radius.md,
         border: '1px solid var(--color-border)',
-        background: 'rgba(255,255,255,0.03)',
+        background: c.surfaceTintRaised,
         boxSizing: 'border-box',
         minWidth: 0,
     }}>
@@ -167,7 +167,7 @@ const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boole
                     padding: '10px 40px 10px 6px',
                     borderRadius: radius.md,
                     border: '1px solid var(--color-border)',
-                    background: 'rgba(255,255,255,0.02)',
+                    background: c.surfaceTint,
                     boxSizing: 'border-box',
                     display: 'flex',
                 }}>

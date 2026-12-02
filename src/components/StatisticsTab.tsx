@@ -65,7 +65,7 @@ import {
 import { WEAPONS_DB, type WeaponCategory } from '../utils/WeaponsData';
 import RankProgressChart from './RankProgressChart';
 import PremiumBlurGate, { type PremiumTeaser } from './PremiumBlurGate';
-import { fs, fsPx, space, radius } from '../theme';
+import { fs, fsPx, space, radius, c, CHART_COLORS } from '../theme';
 
 const AvgPlacementCell = ({ value, padding = '10px 12px' }: { value: string; padding?: string }) => (
     <td style={{ padding, textAlign: 'center', fontWeight: 'bold', color: value === '-' ? 'var(--color-text-faint)' : getAvgPlacementColor(value) }}>
@@ -1710,7 +1710,7 @@ const OverviewBestPickCard = ({
             <div style={{
                 fontSize: compact ? fs.bodyLg : fs.titleSm,
                 fontWeight: 800,
-                color: '#fff',
+                color: c.textOnColor,
                 whiteSpace: 'nowrap',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
@@ -1758,7 +1758,7 @@ const OverviewBestPickCard = ({
                             <div style={{
                                 fontSize: fs.bodySm,
                                 fontWeight: 800,
-                                color: stat.color || '#fff',
+                                color: stat.color || c.textOnColor,
                                 whiteSpace: 'nowrap',
                                 overflow: 'hidden',
                                 textOverflow: 'ellipsis',
@@ -1919,7 +1919,7 @@ const OverviewRadarChart = ({
                     rows.push(
                         <RadarTooltipRow key="kills" label={t('statistics.overview.chartKills')} value={bestPeakMatch.kills ?? 0} color="var(--color-danger)" />,
                         <RadarTooltipRow key="place" label={t('statistics.overview.chartPlacement')} value={`#${getMatchPlacement(bestPeakMatch)}`} color={getAvgPlacementColor(getMatchPlacement(bestPeakMatch))} />,
-                        <RadarTooltipRow key="dmg" label={t('statistics.overview.chartDamage')} value={formatNumber(bestPeakMatch.damage ?? 0)} color="#ffa502" />,
+                        <RadarTooltipRow key="dmg" label={t('statistics.overview.chartDamage')} value={formatNumber(bestPeakMatch.damage ?? 0)} color={CHART_COLORS.damage} />,
                         <RadarTooltipRow key="legend" label={t('statistics.maps.legendColumn')} value={legendName} />,
                         mapName ? <RadarTooltipRow key="map" label={t('statistics.overview.radarTooltipCarryMap')} value={mapName} /> : null,
                         survival ? <RadarTooltipRow key="surv" label={t('statistics.maps.avgSurvival')} value={survival} /> : null,
@@ -2170,8 +2170,8 @@ const OverviewPerformanceCharts = ({
     const chartRows = [
         { title: t('statistics.overview.chartPlacement'), valueKey: 'placement' as const, color: STATS_INFO_BLUE, type: 'line' as const, reversedY: true },
         { title: t('statistics.overview.chartKills'), valueKey: 'kills' as const, color: 'var(--color-danger)', type: 'bar' as const },
-        { title: t('statistics.overview.chartAssists'), valueKey: 'assists' as const, color: '#f1c40f', type: 'bar' as const },
-        { title: t('statistics.overview.chartDamage'), valueKey: 'damage' as const, color: '#ffa502', type: 'bar' as const },
+        { title: t('statistics.overview.chartAssists'), valueKey: 'assists' as const, color: CHART_COLORS.assists, type: 'bar' as const },
+        { title: t('statistics.overview.chartDamage'), valueKey: 'damage' as const, color: CHART_COLORS.damage, type: 'bar' as const },
     ];
 
     return (
@@ -2222,8 +2222,8 @@ const OverviewPerformanceCharts = ({
                                 <div style={{ display: 'flex', gap: space[6], fontSize: fs.body, fontWeight: 'bold', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                                     <span style={{ color: getAvgPlacementColor(String(hovered.placement)) }}>#{hovered.placement}</span>
                                     <span style={{ color: 'var(--color-danger)' }}>{hovered.kills} {t('statistics.overview.chartKills')}</span>
-                                    <span style={{ color: '#f1c40f' }}>{hovered.assists} {t('statistics.overview.chartAssists')}</span>
-                                    <span style={{ color: '#ffa502' }}>{formatNumber(hovered.damage)} {t('statistics.overview.chartDamage')}</span>
+                                    <span style={{ color: CHART_COLORS.assists }}>{hovered.assists} {t('statistics.overview.chartAssists')}</span>
+                                    <span style={{ color: CHART_COLORS.damage }}>{formatNumber(hovered.damage)} {t('statistics.overview.chartDamage')}</span>
                                 </div>
                             </div>
                         </>
@@ -2974,7 +2974,7 @@ function MapSelectChip({ mapName, selected, onSelect }: { mapName: string; selec
                 boxShadow: selected ? '0 0 10px color-mix(in srgb, var(--color-accent) 35%, transparent)' : 'none',
             }}
         >
-            <span style={{ color: '#fff', fontWeight: 'bold', fontSize: fs.bodyLg, textAlign: 'center', padding: '0 5px', textShadow: '0 2px 4px rgba(0,0,0,0.8)' }}>
+            <span style={{ color: c.textOnColor, fontWeight: 'bold', fontSize: fs.bodyLg, textAlign: 'center', padding: '0 5px', textShadow: '0 2px 4px rgba(0,0,0,0.8)' }}>
                 {mapName}
             </span>
         </button>
@@ -3814,7 +3814,7 @@ const TeammatesView = ({ data, profileUid, profileName }: { data: MatchHistory[]
                                         textTransform: 'uppercase',
                                         textAlign: 'center',
                                         borderLeft: '2px solid var(--color-border)',
-                                        background: 'rgba(255,255,255,0.02)',
+                                        background: c.surfaceTint,
                                     }}
                                 >
                                     {t('statistics.teammates.myStatsColumnGroup')}

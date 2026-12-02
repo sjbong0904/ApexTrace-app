@@ -687,7 +687,7 @@ const SettingsTab = () => {
                                 disabled={isResetting}
                                 style={{
                                     background: isResetting ? 'var(--color-bg-card-hover)' : 'var(--color-danger)',
-                                    color: '#ffffff',
+                                    color: c.textOnColor,
                                     border: 'none',
                                     borderRadius: radius.sm,
                                     padding: '8px 14px',

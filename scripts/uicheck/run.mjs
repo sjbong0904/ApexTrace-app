@@ -5,7 +5,7 @@
  *   node scripts/uicheck/run.mjs [--origin http://localhost:5173] [--out <dir>]
  *        [--sizes 1680x920,1366x768,1280x800,1080x720] [--views matches,statistics,rp-20,rp-50,rp-all]
  *        [--states free,premium] [--channel msedge|chrome]
- *        [--views all] [--snapshot <file.json>] [--compare <file.json>]
+ *        [--views all] [--snapshot <file.json>] [--compare <file.json>] [--theme light|dark]
  *
  * --snapshot / --compare: computed-style snapshot of every element per run (state × view × size),
  * compared element by element (font, spacing, radius, colors, shadow, box size; not text).
@@ -45,6 +45,8 @@ const OUT = opt('out', join(tmpdir(), 'apextrace-uicheck'));
 const SIZES = opt('sizes', '1680x920,1366x768,1280x800,1080x720').split(',').map((s) => s.split('x').map(Number));
 const VIEWS = opt('views', 'matches,statistics').split(',');
 const STATES = opt('states', 'free,premium').split(',');
+/** --theme light|dark: color theme to load (ThemeProvider reads localStorage 'apex-trace-theme'). Default: app default. */
+const THEME = opt('theme', null);
 /**
  * Clicks (in order) that open each view. rp-*: sidebar RP chart range toggle on the Matches tab.
  * 'expand-first' opens the first match row unless a match is already open.
@@ -237,9 +239,12 @@ try {
         for (const [w, h] of SIZES) {
             const ctx = await browser.newContext({ viewport: { width: w + 20, height: h + 20 }, serviceWorkers: 'block' });
             await ctx.addInitScript({ path: join(ROOT, 'scripts', 'loadbench', 'overwolf-stub.js') });
-            await ctx.addInitScript((premium) => {
-                try { localStorage.setItem('dev_premium', premium ? '1' : '0'); } catch { /* opaque origin */ }
-            }, state === 'premium');
+            await ctx.addInitScript(([premium, theme]) => {
+                try {
+                    localStorage.setItem('dev_premium', premium ? '1' : '0');
+                    if (theme) localStorage.setItem('apex-trace-theme', theme);
+                } catch { /* opaque origin */ }
+            }, [state === 'premium', THEME]);
             await ctx.route(`${ORIGIN}/__uicheck`, (route) => route.fulfill({ contentType: 'text/html', body: harness(w, h) }));
             const page = await ctx.newPage();
             const errors = [];

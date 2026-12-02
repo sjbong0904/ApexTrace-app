@@ -59,6 +59,11 @@ export const c = {
   playstyleLabel:      'var(--color-playstyle-label)',
   playstyleIcon:       'var(--color-playstyle-icon)',
   playstyleTextShadow: 'var(--color-playstyle-text-shadow)',
+
+  textOnColor:       'var(--color-text-on-color)',
+  overlay:           'var(--color-overlay)',
+  surfaceTint:       'var(--color-surface-tint)',
+  surfaceTintRaised: 'var(--color-surface-tint-raised)',
 } as const;
 
 export type ColorKey = keyof typeof c;

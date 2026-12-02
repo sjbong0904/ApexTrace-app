@@ -23,7 +23,7 @@ import {
 } from '../utils/tierTableData';
 import TierTableScreenshotPreview from './TierTableScreenshotPreview';
 import { TIER_CAPTURE_PAD_X } from './TierTableWatermarkOverlay';
-import { fs, space, radius } from '../theme';
+import { fs, space, radius, c } from '../theme';
 
 const DRAG_MIME = 'application/x-apex-tier-item';
 const ROW_DRAG_MIME = 'application/x-apex-tier-row';
@@ -461,7 +461,7 @@ const TierTableTab: React.FC = () => {
                     borderRadius: '50%',
                     border: 'none',
                     background: 'rgba(0,0,0,0.65)',
-                    color: '#fff',
+                    color: c.textOnColor,
                     fontSize: fs.micro,
                     cursor: 'pointer',
                     display: 'flex',
@@ -752,7 +752,7 @@ const TierTableTab: React.FC = () => {
                                                 borderRadius: '50%',
                                                 border: '1px solid var(--color-border-light)',
                                                 background: 'rgba(0,0,0,0.75)',
-                                                color: '#fff',
+                                                color: c.textOnColor,
                                                 fontSize: fs.captionSm,
                                                 cursor: 'pointer',
                                                 display: 'flex',
@@ -805,7 +805,7 @@ const TierTableTab: React.FC = () => {
                                                 background: 'rgba(0,0,0,0.25)',
                                                 border: '1px solid rgba(255,255,255,0.25)',
                                                 borderRadius: radius.xs,
-                                                color: '#fff',
+                                                color: c.textOnColor,
                                                 fontWeight: 800,
                                                 fontSize: getTierLabelFontSize(tier.label),
                                                 lineHeight: 1.2,

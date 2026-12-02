@@ -4,7 +4,7 @@ import type { AccountStats } from '../types';
 import { getAvgDamageColor, getKdColor, getWinRateColor } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import { summarizeBrBlock as summarize } from '../utils/accountRecord';
-import { fs, space, radius } from '../theme';
+import { fs, space, radius, c } from '../theme';
 
 const Cell = ({ label, value, color = 'var(--color-text-primary)', dense }: {
     label: string; value: string; color?: string; dense: boolean;
@@ -12,7 +12,7 @@ const Cell = ({ label, value, color = 'var(--color-text-primary)', dense }: {
     <div style={{
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
         padding: dense ? '5px 4px' : '7px 6px', borderRadius: radius.md,
-        border: '1px solid var(--color-border)', background: 'rgba(255,255,255,0.03)',
+        border: '1px solid var(--color-border)', background: c.surfaceTintRaised,
         minWidth: 0, boxSizing: 'border-box',
     }}>
         <span style={{ fontSize: dense ? fs.captionSm : fs.caption, fontWeight: 600, color: 'var(--color-text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>

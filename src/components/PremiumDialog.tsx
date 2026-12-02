@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaCrown, FaTimes, FaCheck, FaBell } from 'react-icons/fa';
 import { PREMIUM_DIALOG_EVENT, PREMIUM_STATE_EVENT, isLaunchNotifyOn, setLaunchNotify } from '../utils/premium';
-import { fs, space, radius } from '../theme';
+import { fs, space, radius, c } from '../theme';
 
 const ADS_COVER_EVENT = 'apex-ads-cover';
 const GOLD = 'var(--color-rank-first)';
@@ -62,7 +62,7 @@ const PremiumDialog: React.FC = () => {
     return (
         <div
             onMouseDown={(e) => { if (e.target === e.currentTarget) setOpen(false); }}
-            style={{ position: 'fixed', inset: 0, zIndex: 10000, background: 'rgba(0,0,0,0.78)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
+            style={{ position: 'fixed', inset: 0, zIndex: 10000, background: c.overlay, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}
         >
             <div
                 role="dialog"
