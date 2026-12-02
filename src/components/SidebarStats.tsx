@@ -328,7 +328,8 @@ const PlacementBlocks = ({ games, dense, stacked, cell }: { games: MatchHistory[
                             border: `1px solid color-mix(in srgb, ${color} ${isWin ? 70 : 35}%, transparent)`,
                             background: `color-mix(in srgb, ${color} ${isWin ? 28 : 12}%, transparent)`,
                             color,
-                            fontSize: cell ? (cell < 34 ? fs.label : cell < 48 ? fs.body : fs.titleSm) : dense ? fs.label : fs.body,
+                            // Number grows with the square block (recent strip), so big blocks don't look empty.
+                            fontSize: cell ? (cell < 34 ? fs.label : cell < 48 ? fs.body : cell < 60 ? fs.titleSm : cell < 80 ? fs.titleLg : fs.heading) : dense ? fs.label : fs.body,
                             fontWeight: 800,
                             fontVariantNumeric: 'tabular-nums',
                             cursor: 'default',
@@ -464,11 +465,11 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
             );
         }
         // Wide strip: the blocks get the main share and the summary is a narrow column of three rows
-        // (24% of the width, 170–280px) as tall as the two block rows. Block rows follow the block width,
-        // 40–52px, so wide windows get taller rows rather than a wider summary.
+        // (24% of the width, 170–280px) as tall as the two block rows. Blocks stay square: the row height
+        // follows the block width, so wide windows get a taller strip rather than a wider summary.
         const summaryWidth = Math.round(Math.min(280, Math.max(170, rootWidth * 0.24)));
         const blockWidth = (rootWidth - summaryWidth - 12 - 9 * 3) / BLOCKS_PER_ROW;
-        const rowHeight = Math.round(Math.min(52, Math.max(40, blockWidth)));
+        const rowHeight = Math.max(40, Math.floor(blockWidth));
         return (
             <div ref={rootRef} style={{ ...card, display: 'flex', alignItems: 'stretch', gap: space[6] }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
