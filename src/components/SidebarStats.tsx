@@ -400,7 +400,6 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
         );
     }
 
-    const title = t('sidebarStats.recentGames', { count: recentMatches.length });
     const gap = dense ? 6 : 8;
 
     return (
@@ -415,28 +414,9 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
             background: isInline ? 'transparent' : 'var(--color-bg-sub-header)',
             minHeight: 0,
         }}>
-            <div style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'space-between',
-                gap: space[3],
-                flexShrink: 0,
-                minWidth: 0,
-            }}>
-                <div style={{
-                    fontSize: fs.caption,
-                    fontWeight: 600,
-                    color: 'var(--color-text-muted)',
-                    letterSpacing: '0.02em',
-                    whiteSpace: 'nowrap',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    minWidth: 0,
-                }}>
-                    {title}
-                </div>
-                {allRpGames.length > 0 ? (
-                    <div role="group" aria-label="RP" style={{ display: 'flex', gap: space[1], background: 'var(--color-bg-deep)', padding: 2, borderRadius: radius.sm, flexShrink: 0 }}>
+            {/* RP range toggle (20 / 50 / split or season), right-aligned above the chart. */}
+            {allRpGames.length > 0 ? (
+                    <div role="group" aria-label="RP" style={{ alignSelf: 'flex-end', display: 'flex', gap: space[1], background: 'var(--color-bg-deep)', padding: 2, borderRadius: radius.sm, flexShrink: 0 }}>
                         {RP_RANGES.map((r) => {
                             const active = rpRange === r;
                             return (
@@ -456,8 +436,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                             );
                         })}
                     </div>
-                ) : null}
-            </div>
+            ) : null}
 
             {/* Rows 1–2: RP change per game. */}
             <RpChangeChart games={rpGames} dense={dense} slots={rpChartSlots(rpGames.length, rpRange)} />

@@ -20,12 +20,14 @@ export function sliceRpRange<T>(newestFirst: readonly T[], range: RpRange): T[] 
 }
 
 /**
- * Number of x slots on the chart. Fixed for 20 / 50 (missing games leave the oldest side empty,
- * so the newest point always sits at the right edge); "all" uses one slot per game, at least 20.
+ * Number of x slots on the chart: one per game, at least 20, at most the range.
+ * Under 20 games the oldest side stays empty (same spacing as the 20 view, newest point at the
+ * right edge). Between 20 and the range the games fill the width, so a 50 view with 27 games is
+ * not squeezed into the right half.
  */
 export function rpChartSlots(gameCount: number, range: RpRange): number {
-    if (range === 'all') return Math.max(RP_CHART_MIN_SLOTS, gameCount);
-    return range;
+    const fitted = Math.max(RP_CHART_MIN_SLOTS, gameCount);
+    return range === 'all' ? fitted : Math.min(range, fitted);
 }
 
 export function showRpDots(slots: number): boolean {

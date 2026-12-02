@@ -23,11 +23,18 @@ describe('sliceRpRange', () => {
 });
 
 describe('rpChartSlots', () => {
-    it('is fixed for 20 and 50 whatever the game count', () => {
+    it('keeps 20 slots for short histories (oldest side left empty)', () => {
         expect(rpChartSlots(3, 20)).toBe(20);
         expect(rpChartSlots(20, 20)).toBe(20);
-        expect(rpChartSlots(3, 50)).toBe(50);
+        expect(rpChartSlots(3, 50)).toBe(20);
+    });
+
+    it('fills the width between 20 and the range instead of padding to 50', () => {
+        expect(rpChartSlots(27, 50)).toBe(27);
+        expect(rpChartSlots(45, 50)).toBe(45);
         expect(rpChartSlots(50, 50)).toBe(50);
+        expect(rpChartSlots(80, 50)).toBe(50);
+        expect(rpChartSlots(80, 20)).toBe(20);
     });
 
     it('uses one slot per game for "all", at least 20', () => {
