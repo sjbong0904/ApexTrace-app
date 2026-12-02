@@ -242,6 +242,8 @@ const App = () => {
      * Premium (no rail) gets exactly the old window-width behavior.
      */
     const { isNarrowLayout, showAllMatchColumns } = getLayoutFlags(windowWidth, showDesktopAds ? ADS_RAIL_WIDTH : 0);
+    /** Narrowest content width (free view at the minimum window): controls drop icons / shrink labels. */
+    const tightControls = !showAllMatchColumns;
     /** OW: pause via display:none (settings, covering modal, minimized) — keep instances mounted across tabs. */
     const adsPaused =
         mainTab === 'SETTINGS' || showSearchModal || isWindowMinimized || adsCoveredByDialog;
@@ -1554,19 +1556,12 @@ const App = () => {
                         )}
                         {(mainTab === "DASHBOARD" || mainTab === "STATISTICS") && (
                             <InlineProfileSection
-                                modeTabsSlot={(
-                                    <div style={{
-                                        display: 'flex',
-                                        justifyContent: 'space-between',
-                                        alignItems: 'center',
-                                        flexWrap: 'wrap',
-                                        rowGap: space[4],
-                                        columnGap: space[6],
-                                        minWidth: 0,
-                                    }}>
-                                        {/* Primary: Matches ↔ Statistics segmented control. Filters (mode + season)
-                                            sit on the right for both views so they never move when switching. */}
-                                        <div role="tablist" style={segmentedGroup}>
+                                controls={{
+                                    // tightControls: narrowest content (free 1080) — tab icons off, smaller mode labels, so long
+                                    // translations (es: Estadísticas, Clasificatorio) still fit the profile column.
+                                    // Matches ↔ Statistics, filling the profile column.
+                                    tabs: (
+                                        <div role="tablist" style={{ ...segmentedGroup, width: '100%' }}>
                                             {([
                                                 { id: 'DASHBOARD', domId: 'records-matches', icon: <FaList size={12} />, label: t('records.matches', { defaultValue: 'Matches' }) },
                                                 { id: 'STATISTICS', domId: 'nav-statistics', icon: <FaChartBar size={12} />, label: t('nav.statistics') },
@@ -1578,11 +1573,14 @@ const App = () => {
                                                         id={domId}
                                                         role="tab"
                                                         aria-selected={active}
+                                                        title={label}
                                                         onMouseDown={(e) => e.preventDefault()}
                                                         onClick={() => setMainTab(id)}
                                                         style={{
-                                                            display: 'inline-flex', alignItems: 'center', gap: space[3],
-                                                            padding: isNarrowLayout ? '6px 12px' : '7px 16px', minHeight: controlH.sm,
+                                                            // Width follows the label, leftover width is shared: long labels (es: Estadísticas) still fit.
+                                                            flex: '1 1 auto', minWidth: 0, overflow: 'hidden',
+                                                            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: space[3],
+                                                            padding: '0 8px', minHeight: controlH.sm,
                                                             borderRadius: radius.xs, border: 'none', cursor: 'pointer',
                                                             fontSize: fs.body, fontWeight: 700, whiteSpace: 'nowrap',
                                                             background: active ? 'var(--color-accent)' : 'transparent',
@@ -1591,50 +1589,60 @@ const App = () => {
                                                             transition: 'background 0.15s, color 0.15s',
                                                         }}
                                                     >
-                                                        {icon}{label}
+                                                        {tightControls ? null : icon}<span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>{label}</span>
                                                     </button>
                                                 );
                                             })}
                                         </div>
-                                        <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? space[4] : space[5], flexShrink: 0, marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                                                <div style={segmentedGroup}>
-                                                    {(["BR", "RANKED", "TRIO", "DUO"] as const).map(tab => (
-                                                        <button
-                                                            key={tab}
-                                                            className="btn-tab"
-                                                            onMouseDown={(e) => e.preventDefault()}
-                                                            onClick={() => setActiveTab(tab)}
-                                                            style={{
-                                                                padding: '6px 12px', minHeight: controlH.sm, display: 'inline-flex', alignItems: 'center', fontSize: fs.label, fontWeight: 'bold',
-                                                                border: 'none', borderRadius: radius.xs, cursor: 'pointer',
-                                                                background: activeTab === tab ? 'var(--color-bg-card-hover)' : 'transparent',
-                                                                color: activeTab === tab ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
-                                                                outline: 'none', boxShadow: 'none',
-                                                                whiteSpace: 'nowrap', flexShrink: 0,
-                                                            }}
-                                                        >
-                                                            {/* BR covers every BR mode — show the same "All" wording as Statistics. */}
-                                                            {t(`statistics.modes.${tab === 'BR' ? 'all' : tab.toLowerCase()}`)}
-                                                        </button>
-                                                    ))}
-                                                </div>
-                                            <SeasonPicker
-                                                seasons={pickerSeasons}
-                                                selectedSeasonId={selectedSeasonId}
-                                                wholeSeason={wholeSeason}
-                                                compact={isNarrowLayout}
-                                                onChange={({ seasonId, wholeSeason: whole }) => {
-                                                    setSelectedSeasonId(seasonId);
-                                                    setWholeSeason(whole);
-                                                    storeWholeSeason(whole);
-                                                    if (mainScrollRef.current) {
-                                                        mainScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
-                                                    }
-                                                }}
-                                            />
+                                    ),
+                                    // Mode filter, filling the profile column (four equal buttons).
+                                    mode: (
+                                        <div style={{ ...segmentedGroup, width: '100%' }}>
+                                            {(["BR", "RANKED", "TRIO", "DUO"] as const).map(tab => (
+                                                <button
+                                                    key={tab}
+                                                    className="btn-tab"
+                                                    aria-pressed={activeTab === tab}
+                                                    onMouseDown={(e) => e.preventDefault()}
+                                                    onClick={() => setActiveTab(tab)}
+                                                    style={{
+                                                        flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis',
+                                                        padding: tightControls ? '0 3px' : '0 6px', minHeight: controlH.sm, display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                                                        fontSize: tightControls ? fs.caption : fs.label, fontWeight: 'bold',
+                                                        border: 'none', borderRadius: radius.xs, cursor: 'pointer',
+                                                        background: activeTab === tab ? 'var(--color-bg-card-hover)' : 'transparent',
+                                                        color: activeTab === tab ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
+                                                        outline: 'none', boxShadow: 'none',
+                                                        whiteSpace: 'nowrap',
+                                                    }}
+                                                >
+                                                    {/* BR covers every BR mode — show the same "All" wording as Statistics. */}
+                                                    <span style={{ overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                                                        {t(`statistics.modes.${tab === 'BR' ? 'all' : tab.toLowerCase()}`)}
+                                                    </span>
+                                                </button>
+                                            ))}
                                         </div>
-                                    </div>
-                                )}
+                                    ),
+                                    // Season select (takes the free width) + split buttons, filling the stats column.
+                                    season: (
+                                        <SeasonPicker
+                                            fill
+                                            seasons={pickerSeasons}
+                                            selectedSeasonId={selectedSeasonId}
+                                            wholeSeason={wholeSeason}
+                                            compact={isNarrowLayout}
+                                            onChange={({ seasonId, wholeSeason: whole }) => {
+                                                setSelectedSeasonId(seasonId);
+                                                setWholeSeason(whole);
+                                                storeWholeSeason(whole);
+                                                if (mainScrollRef.current) {
+                                                    mainScrollRef.current.scrollTo({ top: 0, behavior: 'smooth' });
+                                                }
+                                            }}
+                                        />
+                                    ),
+                                }}
                                 searchSlot={
                                     <SearchBar
                                         onSearch={handleSearch}

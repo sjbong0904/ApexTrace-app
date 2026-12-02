@@ -4,7 +4,7 @@ import { FaSearch, FaSync, FaTimes } from 'react-icons/fa';
 import { formatFullRankName, getRankTierColor } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import type { RecentSearchProfile } from '../utils/recentSearches';
-import { fs, space, radius } from '../theme';
+import { fs, space, radius, controlH } from '../theme';
 
 const LEGEND_IMG = (legend: string) =>
     `/images/${(legend || 'unknown').toLowerCase()}.png`;
@@ -70,12 +70,13 @@ const SearchBar = memo(({
                 style={{
                     display: 'flex',
                     alignItems: 'center',
-                    background: 'var(--color-bg-card)',
+                    // Same height and surface as the segmented groups on the control rows.
+                    background: 'var(--color-bg-deep)',
                     borderRadius: radius.sm,
-                    border: '1px solid var(--color-border-light)',
-                    padding: '0 10px',
-                    height: '40px',
-                    boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.2)',
+                    border: '1px solid var(--color-border)',
+                    padding: '0 12px',
+                    height: controlH.group,
+                    boxSizing: 'border-box',
                 }}
             >
                 <FaSearch color="var(--color-text-faint)" style={{ marginRight: '8px' }} />
@@ -104,7 +105,7 @@ const SearchBar = memo(({
                         background: 'transparent',
                         border: 'none',
                         color: 'var(--color-text-secondary)',
-                        fontSize: fs.bodyLg,
+                        fontSize: fs.body,
                         width: '100%',
                         outline: 'none',
                         fontWeight: '500',

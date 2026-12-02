@@ -62,7 +62,8 @@ const SummaryStat = ({ label, value, color = 'var(--color-text-primary)', dense,
         justifyContent: stacked ? 'center' : 'space-between',
         gap: stacked ? space[1] : space[4],
         padding: dense ? '4px 8px' : '6px 10px',
-        borderRadius: radius.md,
+        // Stacked under the placement blocks: same corner as the blocks.
+        borderRadius: stacked ? radius.sm : radius.md,
         border: '1px solid var(--color-border)',
         background: c.surfaceTintRaised,
         boxSizing: 'border-box',
@@ -287,7 +288,8 @@ const PlacementBlocks = ({ games, dense, stacked }: { games: MatchHistory[]; den
                             borderRadius: radius.sm,
                             border: '1px dashed var(--color-border)',
                             minHeight: dense ? 24 : 28,
-                            ...(stacked ? { aspectRatio: '1 / 1', maxHeight: 36 } : {}),
+                            // Stacked: square blocks filling their column, so the gap is the same across and down.
+                            ...(stacked ? { aspectRatio: '1 / 1' } : {}),
                         }} />
                     );
                 }
@@ -319,7 +321,8 @@ const PlacementBlocks = ({ games, dense, stacked }: { games: MatchHistory[]; den
                             fontVariantNumeric: 'tabular-nums',
                             cursor: 'default',
                             overflow: 'hidden',
-                            ...(stacked ? { aspectRatio: '1 / 1', maxHeight: 36 } : {}),
+                            // Stacked: square blocks filling their column, so the gap is the same across and down.
+                            ...(stacked ? { aspectRatio: '1 / 1' } : {}),
                         }}
                     >
                         {place ?? '-'}
@@ -453,7 +456,8 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
             <RpChangeChart games={rpGames} dense={dense} slots={rpChartSlots(rpGames.length, rpRange)} toggle={rangeToggle} />
             {/* Row 3: placement blocks (cols 1–2) | summary stack (col 3). */}
             {stacked ? (
-                <>
+                // Blocks and summary as one unit: the same gap between every row and column.
+                <div style={{ display: 'flex', flexDirection: 'column', gap: blocksGap(dense), flexShrink: 0, minWidth: 0 }}>
                     <PlacementBlocks games={recentMatches} dense={dense} stacked />
                     {summary ? (
                         // Same 10-column grid and gap as the placement blocks, cells spanning 3 / 3 / 4
@@ -470,7 +474,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                             </div>
                         </div>
                     ) : null}
-                </>
+                </div>
             ) : (
             <div style={{
                 display: 'grid',

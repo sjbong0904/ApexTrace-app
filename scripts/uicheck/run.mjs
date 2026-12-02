@@ -5,7 +5,7 @@
  *   node scripts/uicheck/run.mjs [--origin http://localhost:5173] [--out <dir>]
  *        [--sizes 1680x920,1366x768,1280x800,1080x720] [--views matches,statistics,rp-20,rp-50,rp-all]
  *        [--states free,premium] [--channel msedge|chrome]
- *        [--views all] [--snapshot <file.json>] [--compare <file.json>] [--theme light|dark]
+ *        [--views all] [--snapshot <file.json>] [--compare <file.json>] [--theme light|dark] [--eval <fn.js>]
  *
  * --snapshot / --compare: computed-style snapshot of every element per run (state × view × size),
  * compared element by element (font, spacing, radius, colors, shadow, box size; not text).
@@ -47,6 +47,8 @@ const VIEWS = opt('views', 'matches,statistics').split(',');
 const STATES = opt('states', 'free,premium').split(',');
 /** --theme light|dark: color theme to load (ThemeProvider reads localStorage 'apex-trace-theme'). Default: app default. */
 const THEME = opt('theme', null);
+/** --lang <code>: UI language (i18n reads localStorage 'app_language'), e.g. es-ES for long labels. Views that open by English button text (match / statistics sub-tabs) only work in en. */
+const LANG = opt('lang', null);
 /**
  * Clicks (in order) that open each view. rp-*: sidebar RP chart range toggle on the Matches tab.
  * 'expand-first' opens the first match row unless a match is already open.
@@ -77,6 +79,13 @@ const ALL_VIEWS = Object.keys(VIEW_BUTTON).filter((v) => v !== 'rp-20' && v !== 
 if (VIEWS.length === 1 && VIEWS[0] === 'all') VIEWS.splice(0, 1, ...ALL_VIEWS);
 
 const SNAPSHOT_OUT = opt('snapshot', null);
+/**
+ * --eval <file.js>: the file holds one function expression `() => value`, run in the desktop frame
+ * right after each view opens (before scrolling). Its result goes into report.json as measure,
+ * e.g. element boxes to check that controls line up.
+ */
+const EVAL_FILE = opt('eval', null);
+const EVAL_SRC = EVAL_FILE ? readFileSync(EVAL_FILE, 'utf8') : null;
 const COMPARE_WITH = opt('compare', null);
 
 /**
@@ -239,12 +248,13 @@ try {
         for (const [w, h] of SIZES) {
             const ctx = await browser.newContext({ viewport: { width: w + 20, height: h + 20 }, serviceWorkers: 'block' });
             await ctx.addInitScript({ path: join(ROOT, 'scripts', 'loadbench', 'overwolf-stub.js') });
-            await ctx.addInitScript(([premium, theme]) => {
+            await ctx.addInitScript(([premium, theme, lang]) => {
                 try {
                     localStorage.setItem('dev_premium', premium ? '1' : '0');
                     if (theme) localStorage.setItem('apex-trace-theme', theme);
+                    if (lang) localStorage.setItem('app_language', lang);
                 } catch { /* opaque origin */ }
-            }, [state === 'premium', THEME]);
+            }, [state === 'premium', THEME, LANG]);
             await ctx.route(`${ORIGIN}/__uicheck`, (route) => route.fulfill({ contentType: 'text/html', body: harness(w, h) }));
             const page = await ctx.newPage();
             const errors = [];
@@ -266,6 +276,7 @@ try {
                     await page.waitForTimeout(sel === 'expand-first' ? 2500 : 1500);
                 }
                 if (SNAPSHOT_OUT || COMPARE_WITH) snapshots[`${state}|${view}|${w}x${h}`] = await frame.evaluate(SNAPSHOT);
+                const measure = EVAL_SRC ? await frame.evaluate(`(${EVAL_SRC.trim()})()`) : undefined;
                 const shot = `${state}-${view}-${w}x${h}.png`;
                 await frameEl.screenshot({ path: join(OUT, shot) });
                 // Scan every screenful of the main scroll area (the largest vertical scroller).
@@ -299,7 +310,7 @@ try {
                     const el = document.querySelector('[data-uicheck-scroller]');
                     if (el) { el.scrollTop = 0; el.removeAttribute('data-uicheck-scroller'); }
                 });
-                report.push({ state, view, size: `${w}x${h}`, shot, issues, errors: [...errors] });
+                report.push({ state, view, size: `${w}x${h}`, shot, issues, errors: [...errors], ...(measure !== undefined ? { measure } : {}) });
                 const counts = issues.reduce((m, x) => ((m[x.type] = (m[x.type] ?? 0) + 1), m), {});
                 console.log(`${state.padEnd(7)} ${view.padEnd(10)} ${`${w}x${h}`.padEnd(9)} ${JSON.stringify(counts)}${errors.length ? ` errors:${errors.length}` : ''}`);
             }

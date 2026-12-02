@@ -21,8 +21,14 @@ interface UserData {
 
 interface InlineProfileSectionProps {
     searchSlot: React.ReactNode;
-    /** Mode tabs (BR / Ranked / …) — Dashboard only */
+    /** Mode tabs (BR / Ranked / …) — Dashboard only (web shell: one row under the search). */
     modeTabsSlot?: React.ReactNode;
+    /**
+     * Grid-aligned controls (desktop): row 1 = view tabs (col 1) | search (col 2),
+     * row 2 = mode filter (col 1) | season + split (col 2). Each control fills its column,
+     * so every control edge lines up with the profile / stats cards below. Overrides modeTabsSlot.
+     */
+    controls?: { tabs: React.ReactNode; mode: React.ReactNode; season: React.ReactNode };
     statusMessage?: string;
     user: UserData;
     history: MatchHistory[];
@@ -56,6 +62,7 @@ const PROFILE_STATS_COLUMNS = 'minmax(0, 1fr) minmax(0, 1.75fr)';
 const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
     searchSlot,
     modeTabsSlot,
+    controls,
     statusMessage,
     user,
     history,
@@ -73,8 +80,23 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
     isPremium = false,
     wholeSeason,
 }) => {
-    const profileStackRows = modeTabsSlot ? 3 : 2;
-    const cardsRow = profileStackRows;
+    const twoRows = !!controls || !!modeTabsSlot;
+    const cardsRow = twoRows ? 3 : 2;
+    const searchBlock = (
+        <>
+            {searchSlot}
+            {statusMessage ? (
+                <div style={{
+                    color: 'var(--color-danger)',
+                    fontSize: fs.label,
+                    marginTop: 6,
+                    fontWeight: 'bold',
+                }}>
+                    {statusMessage}
+                </div>
+            ) : null}
+        </>
+    );
 
     return (
         <div id="inline-profile" style={{ marginBottom: compact ? 16 : 24 }}>
@@ -82,7 +104,7 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                 style={{
                     display: 'grid',
                     gridTemplateColumns: PROFILE_STATS_COLUMNS,
-                    gridTemplateRows: modeTabsSlot
+                    gridTemplateRows: twoRows
                         ? 'auto auto minmax(0, auto)'
                         : 'auto minmax(0, auto)',
                     columnGap: space[6],
@@ -92,21 +114,18 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                     minWidth: 0,
                 }}
             >
-                <div style={{ gridColumn: 1, gridRow: 1, minWidth: 0 }}>
-                    {searchSlot}
-                    {statusMessage ? (
-                        <div style={{
-                            color: 'var(--color-danger)',
-                            fontSize: fs.label,
-                            marginTop: 6,
-                            fontWeight: 'bold',
-                        }}>
-                            {statusMessage}
-                        </div>
-                    ) : null}
-                </div>
+                {controls ? (
+                    <>
+                        <div style={{ gridColumn: 1, gridRow: 1, minWidth: 0, display: 'flex', alignItems: 'center' }}>{controls.tabs}</div>
+                        <div style={{ gridColumn: 2, gridRow: 1, minWidth: 0 }}>{searchBlock}</div>
+                        <div style={{ gridColumn: 1, gridRow: 2, minWidth: 0, display: 'flex', alignItems: 'center' }}>{controls.mode}</div>
+                        <div style={{ gridColumn: 2, gridRow: 2, minWidth: 0, display: 'flex', alignItems: 'center' }}>{controls.season}</div>
+                    </>
+                ) : (
+                    <div style={{ gridColumn: 1, gridRow: 1, minWidth: 0 }}>{searchBlock}</div>
+                )}
 
-                {modeTabsSlot ? (
+                {!controls && modeTabsSlot ? (
                     <div style={{ gridColumn: '1 / -1', gridRow: 2, minWidth: 0 }}>
                         {modeTabsSlot}
                     </div>
@@ -157,6 +176,8 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                         display: 'flex',
                         flexDirection: 'column',
                         height: '100%',
+                        // Border inside the 100% height, so both cards end on the same line.
+                        boxSizing: 'border-box',
                     }}
                 >
                     <div style={{

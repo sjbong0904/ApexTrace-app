@@ -12,6 +12,8 @@ interface SeasonPickerProps {
     wholeSeason: boolean;
     onChange: (next: { seasonId: number; wholeSeason: boolean }) => void;
     compact?: boolean;
+    /** Fill the parent's width: the season select takes the free space, split buttons stay on the right. */
+    fill?: boolean;
 }
 
 /** Seasons normally have two splits; slots always show at least Split 1 / Split 2. */
@@ -23,7 +25,7 @@ const MIN_SPLIT_SLOTS = 2;
  * Season is always available (on a one-split season it covers the same games as that split,
  * but also turns on the account-level season card in Statistics).
  */
-const SeasonPicker = ({ seasons, selectedSeasonId, wholeSeason, onChange, compact = false }: SeasonPickerProps) => {
+const SeasonPicker = ({ seasons, selectedSeasonId, wholeSeason, onChange, compact = false, fill = false }: SeasonPickerProps) => {
     const { t } = useTranslation();
     const groups = useMemo(() => groupSeasons(seasons), [seasons]);
     const group = findSeasonGroup(groups, selectedSeasonId);
@@ -53,9 +55,12 @@ const SeasonPicker = ({ seasons, selectedSeasonId, wholeSeason, onChange, compac
     });
 
     return (
-        <div style={{ display: 'flex', alignItems: 'center', gap: compact ? space[4] : space[5], flexShrink: 0, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+        <div style={fill
+            ? { display: 'flex', alignItems: 'center', gap: compact ? space[4] : space[5], width: '100%', minWidth: 0 }
+            : { display: 'flex', alignItems: 'center', gap: compact ? space[4] : space[5], flexShrink: 0, flexWrap: 'wrap', justifyContent: 'flex-end' }}>
             <AppSelect
                 sizeVariant="group"
+                wrapStyle={fill ? { flex: 1, minWidth: 0 } : undefined}
                 value={group?.key ?? ''}
                 onChange={(e) => {
                     const next = groups.find((g) => g.key === e.target.value);
