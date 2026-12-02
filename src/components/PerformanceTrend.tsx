@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Match } from '../types';
 import { hasUsableMatchStats } from '../utils/match';
 import { getRankColor } from '../utils/helpers';
-import { fs } from '../theme';
+import { fs, radius } from '../theme';
 
 const PerformanceTrend = ({ history, embedded = false }: { history: Match[]; embedded?: boolean }) => {
     const { t } = useTranslation();
@@ -41,7 +41,7 @@ const PerformanceTrend = ({ history, embedded = false }: { history: Match[]; emb
             <div style={{
                 width: '100%',
                 height: embedded ? 72 : 100,
-                borderRadius: embedded ? 0 : 8,
+                borderRadius: embedded ? 0 : radius.md,
                 background: embedded ? 'transparent' : 'var(--color-bg-card)',
                 display: 'flex',
                 alignItems: 'center',
@@ -93,7 +93,7 @@ const PerformanceTrend = ({ history, embedded = false }: { history: Match[]; emb
                 width: '100%',
                 height: embedded ? 88 : 120,
                 background: embedded ? 'rgba(255,255,255,0.02)' : 'var(--color-bg-card)',
-                borderRadius: 8,
+                borderRadius: radius.md,
                 position: 'relative',
                 border: '1px solid var(--color-border)',
                 overflow: 'visible',

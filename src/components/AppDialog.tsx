@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 const ADS_COVER_EVENT = 'apex-ads-cover';
 
@@ -75,7 +75,7 @@ const AppDialog: React.FC<AppDialogProps> = ({
                 style={{
                     width: 'min(440px, calc(100vw - 32px))',
                     background: 'var(--color-bg-sub-header)',
-                    borderRadius: '12px',
+                    borderRadius: radius.xl,
                     border: '1px solid var(--color-border-light)',
                     boxShadow: '0 16px 40px rgba(0,0,0,0.55)',
                     display: 'flex',
@@ -106,7 +106,7 @@ const AppDialog: React.FC<AppDialogProps> = ({
                             style={{
                                 margin: '12px 0 0',
                                 padding: '10px 12px',
-                                borderRadius: '8px',
+                                borderRadius: radius.md,
                                 background: 'var(--color-bg-card)',
                                 border: '1px solid var(--color-border)',
                                 color: 'var(--color-text-dim)',
@@ -126,7 +126,7 @@ const AppDialog: React.FC<AppDialogProps> = ({
                     style={{
                         display: 'flex',
                         justifyContent: 'flex-end',
-                        gap: '10px',
+                        gap: space[5],
                         padding: '18px 22px 20px',
                     }}
                 >

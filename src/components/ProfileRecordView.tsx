@@ -4,14 +4,14 @@ import type { AccountStats } from '../types';
 import { getAvgDamageColor, getKdColor, getWinRateColor } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import { summarizeBrBlock as summarize } from '../utils/accountRecord';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 const Cell = ({ label, value, color = 'var(--color-text-primary)', dense }: {
     label: string; value: string; color?: string; dense: boolean;
 }) => (
     <div style={{
         display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
-        padding: dense ? '5px 4px' : '7px 6px', borderRadius: 8,
+        padding: dense ? '5px 4px' : '7px 6px', borderRadius: radius.md,
         border: '1px solid var(--color-border)', background: 'rgba(255,255,255,0.03)',
         minWidth: 0, boxSizing: 'border-box',
     }}>
@@ -25,7 +25,7 @@ const Cell = ({ label, value, color = 'var(--color-text-primary)', dense }: {
 );
 
 const SectionTitle = ({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) => (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, width: '100%', marginBottom: 6 }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: space[4], width: '100%', marginBottom: 6 }}>
         <span style={{ fontSize: fs.label, fontWeight: 700, color: 'var(--color-text-secondary)', whiteSpace: 'nowrap' }}>{children}</span>
         {aside ? <span style={{ fontSize: fs.caption, color: 'var(--color-text-faint)', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{aside}</span> : null}
     </div>
@@ -40,7 +40,7 @@ const ProfileRecordView = ({ account, dense = false }: { account: AccountStats |
     const career = summarize(account?.career?.battle_royale);
     if (!career) return null;
     const grid: React.CSSProperties = {
-        display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: dense ? 4 : 6, width: '100%',
+        display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: dense ? space[2] : space[3], width: '100%',
     };
 
     return (

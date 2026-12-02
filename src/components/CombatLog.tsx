@@ -8,7 +8,7 @@ import { GiCrossedSwords } from 'react-icons/gi';
 import { useTranslation } from 'react-i18next';
 import { getWeaponDisplayName, getWeaponSilhouetteUrl, WHITE_SILHOUETTE_FILTER } from '../utils/weaponTheme';
 import { MATCH_PANEL_BODY_PADDING, MATCH_PANEL_HEADER, matchTimelineContentStyle, matchTimelineRowGap, matchTimelineRowStyle, matchTimelineTimeStyle } from './matchPanelStyles';
-import { fs } from '../theme';
+import { fs, space } from '../theme';
 
 /**
  * Fixed kill-feed columns: attacker | weapon | event icon | victim.
@@ -22,7 +22,7 @@ const killFeedGridStyle: React.CSSProperties = {
     minWidth: 0,
     display: 'grid',
     gridTemplateColumns: `minmax(0, 1fr) ${WEAPON_SLOT}px ${EVENT_ICON_SLOT}px minmax(0, 1fr)`,
-    columnGap: 6,
+    columnGap: space[3],
     alignItems: 'center',
 };
 

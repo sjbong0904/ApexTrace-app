@@ -6,6 +6,7 @@ import LoadoutTimeline from './LoadoutTimeline';
 import CombatLog from './CombatLog';
 import { MATCH_PANEL_HEADER, matchPanelTabStyle } from './matchPanelStyles';
 import type { RecentComparison } from '../utils/matchComparison';
+import { space } from '../theme';
 
 type DetailTab = 'overview' | 'stats' | 'combat' | 'loadout';
 
@@ -30,7 +31,7 @@ interface MatchDetailTabsProps {
 }
 
 const PanelTitle = ({ children }: { children: ReactNode }) => (
-    <div style={{ ...MATCH_PANEL_HEADER, justifyContent: 'flex-start', gap: 6 }}>
+    <div style={{ ...MATCH_PANEL_HEADER, justifyContent: 'flex-start', gap: space[3] }}>
         {children}
     </div>
 );

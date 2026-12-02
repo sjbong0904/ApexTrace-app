@@ -5,7 +5,7 @@ import { formatMatchElapsedTime } from '../utils/helpers';
 import { SHORT_WEAPON_NAMES } from '../utils/gameData';
 import { getLoadoutRowTheme, getWeaponSilhouetteUrl, getWeaponSilhouetteScale, WHITE_SILHOUETTE_FILTER } from '../utils/weaponTheme';
 import { MATCH_PANEL_BODY_PADDING, MATCH_TIMELINE_CONTENT_HEIGHT, matchTimelineContentStyle, matchTimelineRowGap, matchTimelineRowStyle, matchTimelineTimeStyle } from './matchPanelStyles';
-import { fs } from '../theme';
+import { fs, space } from '../theme';
 
 const isEmptyWeapon = (weapon?: string | null) =>
     !weapon || weapon.trim() === '' || weapon.toLowerCase() === 'unknown';
@@ -119,7 +119,7 @@ const LoadoutTimeline = ({ match, onSeek, activeTimestamp = null }: LoadoutTimel
                                 <div style={matchTimelineTimeStyle}>
                                     {timeLabel}
                                 </div>
-                                <div style={{ ...matchTimelineContentStyle, gap: '4px' }}>
+                                <div style={{ ...matchTimelineContentStyle, gap: space[2] }}>
                                     <WeaponImage weapon={entry.primary} />
                                     <WeaponImage weapon={entry.secondary} />
                                 </div>

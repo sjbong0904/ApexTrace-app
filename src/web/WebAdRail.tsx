@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { radius } from '../theme';
 
 /** AdSense wide skyscraper (160×600) + horizontal padding. */
 const SLOT_W = 160;
@@ -53,7 +54,7 @@ const WebAdRail = ({ side }: WebAdRailProps) => {
                     flexShrink: 0,
                     background: 'color-mix(in srgb, var(--color-bg-card) 55%, transparent)',
                     border: '1px dashed color-mix(in srgb, var(--color-border-light) 70%, transparent)',
-                    borderRadius: 6,
+                    borderRadius: radius.sm,
                 }}
             />
         </aside>

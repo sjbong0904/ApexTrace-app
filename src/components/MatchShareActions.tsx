@@ -5,7 +5,7 @@ import { FaXTwitter, FaFacebookF } from 'react-icons/fa6';
 import type { Match } from '../types';
 import { useMatchShare, type ShareAction } from '../hooks/useMatchShare';
 import { useOpenExternal } from '../hooks/useOpenExternal';
-import { fs } from '../theme';
+import { fs, space, radius } from '../theme';
 
 interface MatchShareActionsProps {
     match: Match;
@@ -34,7 +34,7 @@ const MatchShareActions = ({ match, modeLabel, modeColor }: MatchShareActionsPro
         display: 'inline-flex',
         alignItems: 'center',
         justifyContent: 'center',
-        borderRadius: 6,
+        borderRadius: radius.sm,
         border: primary ? '1px solid var(--color-accent)' : '1px solid var(--color-border-light)',
         background: primary ? 'var(--color-accent)' : 'transparent',
         color: 'var(--color-text-primary)',
@@ -68,7 +68,7 @@ const MatchShareActions = ({ match, modeLabel, modeColor }: MatchShareActionsPro
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'flex-end',
-                gap: 4,
+                gap: space[2],
                 padding: '0 8px',
                 borderTop: '1px solid var(--color-border)',
             }}
@@ -88,7 +88,7 @@ const MatchShareActions = ({ match, modeLabel, modeColor }: MatchShareActionsPro
                         right: 8,
                         zIndex: 30,
                         padding: '4px 8px',
-                        borderRadius: 6,
+                        borderRadius: radius.sm,
                         background: 'var(--color-bg-deep)',
                         border: '1px solid var(--color-border-light)',
                         fontSize: fs.label,

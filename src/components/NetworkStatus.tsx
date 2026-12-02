@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { FaExclamationTriangle, FaWifi } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import { fs } from '../theme';
+import { fs, space } from '../theme';
 
 const NetworkStatus = () => {
     const { t } = useTranslation();
@@ -24,7 +24,7 @@ const NetworkStatus = () => {
 
     return (
         <div style={{ position: 'absolute', top: '20px', left: '50%', transform: 'translateX(-50%)', zIndex: 9999, animation: 'slideDown 0.5s ease-out' }}>
-            <div style={{ background: 'rgba(220, 53, 69, 0.95)', color: 'white', padding: '12px 25px', borderRadius: '50px', boxShadow: '0 4px 15px rgba(0,0,0,0.4)', border: '1px solid #ff6b6b', display: 'flex', alignItems: 'center', gap: '12px', backdropFilter: 'blur(4px)', minWidth: '300px', justifyContent: 'center' }}>
+            <div style={{ background: 'rgba(220, 53, 69, 0.95)', color: 'white', padding: '12px 25px', borderRadius: '50px', boxShadow: '0 4px 15px rgba(0,0,0,0.4)', border: '1px solid #ff6b6b', display: 'flex', alignItems: 'center', gap: space[6], backdropFilter: 'blur(4px)', minWidth: '300px', justifyContent: 'center' }}>
                 <FaExclamationTriangle size={20} color="#ffeca0" />
                 
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}>

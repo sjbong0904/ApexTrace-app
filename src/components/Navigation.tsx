@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { FaChartBar, FaList, FaStar, FaCog, FaThList, FaUser, FaCrown } from 'react-icons/fa';
 import { openPremiumDialog } from '../utils/premium';
 import { useTranslation } from 'react-i18next';
-import { c, fs, useTheme } from '../theme';
+import { c, fs, useTheme, radius } from '../theme';
 
 export type NavTabId = 'DASHBOARD' | 'STATISTICS' | 'FAVORITES' | 'TIER_TABLE' | 'SETTINGS';
 
@@ -36,7 +36,7 @@ const Navigation = ({ activeTab, onTabChange, visibleTabs = DEFAULT_TABS, mergeR
     const navItemStyle = (isActive: boolean, tabId: string): React.CSSProperties => ({
         width: '50px',
         height: showLabels ? '40px' : '50px',
-        borderRadius: '12px',
+        borderRadius: radius.xl,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
@@ -133,7 +133,7 @@ const Navigation = ({ activeTab, onTabChange, visibleTabs = DEFAULT_TABS, mergeR
                             <div style={{
                                 width: '50px',
                                 height: showLabels ? '40px' : '50px',
-                                borderRadius: '12px',
+                                borderRadius: radius.xl,
                                 display: 'flex',
                                 alignItems: 'center',
                                 justifyContent: 'center',

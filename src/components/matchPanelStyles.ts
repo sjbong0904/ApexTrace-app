@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { fs } from '../theme';
+import { fs, radius } from '../theme';
 
 export const MATCH_PANEL_HEADER: CSSProperties = {
     flexShrink: 0,
@@ -37,7 +37,7 @@ export const matchTimelineRowStyle = (overrides: CSSProperties = {}): CSSPropert
     minHeight: `${MATCH_TIMELINE_ROW_HEIGHT}px`,
     boxSizing: 'border-box',
     padding: '0 8px',
-    borderRadius: '4px',
+    borderRadius: radius.xs,
     width: '100%',
     fontSize: fs.bodySm,
     ...overrides,

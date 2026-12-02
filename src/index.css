@@ -191,7 +191,7 @@ img {
 
 /* ── Buttons ────────────────────────────────────────────────────────────── */
 button {
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid transparent;
   padding: 0.6em 1.2em;
   font-size: 1em;
@@ -214,7 +214,7 @@ button:active {
 button.btn-tab {
   background: transparent;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   padding: 8px 16px;
 }
 button.btn-tab:hover,
@@ -255,7 +255,7 @@ button.btn-tab:focus-visible {
   background: var(--color-bg-card);
   color: var(--color-text-secondary);
   border: 1px solid var(--color-border-light);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   font-weight: 700;
   font-family: inherit;
   cursor: pointer;
@@ -304,7 +304,7 @@ button.btn-tab:focus-visible {
   background: linear-gradient(135deg, var(--color-bg-card) 0%, var(--color-bg-sub-header) 100%);
   color: var(--color-text-primary);
   border: 1px solid var(--color-border-light);
-  border-radius: 4px;
+  border-radius: var(--radius-xs);
   padding: 8px 16px;
   font-size: var(--font-size-body-lg);
   font-weight: 700;
@@ -418,12 +418,12 @@ button.btn-tab:focus-visible {
 /* Premium lock: card sticks in the visible scroll area, not the tall content midpoint */
 .premium-blur-gate {
   position: relative;
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
   min-height: 320px;
 }
 
 .premium-blur-gate--compact {
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   min-height: 0;
 }
 
@@ -446,7 +446,7 @@ button.btn-tab:focus-visible {
   -webkit-user-select: none;
   transform: scale(1.01);
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--radius-xl);
 }
 
 .premium-blur-dim {
@@ -481,18 +481,18 @@ button.btn-tab:focus-visible {
   width: 100%;
   box-sizing: border-box;
   padding: 12px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-lg);
   background: var(--color-bg-sub-header);
   border: 1px solid var(--color-border);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-2);
 }
 
 .premium-teaser-head {
   display: flex;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-4);
   font-size: var(--font-size-label);
 }
 
@@ -515,13 +515,13 @@ button.btn-tab:focus-visible {
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-4);
   font-size: var(--font-size-body);
   color: var(--color-text-secondary);
   line-height: 1.45;
 }
 
-.premium-blur-bullets li { display: flex; gap: 8px; }
+.premium-blur-bullets li { display: flex; gap: var(--space-4); }
 
 .premium-blur-link {
   border: none;
@@ -540,7 +540,7 @@ button.btn-tab:focus-visible {
   margin-top: clamp(24px, 12vh, 120px);
   padding: 16px 20px;
   width: min(100%, 300px);
-  gap: 10px;
+  gap: var(--space-5);
 }
 
 .premium-blur-icon {
@@ -591,7 +591,7 @@ button.btn-tab:focus-visible {
   padding: 10px 24px;
   background: linear-gradient(90deg, var(--color-warning) 0%, var(--color-warning-hover) 100%);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   color: var(--color-text-primary);
   font-weight: bold;
   font-size: var(--font-size-body);
@@ -599,7 +599,7 @@ button.btn-tab:focus-visible {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: var(--space-4);
   flex-shrink: 0;
   white-space: nowrap;
   box-shadow: 0 4px 6px rgba(230, 126, 34, 0.3);

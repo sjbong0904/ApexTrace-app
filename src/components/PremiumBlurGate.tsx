@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FaCrown, FaCheck } from 'react-icons/fa';
 import { PremiumNotifyButton } from './PremiumDialog';
 import { openPremiumDialog } from '../utils/premium';
-import { fs } from '../theme';
+import { fs, space } from '../theme';
 
 export interface PremiumTeaser {
     /** e.g. "Best map" */
@@ -35,7 +35,7 @@ const PremiumBlurGate: React.FC<PremiumBlurGateProps> = ({ locked, headline, bul
 
     const card = (
         <div className={compact ? 'premium-blur-card premium-blur-card--compact' : 'premium-blur-card'}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: fs.label, fontWeight: 900, letterSpacing: '0.06em', color: GOLD }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: space[4], fontSize: fs.label, fontWeight: 900, letterSpacing: '0.06em', color: GOLD }}>
                 <FaCrown size={12} /> PREMIUM
             </div>
 
@@ -66,7 +66,7 @@ const PremiumBlurGate: React.FC<PremiumBlurGateProps> = ({ locked, headline, bul
                 </ul>
             )}
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 8, width: '100%' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: space[4], width: '100%' }}>
                 <PremiumNotifyButton compact={compact} />
                 <button type="button" className="premium-blur-link" onClick={() => openPremiumDialog('stats-lock')}>
                     {t('statistics.premiumLock.compare', { defaultValue: 'Compare Free and Premium' })} ›

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FaExclamationTriangle } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import { fs } from '../theme';
+import { fs, space } from '../theme';
 
 type OverlayHealth = { hookError?: boolean; at?: number };
 
@@ -65,7 +65,7 @@ const OverlayHealthBanner = () => {
                 border: '1px solid #f0c36a',
                 display: 'flex',
                 alignItems: 'center',
-                gap: '12px',
+                gap: space[6],
                 backdropFilter: 'blur(4px)',
                 minWidth: '320px',
                 maxWidth: '520px',
