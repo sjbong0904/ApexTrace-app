@@ -13,6 +13,7 @@ import {
     isKnownLegend,
     RANK_TIER_RP_FLOORS,
 } from '../utils/helpers';
+import { formatNumber } from '../utils/formatNumber';
 
 interface SidebarStatsProps {
     history: MatchHistory[];
@@ -124,7 +125,7 @@ const RpChangeChart = ({ games, dense }: { games: RpPoint[]; dense: boolean }) =
     }
     const latest = games[games.length - 1];
     const net = games.length > 1 ? latest.rp - games[0].rp : 0;
-    const fmtDelta = (v: number) => (v > 0 ? `+${v.toLocaleString()}` : v.toLocaleString());
+    const fmtDelta = (v: number) => (v > 0 ? `+${formatNumber(v)}` : formatNumber(v));
 
     return (
         <div style={{ flex: 1, minHeight: dense ? 84 : 100, display: 'flex', flexDirection: 'column', minWidth: 0 }}>
@@ -135,7 +136,7 @@ const RpChangeChart = ({ games, dense }: { games: RpPoint[]; dense: boolean }) =
                 {latest ? (
                     <span style={{ display: 'inline-flex', gap: 6, alignItems: 'baseline', flexShrink: 0, fontVariantNumeric: 'tabular-nums' }}>
                         <span style={{ fontSize: 11, fontWeight: 'bold', color: colors[colors.length - 1] }}>
-                            {latest.rp.toLocaleString()} RP
+                            {formatNumber(latest.rp)} RP
                         </span>
                         {games.length > 1 ? (
                             <span style={{ fontSize: 10, fontWeight: 700, color: net > 0 ? 'var(--color-success)' : net < 0 ? 'var(--color-danger)' : 'var(--color-text-faint)' }}>
@@ -170,7 +171,7 @@ const RpChangeChart = ({ games, dense }: { games: RpPoint[]; dense: boolean }) =
                         {gridLines.map((v) => (
                             <div key={`grid-${v}`} style={{ position: 'absolute', left: 0, right: 0, top: `${yOf(v)}%`, pointerEvents: 'none' }}>
                                 <div style={{ borderTop: '1px solid color-mix(in srgb, var(--color-border) 70%, transparent)' }} />
-                                <span style={axisLabelStyle}>{v.toLocaleString()}</span>
+                                <span style={axisLabelStyle}>{formatNumber(v)}</span>
                             </div>
                         ))}
                         {/* Tier floors inside the visible RP range. */}
@@ -183,7 +184,7 @@ const RpChangeChart = ({ games, dense }: { games: RpPoint[]; dense: boolean }) =
                                         position: 'absolute', left: 2, bottom: 1,
                                         fontSize: 8, fontWeight: 700, color, opacity: 0.85, whiteSpace: 'nowrap',
                                     }}>
-                                        {f.name} {f.rp.toLocaleString()}
+                                        {f.name} {formatNumber(f.rp)}
                                     </span>
                                 </div>
                             );
@@ -214,7 +215,7 @@ const RpChangeChart = ({ games, dense }: { games: RpPoint[]; dense: boolean }) =
                             return (
                                 <div
                                     key={`${matchKey(g.match) ?? i}`}
-                                    title={`${tier} · ${g.rp.toLocaleString()} RP${d != null ? ` (${fmtDelta(d)})` : ''}`}
+                                    title={`${tier} · ${formatNumber(g.rp)} RP${d != null ? ` (${fmtDelta(d)})` : ''}`}
                                     style={{
                                         position: 'absolute',
                                         left: `${xOf(i)}%`,
@@ -275,7 +276,7 @@ const PlacementBlocks = ({ games, dense }: { games: MatchHistory[]; dense: boole
                             n: i + 1,
                             place: place ?? '-',
                             kills: m.kills ?? 0,
-                            damage: (m.damage ?? 0).toLocaleString(),
+                            damage: formatNumber(m.damage ?? 0),
                             defaultValue: '{{n}} games ago · #{{place}} · {{kills}} kills · {{damage}} dmg',
                         })}
                         style={{
@@ -416,7 +417,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                         <>
                             <SummaryStat dense={dense} label={t('sidebarStats.avgPlacement')} value={`#${summary.avgPlacement}`} color={getAvgPlacementColor(summary.avgPlacement)} />
                             <SummaryStat dense={dense} label={t('statistics.legends.kd', { defaultValue: 'K/D' })} value={summary.kd} color={getKdColor(summary.kd)} />
-                            <SummaryStat dense={dense} label={t('sidebarStats.avgDamage')} value={summary.avgDamage.toLocaleString()} color={getAvgDamageColor(summary.avgDamage)} />
+                            <SummaryStat dense={dense} label={t('sidebarStats.avgDamage')} value={formatNumber(summary.avgDamage)} color={getAvgDamageColor(summary.avgDamage)} />
                         </>
                     ) : null}
                 </div>

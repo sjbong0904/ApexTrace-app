@@ -11,6 +11,7 @@ import {
 import ChartContainer from './ChartContainer';
 import type { Season } from '../utils/match';
 import { getRankTierColor, getRankTierKey, type RankTierKey } from '../utils/helpers';
+import { formatNumber } from '../utils/formatNumber';
 import {
     fetchDailyRankSnapshots,
     getSeasonSnapshotDateRange,
@@ -43,8 +44,8 @@ type TierSegment = {
 };
 
 const formatDelta = (delta: number): string => {
-    if (delta > 0) return `+${delta.toLocaleString()}`;
-    return delta.toLocaleString();
+    if (delta > 0) return `+${formatNumber(delta)}`;
+    return formatNumber(delta);
 };
 
 function buildTierSegments(data: ChartPoint[]): TierSegment[] {
@@ -215,11 +216,11 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                     <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: '11px' }}>
                         <div>
                             <div style={{ color: 'var(--color-text-muted)', marginBottom: '2px' }}>{t('statistics.overview.rankProgressLatest')}</div>
-                            <div style={{ fontWeight: 'bold', color: summary.latestTierColor }}>{summary.latestRp.toLocaleString()} RP</div>
+                            <div style={{ fontWeight: 'bold', color: summary.latestTierColor }}>{formatNumber(summary.latestRp)} RP</div>
                         </div>
                         <div>
                             <div style={{ color: 'var(--color-text-muted)', marginBottom: '2px' }}>{t('statistics.overview.rankProgressPeak')}</div>
-                            <div style={{ fontWeight: 'bold', color: 'var(--color-text-dim)' }}>{summary.peakRp.toLocaleString()} RP</div>
+                            <div style={{ fontWeight: 'bold', color: 'var(--color-text-dim)' }}>{formatNumber(summary.peakRp)} RP</div>
                         </div>
                         <div>
                             <div style={{ color: 'var(--color-text-muted)', marginBottom: '2px' }}>{t('statistics.overview.rankProgressChange')}</div>
@@ -291,7 +292,7 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                                     tickLine={false}
                                     axisLine={false}
                                     width={44}
-                                    tickFormatter={(v) => Number(v).toLocaleString()}
+                                    tickFormatter={(v) => formatNumber(Number(v))}
                                 />
                                 <Tooltip
                                     cursor={{ stroke: 'rgba(255,255,255,0.2)', strokeWidth: 1 }}
@@ -309,7 +310,7 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                                             }}>
                                                 <div style={{ color: 'var(--color-text-muted)', marginBottom: '4px' }}>{point.snapshot_date}</div>
                                                 <div style={{ fontWeight: 'bold', color: point.tierColor }}>
-                                                    {t('statistics.overview.rankProgressTooltipRp', { score: point.rank_score.toLocaleString() })}
+                                                    {t('statistics.overview.rankProgressTooltipRp', { score: formatNumber(point.rank_score) })}
                                                 </div>
                                                 {point.rank_name && (
                                                     <div style={{ color: 'var(--color-text-dim)', marginTop: '2px' }}>

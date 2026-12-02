@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AccountStats } from '../types';
 import { getAvgDamageColor, getKdColor, getWinRateColor } from '../utils/helpers';
+import { formatNumber } from '../utils/formatNumber';
 import { summarizeBrBlock as summarize } from '../utils/accountRecord';
 
 const Cell = ({ label, value, color = 'var(--color-text-primary)', dense }: {
@@ -46,16 +47,16 @@ const ProfileRecordView = ({ account, dense = false }: { account: AccountStats |
             title={t('profileRecord.hint', { defaultValue: 'Whole account, including games played without ApexTrace. Filters do not apply.' })}
             style={{ width: '100%', textAlign: 'left' }}
         >
-            <SectionTitle aside={t('profileRecord.games', { count: career.games, formatted: career.games.toLocaleString(), defaultValue: '{{formatted}} games' })}>
+            <SectionTitle aside={t('profileRecord.games', { count: career.games, formatted: formatNumber(career.games), defaultValue: '{{formatted}} games' })}>
                 {t('profileRecord.careerTitle', { defaultValue: 'All-time BR' })}
             </SectionTitle>
             <div style={grid}>
-                <Cell dense={dense} label={t('profileRecord.wins', { defaultValue: 'Wins' })} value={career.wins.toLocaleString()} />
+                <Cell dense={dense} label={t('profileRecord.wins', { defaultValue: 'Wins' })} value={formatNumber(career.wins)} />
                 <Cell dense={dense} label={t('sidebarStats.winRate')} value={`${career.winRate}%`} color={getWinRateColor(career.winRate)} />
                 <Cell dense={dense} label={t('sidebarStats.top5Rate', { defaultValue: 'Top 5' })} value={`${career.top5Rate}%`} />
-                <Cell dense={dense} label={t('profileRecord.kills', { defaultValue: 'Kills' })} value={career.kills.toLocaleString()} />
+                <Cell dense={dense} label={t('profileRecord.kills', { defaultValue: 'Kills' })} value={formatNumber(career.kills)} />
                 <Cell dense={dense} label={t('statistics.legends.kd', { defaultValue: 'K/D' })} value={career.kd} color={getKdColor(career.kd)} />
-                <Cell dense={dense} label={t('sidebarStats.avgDamage')} value={career.avgDamage.toLocaleString()} color={getAvgDamageColor(career.avgDamage)} />
+                <Cell dense={dense} label={t('sidebarStats.avgDamage')} value={formatNumber(career.avgDamage)} color={getAvgDamageColor(career.avgDamage)} />
             </div>
         </div>
     );

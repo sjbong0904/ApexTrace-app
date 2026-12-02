@@ -8,6 +8,7 @@ import { GiBullets, GiGunshot } from 'react-icons/gi';
 import { useTranslation } from 'react-i18next';
 import { hasUsableMatchStats, type MatchHistory } from '../utils/match';
 import { formatFullRankName, isKnownLegend } from '../utils/helpers';
+import { formatNumber } from '../utils/formatNumber';
 import { getWeaponTagTheme, getLegendImageId, getWeaponImageId, getWeaponDisplayName, type WeaponTagTier } from '../utils/weaponTheme';
 import ProfileTagIcon from './ProfileTagIcon';
 import ProfileRecordView from './ProfileRecordView';
@@ -457,8 +458,8 @@ const Sidebar: React.FC<SidebarProps> = ({
     const xpPct = hasXp ? Math.min(100, Math.max(0, (user.currentXp! / user.neededXp!) * 100)) : 0;
     const xpLabel = hasXp
         ? t('favorites.xpProgress', {
-            current: user.currentXp!.toLocaleString(),
-            needed: user.neededXp!.toLocaleString(),
+            current: formatNumber(user.currentXp!),
+            needed: formatNumber(user.neededXp!),
             defaultValue: '{{current}} / {{needed}} XP',
         })
         : '';
@@ -632,7 +633,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                             {displayRankName || t('favorites.unranked')}
                         </div>
                         <div style={{ fontSize: dense ? 11 : 12, color: 'var(--color-warning)', fontWeight: '600' }}>
-                            {(user.rankScore || 0).toLocaleString()} RP
+                            {formatNumber(user.rankScore || 0)} RP
                         </div>
                     </div>
                 </div>

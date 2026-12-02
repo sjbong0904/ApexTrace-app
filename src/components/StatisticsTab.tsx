@@ -8,6 +8,7 @@ import {
 import ChartContainer from './ChartContainer';
 import { FaHistory, FaInfoCircle, FaSync, FaChevronDown } from 'react-icons/fa';
 import { COLORS, TARGET_MAPS, MAP_THUMBNAILS, LEGENDS_LIST } from '../utils/gameData';
+import { formatNumber } from '../utils/formatNumber';
 import { useLocalImage } from '../utils/imageSource';
 import { useTranslation } from 'react-i18next';
 import { hasUsableMatchStats, type MatchHistory, type Season } from '../utils/match';
@@ -1889,7 +1890,7 @@ const OverviewRadarChart = ({
                 break;
             case 'damage':
                 rows.push(
-                    <RadarTooltipRow key="avg" label={t('statistics.maps.avgDamage')} value={stats.avgDamage.toLocaleString()} color={getAvgDamageColor(stats.avgDamage)} />,
+                    <RadarTooltipRow key="avg" label={t('statistics.maps.avgDamage')} value={formatNumber(stats.avgDamage)} color={getAvgDamageColor(stats.avgDamage)} />,
                     <div key="total" style={{ fontSize: '10px', color: 'var(--color-text-faint)', marginTop: '2px' }}>
                         {t('statistics.overview.totalDamage', { count: stats.totalDamage })}
                     </div>,
@@ -1917,7 +1918,7 @@ const OverviewRadarChart = ({
                     rows.push(
                         <RadarTooltipRow key="kills" label={t('statistics.overview.chartKills')} value={bestPeakMatch.kills ?? 0} color="var(--color-danger)" />,
                         <RadarTooltipRow key="place" label={t('statistics.overview.chartPlacement')} value={`#${getMatchPlacement(bestPeakMatch)}`} color={getAvgPlacementColor(getMatchPlacement(bestPeakMatch))} />,
-                        <RadarTooltipRow key="dmg" label={t('statistics.overview.chartDamage')} value={(bestPeakMatch.damage ?? 0).toLocaleString()} color="#ffa502" />,
+                        <RadarTooltipRow key="dmg" label={t('statistics.overview.chartDamage')} value={formatNumber(bestPeakMatch.damage ?? 0)} color="#ffa502" />,
                         <RadarTooltipRow key="legend" label={t('statistics.maps.legendColumn')} value={legendName} />,
                         mapName ? <RadarTooltipRow key="map" label={t('statistics.overview.radarTooltipCarryMap')} value={mapName} /> : null,
                         survival ? <RadarTooltipRow key="surv" label={t('statistics.maps.avgSurvival')} value={survival} /> : null,
@@ -2221,7 +2222,7 @@ const OverviewPerformanceCharts = ({
                                     <span style={{ color: getAvgPlacementColor(String(hovered.placement)) }}>#{hovered.placement}</span>
                                     <span style={{ color: 'var(--color-danger)' }}>{hovered.kills} {t('statistics.overview.chartKills')}</span>
                                     <span style={{ color: '#f1c40f' }}>{hovered.assists} {t('statistics.overview.chartAssists')}</span>
-                                    <span style={{ color: '#ffa502' }}>{hovered.damage.toLocaleString()} {t('statistics.overview.chartDamage')}</span>
+                                    <span style={{ color: '#ffa502' }}>{formatNumber(hovered.damage)} {t('statistics.overview.chartDamage')}</span>
                                 </div>
                             </div>
                         </>
@@ -2357,13 +2358,13 @@ const AccountSeasonCard = ({
                     {t('statistics.overview.accountSeasonHint', { defaultValue: 'All ranked games on this account this season, including ones played without ApexTrace.' })}                </div>
             </div>
             <InlineStatLine padding="10px 24px 14px" align="flex-start">
-                <InlineStat size="md" label={t('statistics.maps.totalMatches')} value={ranked.games.toLocaleString()} />
+                <InlineStat size="md" label={t('statistics.maps.totalMatches')} value={formatNumber(ranked.games)} />
                 <InlineStat size="md" label={t('statistics.maps.winRate')} value={`${winRate}%`} color={getWinRateColor(winRate)} />
                 <InlineStat size="md" label={t('statistics.overview.accountTop5', { defaultValue: 'Top 5' })} value={`${top5Rate}%`} />
                 <InlineStat size="md" label={t('statistics.legends.kd')} value={kd} color={getKdColor(kd)} />
                 <InlineStat size="md" label={t('statistics.maps.avgDamage')} value={avgDamage} color={getAvgDamageColor(avgDamage)} />
                 {typeof ranked.rank_score === 'number' && (
-                    <InlineStat size="md" label="RP" value={ranked.rank_score.toLocaleString()} color="var(--color-warning)" />
+                    <InlineStat size="md" label="RP" value={formatNumber(ranked.rank_score)} color="var(--color-warning)" />
                 )}
             </InlineStatLine>
 
@@ -4210,7 +4211,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                         : t('statistics.premiumLock.bestLegend', { defaultValue: 'Your best legend' }),
                     name: activeSubTab === 'MAPS' ? normalizeMapDisplayName(top.name) : top.name,
                     stats: [
-                        `${t('statistics.premiumLock.avgDamage', { defaultValue: 'Avg dmg' })} ${top.avgDamage.toLocaleString()}`,
+                        `${t('statistics.premiumLock.avgDamage', { defaultValue: 'Avg dmg' })} ${formatNumber(top.avgDamage)}`,
                         `${t('statistics.premiumLock.avgPlace', { defaultValue: 'Avg place' })} #${top.avgPlacement}`,
                         t('statistics.premiumLock.games', { count: top.games, defaultValue: '{{count}} games' }),
                     ],
@@ -4386,7 +4387,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                 {statsLoading && <FaSync className="spin-animation" size={10} />}
                 {!statsLoading && matchCount > 0 && (
                     <span style={{ color: 'var(--color-text-muted)', fontStyle: 'normal' }}>
-                        · {matchCount.toLocaleString()} {t('statistics.serverMatchCount', { defaultValue: 'matches' })}
+                        · {formatNumber(matchCount)} {t('statistics.serverMatchCount', { defaultValue: 'matches' })}
                     </span>
                 )}
             </div>

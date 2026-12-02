@@ -6,6 +6,7 @@ import {
     getRankColor,
     normalizeMapDisplayName,
 } from '../utils/helpers';
+import { formatNumber } from '../utils/formatNumber';
 import { groundPathPoints } from '../utils/groundPath';
 import { buildShareRings } from '../utils/shareRings';
 import type { PlaystyleKey } from '../utils/playstyle';
@@ -295,7 +296,7 @@ const MatchShareCard = forwardRef<HTMLDivElement, MatchShareCardProps>(({ match,
                     {divider}
                     {stat(t('match.assists'), match.assists ?? '-')}
                     {divider}
-                    {stat(t('match.damage'), match.damage == null ? '-' : Math.round(match.damage).toLocaleString())}
+                    {stat(t('match.damage'), match.damage == null ? '-' : formatNumber(Math.round(match.damage)))}
                 </div>
             </div>
         </div>

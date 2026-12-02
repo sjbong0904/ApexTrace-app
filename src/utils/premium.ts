@@ -15,6 +15,22 @@ export const openPremiumDialog = (source: PremiumSource) => {
     window.dispatchEvent(new CustomEvent(PREMIUM_DIALOG_EVENT, { detail: { source } }));
 };
 
+/**
+ * Dev builds only: localStorage `dev_premium` = '1' | '0' forces the premium / free view
+ * (ads rail and locks, even over the demo unlock) so layout checks can cover both states
+ * (scripts/uicheck). Production builds always return null.
+ */
+export const DEV_PREMIUM_KEY = 'dev_premium';
+export const getDevPremiumOverride = (): boolean | null => {
+    if (!import.meta.env.DEV) return null;
+    try {
+        const v = localStorage.getItem(DEV_PREMIUM_KEY);
+        return v === '1' ? true : v === '0' ? false : null;
+    } catch {
+        return null;
+    }
+};
+
 const notifyState = () => window.dispatchEvent(new CustomEvent(PREMIUM_STATE_EVENT));
 
 const NOTIFY_KEY = 'premium_launch_notify';

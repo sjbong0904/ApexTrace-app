@@ -2,6 +2,7 @@ import { memo, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FaSearch, FaSync, FaTimes } from 'react-icons/fa';
 import { formatFullRankName, getRankTierColor } from '../utils/helpers';
+import { formatNumber } from '../utils/formatNumber';
 import type { RecentSearchProfile } from '../utils/recentSearches';
 
 const LEGEND_IMG = (legend: string) =>
@@ -242,7 +243,7 @@ const SearchBar = memo(({
                                                 <span style={{ color: getRankTierColor(profile.rankName), fontWeight: 700, whiteSpace: 'nowrap' }}>
                                                     {rankLabel}
                                                 </span>
-                                                <span style={{ whiteSpace: 'nowrap' }}>{profile.rankScore.toLocaleString()} RP</span>
+                                                <span style={{ whiteSpace: 'nowrap' }}>{formatNumber(profile.rankScore)} RP</span>
                                                 <span style={{ whiteSpace: 'nowrap' }}>Lv.{totalLevel}</span>
                                             </div>
                                         </div>

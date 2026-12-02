@@ -9,6 +9,8 @@ import MatchDetailBody from './components/MatchDetailBody';
 import MatchAccordion from './components/MatchAccordion';
 import TierTableTab from './components/TierTableTab';
 import { formatFullRankName, formatRelativeTime, getAvgDamageColor, getRankColor, getRelativeTime, normalizeMapDisplayName } from './utils/helpers';
+import { formatNumber } from './utils/formatNumber';
+import { getDevPremiumOverride } from './utils/premium';
 import { FaSync, FaQuestionCircle, FaList, FaStar, FaChartBar, FaCog, FaThList, FaUser } from 'react-icons/fa';
 import { isIncompleteMatchStats } from './utils/match';
 import PlayerSelectionModal from './components/PlayerSelectionModal';
@@ -106,7 +108,8 @@ const App = () => {
     const { t, i18n } = useTranslation();
     const [SEASONS, setSeasons] = useState<Season[]>(FALLBACK_SEASONS);
     /** TEMP local preview — set back to false before store QA / commit. */
-    const isPremium = true;
+    const devPremiumOverride = getDevPremiumOverride();
+    const isPremium = devPremiumOverride ?? true;
     /** false until window name is known — avoids mounting AdsRail on in-game briefly */
     const [isDesktopWindow, setIsDesktopWindow] = useState(false);
     const [history, setHistory] = useState<Match[]>([]);
@@ -923,7 +926,7 @@ const App = () => {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any -- same loose shape as `history`
     const viewHistory: any[] = isDemo && demoProfile ? demoProfile.history : history;
     /** Premium views are unlocked while exploring the sample. */
-    const effectivePremium = isPremium || isDemo;
+    const effectivePremium = devPremiumOverride ?? (isPremium || isDemo);
     const wasDemoRef = useRef(false);
 
     useEffect(() => {
@@ -1864,7 +1867,7 @@ const App = () => {
                                                                 {/* Ranked RP change — server fills it from GEP player_stats after the match. */}
                                                                 {match.rpProcessed && typeof match.rpChange === 'number' && String(match.mode || '').toLowerCase().includes('ranked') ? (
                                                                     <div
-                                                                        title={typeof match.rankScore === 'number' ? `${match.rankScore.toLocaleString()} RP` : undefined}
+                                                                        title={typeof match.rankScore === 'number' ? `${formatNumber(match.rankScore)} RP` : undefined}
                                                                         style={{
                                                                             fontSize: '10px',
                                                                             fontWeight: 700,

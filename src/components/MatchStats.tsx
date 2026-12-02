@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { formatMatchTime, toGameElapsedMs } from '../utils/helpers';
+import { formatNumber } from '../utils/formatNumber';
 import type { Match } from '../types';
 import { FaInfoCircle } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
@@ -369,10 +370,10 @@ const MatchComparisonCard = ({ comparison }: { comparison?: RecentComparison | n
             label: t('match.damage', { defaultValue: 'Damage' }),
             rel: rel(comparison.damage.value, comparison.damage.avg),
             pos: pos(comparison.damage.value, comparison.damage.avg, comparison.damage.min, comparison.damage.max),
-            worstText: comparison.damage.min.toLocaleString(),
-            bestText: comparison.damage.max.toLocaleString(),
-            text: comparison.damage.value.toLocaleString(),
-            avgText: Math.round(comparison.damage.avg).toLocaleString(),
+            worstText: formatNumber(comparison.damage.min),
+            bestText: formatNumber(comparison.damage.max),
+            text: formatNumber(comparison.damage.value),
+            avgText: formatNumber(Math.round(comparison.damage.avg)),
             delta: `${comparison.damage.deltaPct > 0 ? '+' : ''}${comparison.damage.deltaPct}%`,
         },
         {
@@ -518,7 +519,7 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
             hint?: string;
         }[] = [
             { key: 'survival', label: t('matchStats.survivalTime'), value: timeLabel, color: 'var(--color-text-secondary)' },
-            { key: 'distance', label: t('matchStats.travelDistance'), value: distance.toLocaleString(), suffix: t('matchStats.mSuffix') },
+            { key: 'distance', label: t('matchStats.travelDistance'), value: formatNumber(distance), suffix: t('matchStats.mSuffix') },
             { key: 'kpp', label: t('matchStats.killParticipant'), value: KPP, suffix: '%' },
             {
                 key: 'dmgPerKnock',
@@ -538,7 +539,7 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
             {
                 key: 'grenade',
                 label: t('matchStats.grenadeDamage', { defaultValue: 'Grenade damage' }),
-                value: grenadeDamage === null ? null : grenadeDamage.toLocaleString(),
+                value: grenadeDamage === null ? null : formatNumber(grenadeDamage),
                 suffix: grenadeDamage !== null && totalDamage > 0
                     ? ` (${Math.round((grenadeDamage / totalDamage) * 100)}%)`
                     : undefined,
@@ -851,7 +852,7 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                 <div style={boxStyle}>
                     <MarqueeLabel>{t('matchStats.travelDistance')}</MarqueeLabel>
                     <div style={valContainerStyle}>
-                        <AutoResizingText text={distance.toLocaleString()} suffix={t('matchStats.mSuffix')} />
+                        <AutoResizingText text={formatNumber(distance)} suffix={t('matchStats.mSuffix')} />
                     </div>
                 </div>
 
