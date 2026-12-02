@@ -105,6 +105,12 @@ Overwolf 측에 제보한 케이스. 재큐·연속 매치에서 경계 신호�
 ### 관전 중 타인 이름 유입
 스쿼드 전멸 후 관전하면 `teammate_*` / select 계열로 다른 스쿼드 이름이 들어온다.
 
+### 로컬 사망 후 `tabs` 정지, 로스터 제거는 지연
+로컬 플레이어가 죽으면(팀원 생존 중) `match_info.tabs`가 더 오지 않는다. 생존 팀 수가 사망 시점 값에 멈춘다. 탈락한 팀의 `roster_N`은 사망 후에도 `null`(Plugin 쪽 `"{}"`)로 계속 오지만, 실제 탈락보다 1분가량 늦게, 여러 팀을 몰아서 보낸다. 그래서 로스터로 센 팀 수는 실제보다 같거나 많다.
+
+- 관측: 2026-11-28 SiNiz Storm Point 랭크 22:32~22:52 — 마지막 tabs 22:45:45 `teams:7`. 22:45:58 로컬 사망, 22:52:43 `your_squad_is_eliminated`, 22:52:56 게임 종료(`match_summary`·`match_end` 없음). 그 사이 로스터에서 팀 15·13·3·17이 빠짐. 탈락 시점 로스터 4팀, 실제 3위. 재현 fixture: `src/utils/__tests__/fixtures/roster-2026-11-28-storm-point.json`.
+- 앱: 로컬 사망 ~ 스쿼드 탈락 구간에 로스터 팀 수로 `_minTeamsAlive`를 낮춤(RELEASE_NOTES v1.0.0 수정 항목).
+
 ---
 
 ## 링 (`ring`, GEP 317.4)

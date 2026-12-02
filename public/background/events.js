@@ -1999,6 +1999,16 @@ const EventRouter = {
 
         activeMatch = window.Store.activeMatch;
 
+        if (activeMatch) {
+            let n = null;
+            Object.keys(data).forEach((key) => {
+                if (key.startsWith('roster_')) {
+                    n = window.Utils?.trackRosterTeam?.(activeMatch, key, data[key]);
+                }
+            });
+            if (n != null) window.Utils?.applyRosterTeamsAlive?.(activeMatch, n);
+        }
+
         if (data.map_id || data.map_name) {
             const mapName = window.MapService
                 ? window.MapService.resolveMap(data.map_id, data.map_name)

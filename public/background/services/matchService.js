@@ -78,6 +78,7 @@ class MatchService {
                 match.isDead = !!data;
                 if (data) {
                     match._pathRecording = false;
+                    if (!wasDead && !match._squadEliminated && window.Utils?.hasLivingTeammate?.(match)) match._squadOutlivedLocal = true;
                 } else if (wasDead) {
                     match._pathSegment = (match._pathSegment || 0) + 1;
                     match._pathRecording = true;
@@ -645,6 +646,7 @@ class MatchService {
             '_lastKnownTeams', '_lastUltValue', '_currentPhase', '_rosterCache', '_squadNames',
             '_unknownKillers', 'startPos', 'endPos', '_pathSegment', '_pathRecording',
             '_squadEliminated', '_lastTeamsAlive', '_minTeamsAlive',
+            '_rosterTeams', '_rosterPeakTeams', '_rosterTeamsAlive', '_maxTeamsAlive', '_squadOutlivedLocal',
             '_matchSummaryRank', '_estimatedPlacement', '_placementEstimateFrozen', '_summaryWhileSquadAlive',
             '_rejectedSummaryKey',
             '_lastSeenLoc', '_firstLocationSample', '_loggedStaleStart', '_loggedNoLivePhase',
@@ -770,6 +772,8 @@ class MatchService {
             rawBefore: placementBeforeResolve,
             minTeamsAlive: match._minTeamsAlive ?? null,
             lastTeamsAlive: match._lastTeamsAlive ?? null,
+            rosterTeamsAlive: match._rosterTeamsAlive ?? null,
+            squadOutlivedLocal: !!match._squadOutlivedLocal,
             squadEliminated: !!match._squadEliminated,
             isDead: !!match.isDead,
         })}`);

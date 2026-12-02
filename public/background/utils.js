@@ -831,6 +831,22 @@ const Utils = {
         return !isNaN(teams) && teams < Utils.MIN_ESTIMATED_PLACEMENT;
     },
 
+    parseRosterTeamId: (raw) => {
+        if (raw == null || raw === '' || raw === 'null' || raw === '{}') return null;
+        let obj = raw;
+        if (typeof raw === 'string') {
+            try {
+                obj = JSON.parse(raw);
+            } catch (e) {
+                return null;
+            }
+        }
+        if (!obj || typeof obj !== 'object') return null;
+        const teamId = parseInt(obj.team_id, 10);
+        if (Number.isFinite(teamId) && teamId >= 0) return teamId;
+        return null;
+    },
+
     /**
      * Lowest tabs.teams / TEAMS_ALIVE seen this match (may exceed 20 from GEP).
      * Samples below MIN_ESTIMATED_PLACEMENT are ignored: a live BR count never
@@ -844,6 +860,45 @@ const Utils = {
         if (match._minTeamsAlive == null || teams < match._minTeamsAlive) {
             match._minTeamsAlive = teams;
         }
+        match._maxTeamsAlive = Math.max(match._maxTeamsAlive || 0, teams);
+        return teams;
+    },
+
+    trackRosterTeam: (match, key, raw) => {
+        if (!match || typeof key !== 'string' || !key.startsWith('roster_')) return null;
+        if (!match._rosterTeams) match._rosterTeams = {};
+        const teamId = Utils.parseRosterTeamId(raw);
+        if (teamId == null) delete match._rosterTeams[key];
+        else match._rosterTeams[key] = teamId;
+        const n = new Set(Object.values(match._rosterTeams)).size;
+        match._rosterPeakTeams = Math.max(match._rosterPeakTeams || 0, n);
+        return n;
+    },
+
+    isRosterTeamsReliable: (match) => {
+        const maxTeams = match?._maxTeamsAlive;
+        const peakTeams = match?._rosterPeakTeams;
+        return maxTeams > 0 && peakTeams > 0 && peakTeams >= maxTeams;
+    },
+
+    applyRosterTeamsAlive: (match, teams) => {
+        if (
+            !match
+            || match._isVictory
+            || match._matchSummaryRank
+            || match._squadEliminated
+            || !match.isDead
+            || !Utils.isRosterTeamsReliable(match)
+            || !Number.isInteger(teams)
+            || teams < Utils.MIN_ESTIMATED_PLACEMENT
+        ) return null;
+        match._rosterTeamsAlive = teams;
+        const previousMin = match._minTeamsAlive ?? null;
+        if (match._minTeamsAlive == null || teams < match._minTeamsAlive) {
+            match._minTeamsAlive = teams;
+            console.warn('[MatchAudit] roster lowered teams alive ' + JSON.stringify({ matchId: match.matchId, teams, previousMin }));
+        }
+        Utils.applyPlacementEstimate(match, teams);
         return teams;
     },
 
@@ -854,13 +909,17 @@ const Utils = {
      * observed minimum only falls after that — so rank can never be below it.
      * `tabs.teams` may lag one elimination behind, hence the 1-team tolerance.
      * Skipped when the teams-alive count looks off-scale for this lobby (> summary teams).
+     * When the squad outlived the local player and the roster team count is not reliable, the summary rank is not treated as impossible.
+     * The allowed tolerance is 2 when the squad outlived the local player, and 1 otherwise.
      */
     isImpossibleSummaryRank: (match, rank, summaryTeams) => {
         const minTeams = parseInt(match?._minTeamsAlive, 10);
         if (!match || match._isVictory || isNaN(minTeams) || !(rank > 0)) return false;
         const lobbyTeams = parseInt(summaryTeams, 10);
         if (!isNaN(lobbyTeams) && lobbyTeams > 0 && minTeams > lobbyTeams) return false;
-        return rank < minTeams - 1;
+        if (match._squadOutlivedLocal && !Utils.isRosterTeamsReliable(match)) return false;
+        const tolerance = match._squadOutlivedLocal ? 2 : 1;
+        return rank < minTeams - tolerance;
     },
 
     /** tabs.teams minimum first; otherwise last alive teams + 1. Never below 2nd. */
