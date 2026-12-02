@@ -59,6 +59,7 @@ import {
     removeRecentSearch,
     type RecentSearchProfile,
 } from './utils/recentSearches';
+import { fs } from './theme';
 
 interface Season {
   id: number;
@@ -91,7 +92,7 @@ const ProfileLoadingOverlay = ({ label }: { label: string }) => (
         }}
     >
         <FaSync className="spin-animation" size={22} color="var(--color-warning)" />
-        <span style={{ fontSize: '12px', color: 'var(--color-text-muted)', fontWeight: 'bold' }}>{label}</span>
+        <span style={{ fontSize: fs.bodySm, color: 'var(--color-text-muted)', fontWeight: 'bold' }}>{label}</span>
     </div>
 );
 
@@ -1393,7 +1394,7 @@ const App = () => {
                 }}
                 style={{ height: '35px', background: 'var(--color-bg-top-bar)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'default', flexShrink: 0, userSelect: 'none', position: 'relative', zIndex: 100000001 } as React.CSSProperties }>
                 
-                <div style={{ paddingLeft: '15px', fontSize: '12px', fontWeight: 'bold', color: 'var(--color-text-muted)', letterSpacing: '1px', display: 'flex', alignItems: 'center' }}>
+                <div style={{ paddingLeft: '15px', fontSize: fs.bodySm, fontWeight: 'bold', color: 'var(--color-text-muted)', letterSpacing: '1px', display: 'flex', alignItems: 'center' }}>
                     <img src="/icons/IconMouseOver.png" style={{ width: '18px', height: '18px', marginRight: '8px', objectFit: 'contain' }} />
                     {t('app.title')}
                 </div>
@@ -1435,7 +1436,7 @@ const App = () => {
                     <OverlayHealthBanner />
                     
                     <div style={{ height: '60px', borderBottom: '1px solid var(--color-border)', display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: isNarrowLayout ? '0 12px' : '0 30px', background: 'var(--color-bg-sub-header)', gap: '8px', flexShrink: 0, minWidth: 0 }}>    
-                        <div style={{ fontWeight: 'bold', fontSize: isNarrowLayout ? '15px' : '20px', color: 'var(--color-text-secondary)', display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, overflow: 'hidden' }}>
+                        <div style={{ fontWeight: 'bold', fontSize: isNarrowLayout ? fs.titleSm : '20px', color: 'var(--color-text-secondary)', display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, overflow: 'hidden' }}>
                             <span style={{ display: 'flex', alignItems: 'center', gap: '8px', minWidth: 0, overflow: 'hidden', whiteSpace: 'nowrap', textOverflow: 'ellipsis' }}>
                             {(mainTab === "DASHBOARD" || mainTab === "STATISTICS") ? (
                                 <>
@@ -1450,7 +1451,7 @@ const App = () => {
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? '8px' : '15px', flexShrink: 0 }}>
                             {isDownloadingArchive && (
-                                <div style={{ fontSize: '12px', color: 'var(--color-warning)', display: 'flex', alignItems: 'center', gap: '6px', marginRight: isNarrowLayout ? 0 : '10px' }} title={`${t('sync.syncingArchive')} (${downloadProgress})`}>
+                                <div style={{ fontSize: fs.bodySm, color: 'var(--color-warning)', display: 'flex', alignItems: 'center', gap: '6px', marginRight: isNarrowLayout ? 0 : '10px' }} title={`${t('sync.syncingArchive')} (${downloadProgress})`}>
                                     <FaSync className="spin-animation" />
                                     {!isNarrowLayout && <>{t('sync.syncingArchive')} ({downloadProgress})</>}
                                 </div>
@@ -1470,7 +1471,7 @@ const App = () => {
                                         justifyContent: 'center', 
                                         padding: '5px',
                                         transition: 'color 0.2s, transform 0.2s',
-                                        fontSize: '16px'
+                                        fontSize: fs.title
                                     }} 
                                     onMouseEnter={(e) => { 
                                         if(refreshCooldown === 0) {
@@ -1538,11 +1539,11 @@ const App = () => {
                             <DemoBanner done={demoTasks} onStartTour={startDemoTour} onDismiss={dismissDemo} />
                         )}
                         {demoHandoff && (mainTab === "DASHBOARD" || mainTab === "STATISTICS") && (
-                            <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16, padding: '10px 16px', borderRadius: 12, border: '1px solid color-mix(in srgb, var(--color-success) 45%, var(--color-border))', background: 'color-mix(in srgb, var(--color-success) 10%, var(--color-bg-card))', fontSize: 13, color: 'var(--color-text-secondary)' }}>
+                            <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 16, padding: '10px 16px', borderRadius: 12, border: '1px solid color-mix(in srgb, var(--color-success) 45%, var(--color-border))', background: 'color-mix(in srgb, var(--color-success) 10%, var(--color-bg-card))', fontSize: fs.body, color: 'var(--color-text-secondary)' }}>
                                 <span style={{ flex: 1, minWidth: 0 }}>
                                     {t('demo.handoff', { defaultValue: 'Your account was detected — showing your own records now.' })}
                                 </span>
-                                <button type="button" onClick={() => setDemoHandoff(false)} aria-label={t('controls.close', { defaultValue: 'Close' })} style={{ border: 'none', background: 'transparent', color: 'var(--color-text-muted)', cursor: 'pointer', fontSize: 14 }}>✕</button>
+                                <button type="button" onClick={() => setDemoHandoff(false)} aria-label={t('controls.close', { defaultValue: 'Close' })} style={{ border: 'none', background: 'transparent', color: 'var(--color-text-muted)', cursor: 'pointer', fontSize: fs.bodyLg }}>✕</button>
                             </div>
                         )}
                         {(mainTab === "DASHBOARD" || mainTab === "STATISTICS") && (
@@ -1577,7 +1578,7 @@ const App = () => {
                                                             display: 'inline-flex', alignItems: 'center', gap: 6,
                                                             padding: isNarrowLayout ? '6px 12px' : '7px 16px',
                                                             borderRadius: 6, border: 'none', cursor: 'pointer',
-                                                            fontSize: 13, fontWeight: 700, whiteSpace: 'nowrap',
+                                                            fontSize: fs.body, fontWeight: 700, whiteSpace: 'nowrap',
                                                             background: active ? 'var(--color-accent)' : 'transparent',
                                                             color: active ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
                                                             outline: 'none', boxShadow: 'none',
@@ -1598,7 +1599,7 @@ const App = () => {
                                                             onMouseDown={(e) => e.preventDefault()}
                                                             onClick={() => setActiveTab(tab)}
                                                             style={{
-                                                                padding: '6px 12px', fontSize: 11, fontWeight: 'bold',
+                                                                padding: '6px 12px', fontSize: fs.label, fontWeight: 'bold',
                                                                 border: 'none', borderRadius: 4, cursor: 'pointer',
                                                                 background: activeTab === tab ? 'var(--color-bg-card-hover)' : 'transparent',
                                                                 color: activeTab === tab ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
@@ -1670,15 +1671,15 @@ const App = () => {
                         {mainTab === "FAVORITES" ? (
                             <>
                                 {favorites.length === 0 ? (
-                                    <div style={{ textAlign: 'center', color: 'var(--color-text-faint)', marginTop: '50px', fontSize: '14px' }}>{t('favorites.empty')}<br/></div>
+                                    <div style={{ textAlign: 'center', color: 'var(--color-text-faint)', marginTop: '50px', fontSize: fs.bodyLg }}>{t('favorites.empty')}<br/></div>
                                 ) : (
                                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(220px, 1fr))', gap: '15px' }}>
                                         {favorites.map(fav => (
                                             <div key={fav.uid} onClick={() => { if (fav.uid) void handleSelectUser({ ...fav, uid: fav.uid }); }} style={{ background: 'var(--color-bg-card)', padding: '20px', borderRadius: '10px', border: '1px solid var(--color-border)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', transition: 'transform 0.2s, background 0.2s', position: 'relative' }} onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-bg-card-hover)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'var(--color-bg-card)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
-                                                <div onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (fav.uid) handleRemoveFavorite(fav.uid); }} style={{ position: 'absolute', top: '10px', right: '10px', width: '24px', height: '24px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)', color: 'var(--color-text-muted)', fontSize: '14px', transition: 'all 0.2s', zIndex: 100 }} onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-accent-hover)'; e.currentTarget.style.color = 'var(--color-text-primary)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(0,0,0,0.4)'; e.currentTarget.style.color = 'var(--color-text-dim)'; }}>✕</div>
+                                                <div onClick={(e) => { e.preventDefault(); e.stopPropagation(); if (fav.uid) handleRemoveFavorite(fav.uid); }} style={{ position: 'absolute', top: '10px', right: '10px', width: '24px', height: '24px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(0,0,0,0.3)', color: 'var(--color-text-muted)', fontSize: fs.bodyLg, transition: 'all 0.2s', zIndex: 100 }} onMouseEnter={e => { e.currentTarget.style.background = 'var(--color-accent-hover)'; e.currentTarget.style.color = 'var(--color-text-primary)'; }} onMouseLeave={e => { e.currentTarget.style.background = 'rgba(0,0,0,0.4)'; e.currentTarget.style.color = 'var(--color-text-dim)'; }}>✕</div>
                                                 <img src={`/images/${(fav.legend || 'unknown').toLowerCase()}.png`} alt={fav.name} style={{ width: '60px', height: '60px', borderRadius: '50%', objectFit: 'cover', marginBottom: '10px', border: '2px solid var(--color-border-light)', background: 'var(--color-bg-deep)' }} onError={(e) => { (e.target as HTMLImageElement).src = '/images/unknown.png'; }} />
-                                                <div style={{ fontSize: '16px', fontWeight: 'bold', color: 'var(--color-text-primary)', marginBottom: '5px', textAlign: 'center', width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fav.name}</div>
-                                                <div style={{ fontSize: '12px', color: 'var(--color-text-muted)' }}> Lv.{fav.level + 500 * fav.prestige} / {fav.rankScore} RP / {fav.rankName==='Apex Predator' ? t('favorites.predator') : fav.rankName || t('favorites.unranked')}</div>
+                                                <div style={{ fontSize: fs.title, fontWeight: 'bold', color: 'var(--color-text-primary)', marginBottom: '5px', textAlign: 'center', width: '100%', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{fav.name}</div>
+                                                <div style={{ fontSize: fs.bodySm, color: 'var(--color-text-muted)' }}> Lv.{fav.level + 500 * fav.prestige} / {fav.rankScore} RP / {fav.rankName==='Apex Predator' ? t('favorites.predator') : fav.rankName || t('favorites.unranked')}</div>
                                             </div>
                                         ))}
                                     </div>
@@ -1725,7 +1726,7 @@ const App = () => {
                                                 padding: '5px 12px',
                                                 cursor: 'pointer',
                                                 borderRadius: 999,
-                                                fontSize: 11,
+                                                fontSize: fs.label,
                                                 fontWeight: 700,
                                                 boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
                                             }}
@@ -1736,13 +1737,13 @@ const App = () => {
                                 )}
                                 {firstRecordId && mainTab === 'DASHBOARD' && history[0]?.matchId === firstRecordId && (
                                     <div role="status" style={{ display: 'flex', alignItems: 'center', gap: 14, marginBottom: 12, padding: '12px 16px', borderRadius: 12, border: '1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border))', background: 'color-mix(in srgb, var(--color-accent) 12%, var(--color-bg-card))' }}>
-                                        <span style={{ fontSize: 12, fontWeight: 900, color: 'var(--color-accent)', whiteSpace: 'nowrap' }}>
+                                        <span style={{ fontSize: fs.bodySm, fontWeight: 900, color: 'var(--color-accent)', whiteSpace: 'nowrap' }}>
                                             {t('firstRun.recordedTitle', { defaultValue: 'First match recorded!' })}
                                         </span>
-                                        <span style={{ flex: 1, minWidth: 0, fontSize: 13, color: 'var(--color-text-secondary)' }}>
+                                        <span style={{ flex: 1, minWidth: 0, fontSize: fs.body, color: 'var(--color-text-secondary)' }}>
                                             {t('firstRun.recordedDesc', { defaultValue: 'Every match from now on lands here automatically. Use the share button to post it.' })}
                                         </span>
-                                        <button type="button" onClick={() => setFirstRecordId(null)} aria-label={t('controls.close', { defaultValue: 'Close' })} style={{ border: 'none', background: 'transparent', color: 'var(--color-text-muted)', cursor: 'pointer', fontSize: 14 }}>✕</button>
+                                        <button type="button" onClick={() => setFirstRecordId(null)} aria-label={t('controls.close', { defaultValue: 'Close' })} style={{ border: 'none', background: 'transparent', color: 'var(--color-text-muted)', cursor: 'pointer', fontSize: fs.bodyLg }}>✕</button>
                                     </div>
                                 )}
                                 {!isDemo && history.length === 0 && (!user.uid || isViewingOwnAccount) ? (
@@ -1760,8 +1761,8 @@ const App = () => {
                                         style={{ display: 'flex', flexDirection: 'column', textAlign: 'center', padding: '40px', color: 'var(--color-text-subtle)', border: '2px dashed var(--color-border)', borderRadius: '10px', alignItems: 'center', justifyContent: 'center', cursor: 'default' }}
                                     >
                                         <>
-                                            <div style={{ marginBottom: '15px', fontSize: '14px', lineHeight: '1.5', color: 'var(--color-text-muted)' }}>{t('match.emptyTitle')}<br />{t('match.emptyDesc')}</div>
-                                            <button onClick={startTutorial} style={{ background: 'var(--color-warning)', color: 'var(--color-text-primary)', border: 'none', padding: '10px 20px', borderRadius: '6px', fontSize: '13px', fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.2)', transition: 'transform 0.2s, background 0.2s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-warning-hover)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--color-warning)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
+                                            <div style={{ marginBottom: '15px', fontSize: fs.bodyLg, lineHeight: '1.5', color: 'var(--color-text-muted)' }}>{t('match.emptyTitle')}<br />{t('match.emptyDesc')}</div>
+                                            <button onClick={startTutorial} style={{ background: 'var(--color-warning)', color: 'var(--color-text-primary)', border: 'none', padding: '10px 20px', borderRadius: '6px', fontSize: fs.body, fontWeight: 'bold', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', boxShadow: '0 4px 6px rgba(0,0,0,0.2)', transition: 'transform 0.2s, background 0.2s' }} onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--color-warning-hover)'; e.currentTarget.style.transform = 'translateY(-2px)'; }} onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--color-warning)'; e.currentTarget.style.transform = 'translateY(0)'; }}>
                                                 <FaQuestionCircle /> {t('controls.tutorial')}
                                             </button>
                                         </>
@@ -1842,7 +1843,7 @@ const App = () => {
                                                             <div style={{ width: '100%', height: '100%', borderRadius: '10px', background: 'var(--color-bg-sub-header)', overflow: 'hidden', border: '2px solid var(--color-border-light)' }}>
                                                                 <img src={`/images/${legendFile}.png`} alt={match.legend || "?"} style={{ width: '100%', height: '100%', objectFit: 'cover', transform: 'scale(1.1)' }} onError={(e) => { (e.target as HTMLImageElement).src = '/images/unknown.png'; }} />
                                                             </div>
-                                                            <div style={{ position: 'absolute', top: 0, left: 0, background: 'color-mix(in srgb, var(--color-bg-deep) 80%, transparent)', color: 'var(--color-text-secondary)', fontSize: '10px', padding: '2px 4px', borderBottomRightRadius: '5px', fontWeight: 'bold', lineHeight: '1', whiteSpace: 'nowrap', pointerEvents: 'none' }}>{timeLabel}</div>
+                                                            <div style={{ position: 'absolute', top: 0, left: 0, background: 'color-mix(in srgb, var(--color-bg-deep) 80%, transparent)', color: 'var(--color-text-secondary)', fontSize: fs.caption, padding: '2px 4px', borderBottomRightRadius: '5px', fontWeight: 'bold', lineHeight: '1', whiteSpace: 'nowrap', pointerEvents: 'none' }}>{timeLabel}</div>
                                                         </div>
                                                         <div style={{
                                                             flex: 1,
@@ -1856,10 +1857,10 @@ const App = () => {
                                                             minWidth: 0,
                                                         }}>
                                                             <div style={{ minWidth: 0 }}>
-                                                                <div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.rank')}</div>
+                                                                <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.rank')}</div>
                                                                 <div style={{
                                                                     fontWeight: 'bold',
-                                                                    fontSize: isNarrowLayout ? '14px' : '16px',
+                                                                    fontSize: isNarrowLayout ? fs.bodyLg : fs.title,
                                                                     // Same tier color as the row's left bar, so the bar reads as "placement".
                                                                     color: isIncomplete ? 'var(--color-text-faint)' : getRankColor(displayRank),
                                                                 }}>
@@ -1870,7 +1871,7 @@ const App = () => {
                                                                     <div
                                                                         title={typeof match.rankScore === 'number' ? `${formatNumber(match.rankScore)} RP` : undefined}
                                                                         style={{
-                                                                            fontSize: '10px',
+                                                                            fontSize: fs.caption,
                                                                             fontWeight: 700,
                                                                             lineHeight: 1.2,
                                                                             whiteSpace: 'nowrap',
@@ -1884,18 +1885,18 @@ const App = () => {
                                                                     </div>
                                                                 ) : null}
                                                             </div>
-                                                            <div style={{ minWidth: 0 }}><div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.gamemode')}</div><div style={{ fontWeight: 'bold', fontSize: isNarrowLayout ? '12px' : '14px', color: modeColor, textTransform: 'uppercase', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={gameMode}>{gameMode}</div></div>
-                                                            <div style={{ overflow: 'hidden', minWidth: 0 }}><div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.map')}</div><div style={{ fontWeight: 'bold', color: 'var(--color-text-dim)', fontSize: isNarrowLayout ? '12px' : '14px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }} title={normalizeMapDisplayName(match.map)}>{normalizeMapDisplayName(match.map)}</div></div>
-                                                            <div style={{ minWidth: 0 }}><div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.damage')}</div><div style={{ fontWeight: 'bold', color: isIncomplete || match.damage == null ? 'var(--color-text-faint)' : getAvgDamageColor(match.damage), fontSize: isNarrowLayout ? '14px' : '16px' }}>{isIncomplete || match.damage == null ? '-' : Math.round(match.damage)}</div></div>
-                                                            <div style={{ minWidth: 0 }}><div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.kills')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: isNarrowLayout ? '14px' : '16px' }}>{formatStat(match.kills)}</div></div>
+                                                            <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.gamemode')}</div><div style={{ fontWeight: 'bold', fontSize: isNarrowLayout ? fs.bodySm : fs.bodyLg, color: modeColor, textTransform: 'uppercase', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }} title={gameMode}>{gameMode}</div></div>
+                                                            <div style={{ overflow: 'hidden', minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.map')}</div><div style={{ fontWeight: 'bold', color: 'var(--color-text-dim)', fontSize: isNarrowLayout ? fs.bodySm : fs.bodyLg, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }} title={normalizeMapDisplayName(match.map)}>{normalizeMapDisplayName(match.map)}</div></div>
+                                                            <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.damage')}</div><div style={{ fontWeight: 'bold', color: isIncomplete || match.damage == null ? 'var(--color-text-faint)' : getAvgDamageColor(match.damage), fontSize: isNarrowLayout ? fs.bodyLg : fs.title }}>{isIncomplete || match.damage == null ? '-' : Math.round(match.damage)}</div></div>
+                                                            <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.kills')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: isNarrowLayout ? fs.bodyLg : fs.title }}>{formatStat(match.kills)}</div></div>
                                                             {!isNarrowLayout && (
                                                                 <>
-                                                                    <div style={{ minWidth: 0 }}><div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.assists')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: '16px' }}>{formatStat(match.assists)}</div></div>
-                                                                    <div style={{ minWidth: 0 }}><div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.knocks')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: '16px' }}>{formatStat(match.knocks)}</div></div>
+                                                                    <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.assists')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: fs.title }}>{formatStat(match.assists)}</div></div>
+                                                                    <div style={{ minWidth: 0 }}><div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.knocks')}</div><div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: fs.title }}>{formatStat(match.knocks)}</div></div>
                                                                 </>
                                                             )}
                                                         </div>
-                                                        <div style={{ fontSize: '12px', color: 'var(--color-text-faint)', marginLeft: '10px', flexShrink: 0, transition: 'transform 0.3s', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}>▼</div>
+                                                        <div style={{ fontSize: fs.bodySm, color: 'var(--color-text-faint)', marginLeft: '10px', flexShrink: 0, transition: 'transform 0.3s', transform: isExpanded ? 'rotate(180deg)' : 'rotate(0deg)' }}>▼</div>
                                                     </div>
 
                                                     <MatchAccordion open={isExpanded} onOpened={scrollMatchIntoView}>
@@ -1953,7 +1954,7 @@ const App = () => {
                                                     {t('controls.prev')}
                                                 </button>
                                                 
-                                                <span style={{ fontSize: '14px', color: 'var(--color-text-dim)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                                <span style={{ fontSize: fs.bodyLg, color: 'var(--color-text-dim)', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                                     {t('controls.page')} <span style={{color: 'var(--color-text-primary)'}}>{effectiveCurrentPage}</span> {t('controls.of')} {totalPages}
                                                     {isFetchingHistoryPage && <FaSync className="spin-animation" size={12} />}
                                                 </span>

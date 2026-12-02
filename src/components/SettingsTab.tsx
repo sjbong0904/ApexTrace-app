@@ -4,7 +4,7 @@ import { ICON_CREDITS, LIBRARY_CREDITS, type CreditEntry } from '../utils/credit
 import { startTutorial } from '../utils/tutorial';
 import { resetAppCache } from '../utils/resetApp';
 import { useTranslation } from 'react-i18next';
-import { useTheme, c } from '../theme';
+import { useTheme, c, fs } from '../theme';
 import AppDialog, { type AppDialogMode } from './AppDialog';
 
 const HOTKEY_CONFIGS = [
@@ -115,7 +115,7 @@ const styles = {
         fontFamily: "'Segoe UI', sans-serif"
     } as React.CSSProperties,
     sectionTitle: {
-        fontSize: '13px',
+        fontSize: fs.body,
         color: 'var(--color-text-muted)',
         fontWeight: 'bold' as const,
         textTransform: 'uppercase' as const,
@@ -183,8 +183,8 @@ const ActionRow = ({ icon, title, desc, onClick, actionElement, showArrow = fals
             <div style={{ display: 'flex', alignItems: 'center' }}>
                 <div style={styles.iconBox}>{icon}</div>
                 <div>
-                    <div style={{ fontWeight: 'bold', fontSize: '15px', color: c.textSecondary }}>{title}</div>
-                    <div style={{ fontSize: '12px', color: c.textMuted }}>{desc}</div>
+                    <div style={{ fontWeight: 'bold', fontSize: fs.titleSm, color: c.textSecondary }}>{title}</div>
+                    <div style={{ fontSize: fs.bodySm, color: c.textMuted }}>{desc}</div>
                 </div>
             </div>
             <div>
@@ -201,11 +201,11 @@ const linkStyle: React.CSSProperties = {
 
 const CreditRow = ({ entry, onOpen }: { entry: CreditEntry; onOpen: (url: string) => void }) => (
     <li style={{ padding: '8px 0', borderTop: `1px solid ${c.border}`, listStyle: 'none' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: '13px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', gap: '12px', fontSize: fs.body }}>
             <button type="button" style={{ ...linkStyle, fontWeight: 'bold' }} onClick={() => onOpen(entry.url)}>{entry.name}</button>
             <button type="button" style={{ ...linkStyle, color: c.textMuted, flexShrink: 0 }} onClick={() => onOpen(entry.licenseUrl)}>{entry.license}</button>
         </div>
-        {entry.note && <div style={{ fontSize: '12px', color: c.textMuted, marginTop: '2px' }}>{entry.note}</div>}
+        {entry.note && <div style={{ fontSize: fs.bodySm, color: c.textMuted, marginTop: '2px' }}>{entry.note}</div>}
     </li>
 );
 
@@ -213,7 +213,7 @@ const LicenseList = ({ onOpen }: { onOpen: (url: string) => void }) => {
     const { t } = useTranslation();
     const group = (title: string, entries: CreditEntry[]) => (
         <div style={{ marginBottom: '12px' }}>
-            <div style={{ fontSize: '12px', fontWeight: 'bold', color: c.textSecondary, marginBottom: '4px' }}>{title}</div>
+            <div style={{ fontSize: fs.bodySm, fontWeight: 'bold', color: c.textSecondary, marginBottom: '4px' }}>{title}</div>
             <ul style={{ margin: 0, padding: 0 }}>
                 {entries.map((e) => <CreditRow key={e.name} entry={e} onOpen={onOpen} />)}
             </ul>
@@ -242,7 +242,7 @@ const ThemeToggle = () => {
         borderRadius: '8px',
         cursor: 'pointer',
         fontWeight: 'bold',
-        fontSize: '13px',
+        fontSize: fs.body,
         transition: 'all 0.2s',
         background: active ? 'var(--color-accent)' : 'transparent',
         color: active ? '#ffffff' : 'var(--color-text-muted)',
@@ -259,11 +259,11 @@ const ThemeToggle = () => {
             border: '1px solid var(--color-border)',
         }}>
             <div style={optionStyle(isDark)} onClick={() => setThemeById('dark')}>
-                <span style={{ fontSize: '15px' }}>🌙</span>
+                <span style={{ fontSize: fs.titleSm }}>🌙</span>
                 {t('settings.theme.dark')}
             </div>
             <div style={optionStyle(!isDark)} onClick={() => setThemeById('light')}>
-                <span style={{ fontSize: '15px' }}>☀️</span>
+                <span style={{ fontSize: fs.titleSm }}>☀️</span>
                 {t('settings.theme.light')}
             </div>
         </div>
@@ -415,10 +415,10 @@ const HotkeySettingsRows = () => {
                                 <FaKeyboard color="var(--color-warning)" />
                             </div>
                             <div style={{ minWidth: 0 }}>
-                                <div style={{ color: c.textSecondary, fontWeight: 'bold', fontSize: '15px' }}>
+                                <div style={{ color: c.textSecondary, fontWeight: 'bold', fontSize: fs.titleSm }}>
                                     {t(config.titleKey)}
                                 </div>
-                                <div style={{ color: c.textMuted, fontSize: '12px', lineHeight: 1.35 }}>
+                                <div style={{ color: c.textMuted, fontSize: fs.bodySm, lineHeight: 1.35 }}>
                                     {t(config.descKey)}
                                 </div>
                             </div>
@@ -455,7 +455,7 @@ const HotkeySettingsRows = () => {
                                     border: `1px solid ${c.borderLight}`,
                                     borderRadius: '6px',
                                     padding: '7px 10px',
-                                    fontSize: '12px',
+                                    fontSize: fs.bodySm,
                                     fontWeight: 800,
                                     cursor: 'pointer',
                                     whiteSpace: 'nowrap',
@@ -606,7 +606,7 @@ const SettingsTab = () => {
                             <FaDiscord size={24} style={{ marginRight: '10px' }} />
                             {t('settings.discord.title')}
                         </div>
-                        <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: '14px', lineHeight: '1.4' }}>
+                        <div style={{ color: 'rgba(255,255,255,0.8)', fontSize: fs.bodyLg, lineHeight: '1.4' }}>
                             {t('settings.discord.desc1')}<br />
                             {t('settings.discord.desc2')}
                         </div>
@@ -615,7 +615,7 @@ const SettingsTab = () => {
                         onClick={openDiscord}
                         style={{
                             background: 'white', color: '#5865F2', border: 'none', padding: '12px 25px',
-                            borderRadius: '8px', fontWeight: 'bold', fontSize: '15px', cursor: 'pointer',
+                            borderRadius: '8px', fontWeight: 'bold', fontSize: fs.titleSm, cursor: 'pointer',
                             boxShadow: '0 2px 5px rgba(0,0,0,0.2)', marginLeft: '20px'
                         }}
                     >
@@ -634,8 +634,8 @@ const SettingsTab = () => {
                                 <FaPalette color={c.accent} size={18} />
                             </div>
                             <div>
-                                <div style={{ fontWeight: 'bold', fontSize: '15px', color: c.textSecondary }}>{t('settings.theme.modeTitle')}</div>
-                                <div style={{ fontSize: '12px', color: c.textMuted }}>{t('settings.theme.modeDesc')}</div>
+                                <div style={{ fontWeight: 'bold', fontSize: fs.titleSm, color: c.textSecondary }}>{t('settings.theme.modeTitle')}</div>
+                                <div style={{ fontSize: fs.bodySm, color: c.textMuted }}>{t('settings.theme.modeDesc')}</div>
                             </div>
                         </div>
                         <div style={{ minWidth: '200px' }}>
@@ -691,7 +691,7 @@ const SettingsTab = () => {
                                     border: 'none',
                                     borderRadius: '6px',
                                     padding: '8px 14px',
-                                    fontSize: '12px',
+                                    fontSize: fs.bodySm,
                                     fontWeight: 800,
                                     cursor: isResetting ? 'wait' : 'pointer',
                                     whiteSpace: 'nowrap',
@@ -714,7 +714,7 @@ const SettingsTab = () => {
                         title={t('settings.items.versionTitle')}
                         desc={t('settings.items.versionDesc')}
                         actionElement={
-                            <div style={{ color: c.textMuted, fontWeight: 'bold', fontSize: '13px' }}>
+                            <div style={{ color: c.textMuted, fontWeight: 'bold', fontSize: fs.body }}>
                                 v{appVersion} Beta
                             </div>
                         }
@@ -731,7 +731,7 @@ const SettingsTab = () => {
                 </div>
             </div>
 
-            <div style={{ textAlign: 'center', marginTop: '50px', color: c.textFaint, fontSize: '12px' }}>
+            <div style={{ textAlign: 'center', marginTop: '50px', color: c.textFaint, fontSize: fs.bodySm }}>
                 {t('settings.footer.copyright')}<br />
                 {t('settings.footer.poweredBy')}
             </div>

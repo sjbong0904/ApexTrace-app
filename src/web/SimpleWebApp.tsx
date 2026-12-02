@@ -38,6 +38,7 @@ import {
     type RecentSearchProfile,
 } from '../utils/recentSearches';
 import WebAdRail, { WEB_ADS_MIN_VIEWPORT } from './WebAdRail';
+import { fs } from '../theme';
 
 const WEB_NAV_TABS: NavTabId[] = ['DASHBOARD', 'STATISTICS', 'TIER_TABLE'];
 const MATCHES_PER_PAGE = 20;
@@ -89,7 +90,7 @@ const toCandidate = (uid: string, stats: RemoteUserStats | null): SearchCandidat
 const getTabStyle = (isActive: boolean): React.CSSProperties => ({
     padding: '8px 16px',
     cursor: 'pointer',
-    fontSize: '13px',
+    fontSize: fs.body,
     fontWeight: 'bold',
     color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
     borderTop: 'none',
@@ -120,7 +121,7 @@ const ProfileLoadingOverlay = ({ label }: { label: string }) => (
         }}
     >
         <FaSync className="spin-animation" size={22} color="var(--color-warning)" />
-        <span style={{ fontSize: '12px', color: 'var(--color-text-muted)', fontWeight: 'bold' }}>{label}</span>
+        <span style={{ fontSize: fs.bodySm, color: 'var(--color-text-muted)', fontWeight: 'bold' }}>{label}</span>
     </div>
 );
 
@@ -390,7 +391,7 @@ export default function SimpleWebApp() {
                 <div
                     style={{
                         paddingLeft: '15px',
-                        fontSize: '12px',
+                        fontSize: fs.bodySm,
                         fontWeight: 'bold',
                         color: 'var(--color-text-muted)',
                         letterSpacing: '1px',
@@ -418,7 +419,7 @@ export default function SimpleWebApp() {
                                 color: 'var(--color-text-muted)',
                                 borderRadius: 6,
                                 padding: '4px 8px',
-                                fontSize: 11,
+                                fontSize: fs.label,
                                 cursor: 'pointer',
                                 display: 'inline-flex',
                                 alignItems: 'center',
@@ -496,7 +497,7 @@ export default function SimpleWebApp() {
                         <div
                             style={{
                                 fontWeight: 'bold',
-                                fontSize: isNarrowLayout ? '15px' : '20px',
+                                fontSize: isNarrowLayout ? fs.titleSm : '20px',
                                 color: 'var(--color-text-secondary)',
                                 display: 'flex',
                                 alignItems: 'center',
@@ -628,7 +629,7 @@ export default function SimpleWebApp() {
                                                         justifyContent: 'center',
                                                         padding: '5px',
                                                         transition: 'color 0.2s, transform 0.2s',
-                                                        fontSize: '16px',
+                                                        fontSize: fs.title,
                                                     }}
                                                     title={t('controls.refresh')}
                                                 >
@@ -703,7 +704,7 @@ export default function SimpleWebApp() {
                                                     padding: '5px 12px',
                                                     cursor: 'pointer',
                                                     borderRadius: 999,
-                                                    fontSize: 11,
+                                                    fontSize: fs.label,
                                                     fontWeight: 700,
                                                     boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
                                                 }}
@@ -730,7 +731,7 @@ export default function SimpleWebApp() {
                                             <div
                                                 style={{
                                                     marginBottom: '15px',
-                                                    fontSize: '14px',
+                                                    fontSize: fs.bodyLg,
                                                     lineHeight: '1.5',
                                                     color: 'var(--color-text-muted)',
                                                 }}
@@ -854,7 +855,7 @@ export default function SimpleWebApp() {
                                                                             left: 0,
                                                                             background: 'color-mix(in srgb, var(--color-bg-deep) 80%, transparent)',
                                                                             color: 'var(--color-text-secondary)',
-                                                                            fontSize: '9px',
+                                                                            fontSize: fs.captionSm,
                                                                             padding: '2px 4px',
                                                                             borderBottomRightRadius: '5px',
                                                                             fontWeight: 'bold',
@@ -880,11 +881,11 @@ export default function SimpleWebApp() {
                                                                     }}
                                                                 >
                                                                     <div style={{ minWidth: 0 }}>
-                                                                        <div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.rank')}</div>
+                                                                        <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.rank')}</div>
                                                                         <div
                                                                             style={{
                                                                                 fontWeight: 'bold',
-                                                                                fontSize: isNarrowLayout ? '14px' : '16px',
+                                                                                fontSize: isNarrowLayout ? fs.bodyLg : fs.title,
                                                                                 color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)',
                                                                             }}
                                                                         >
@@ -892,11 +893,11 @@ export default function SimpleWebApp() {
                                                                         </div>
                                                                     </div>
                                                                     <div style={{ minWidth: 0 }}>
-                                                                        <div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.gamemode')}</div>
+                                                                        <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.gamemode')}</div>
                                                                         <div
                                                                             style={{
                                                                                 fontWeight: 'bold',
-                                                                                fontSize: isNarrowLayout ? '12px' : '14px',
+                                                                                fontSize: isNarrowLayout ? fs.bodySm : fs.bodyLg,
                                                                                 color: modeColor,
                                                                                 textTransform: 'uppercase',
                                                                                 whiteSpace: 'nowrap',
@@ -909,12 +910,12 @@ export default function SimpleWebApp() {
                                                                         </div>
                                                                     </div>
                                                                     <div style={{ overflow: 'hidden', minWidth: 0 }}>
-                                                                        <div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.map')}</div>
+                                                                        <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.map')}</div>
                                                                         <div
                                                                             style={{
                                                                                 fontWeight: 'bold',
                                                                                 color: 'var(--color-text-dim)',
-                                                                                fontSize: isNarrowLayout ? '12px' : '14px',
+                                                                                fontSize: isNarrowLayout ? fs.bodySm : fs.bodyLg,
                                                                                 whiteSpace: 'nowrap',
                                                                                 overflow: 'hidden',
                                                                                 textOverflow: 'ellipsis',
@@ -926,24 +927,24 @@ export default function SimpleWebApp() {
                                                                         </div>
                                                                     </div>
                                                                     <div style={{ minWidth: 0 }}>
-                                                                        <div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.damage')}</div>
+                                                                        <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.damage')}</div>
                                                                         <div
                                                                             style={{
                                                                                 fontWeight: 'bold',
                                                                                 color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-danger)',
-                                                                                fontSize: isNarrowLayout ? '14px' : '16px',
+                                                                                fontSize: isNarrowLayout ? fs.bodyLg : fs.title,
                                                                             }}
                                                                         >
                                                                             {isIncomplete || match.damage == null ? '-' : Math.round(match.damage)}
                                                                         </div>
                                                                     </div>
                                                                     <div style={{ minWidth: 0 }}>
-                                                                        <div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.kills')}</div>
+                                                                        <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.kills')}</div>
                                                                         <div
                                                                             style={{
                                                                                 fontWeight: 'bold',
                                                                                 color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)',
-                                                                                fontSize: isNarrowLayout ? '14px' : '16px',
+                                                                                fontSize: isNarrowLayout ? fs.bodyLg : fs.title,
                                                                             }}
                                                                         >
                                                                             {formatStat(match.kills)}
@@ -952,14 +953,14 @@ export default function SimpleWebApp() {
                                                                     {!isNarrowLayout && (
                                                                         <>
                                                                             <div style={{ minWidth: 0 }}>
-                                                                                <div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.assists')}</div>
-                                                                                <div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: '16px' }}>
+                                                                                <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.assists')}</div>
+                                                                                <div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: fs.title }}>
                                                                                     {formatStat(match.assists)}
                                                                                 </div>
                                                                             </div>
                                                                             <div style={{ minWidth: 0 }}>
-                                                                                <div style={{ fontSize: '10px', color: 'var(--color-text-muted)' }}>{t('match.knocks')}</div>
-                                                                                <div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: '16px' }}>
+                                                                                <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)' }}>{t('match.knocks')}</div>
+                                                                                <div style={{ fontWeight: 'bold', color: isIncomplete ? 'var(--color-text-faint)' : 'var(--color-text-primary)', fontSize: fs.title }}>
                                                                                     {formatStat(match.knocks)}
                                                                                 </div>
                                                                             </div>
@@ -968,7 +969,7 @@ export default function SimpleWebApp() {
                                                                 </div>
                                                                 <div
                                                                     style={{
-                                                                        fontSize: '12px',
+                                                                        fontSize: fs.bodySm,
                                                                         color: 'var(--color-text-faint)',
                                                                         marginLeft: '10px',
                                                                         flexShrink: 0,
@@ -1137,7 +1138,7 @@ export default function SimpleWebApp() {
                                                     >
                                                         {t('controls.prev', { defaultValue: 'Prev' })}
                                                     </button>
-                                                    <span style={{ color: 'var(--color-text-muted)', fontSize: 13 }}>
+                                                    <span style={{ color: 'var(--color-text-muted)', fontSize: fs.body }}>
                                                         {effectiveCurrentPage} / {totalPages}
                                                     </span>
                                                     <button

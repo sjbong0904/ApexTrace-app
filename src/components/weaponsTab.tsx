@@ -7,6 +7,7 @@ import { AMMO_COLORS } from '../utils/gameData';
 import { type WeaponCategory, type WeaponInfo, WEAPONS_DB, type WeaponVariant } from '../utils/WeaponsData';
 import { getWeaponDisplayName } from '../utils/weaponTheme';
 import { useTranslation } from 'react-i18next';
+import { fs } from '../theme';
 
 const CATEGORIES: WeaponCategory[] = ['AR', 'SMG', 'LMG', 'MARKSMAN', 'SNIPER', 'SHOTGUN', 'PISTOL'];
 
@@ -219,14 +220,14 @@ const INJECTED_STYLES = `
         margin-bottom: 4px;
     }
     .attachment-label {
-        font-size: 9px; color: var(--color-text-muted); text-transform: uppercase;
+        font-size: var(--font-size-caption-sm); color: var(--color-text-muted); text-transform: uppercase;
         text-align: center; width: 100%;
         overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
     }
 
     .variant-switch { position: absolute; top: 15px; right: 15px; z-index: 10; display: flex; gap: 5px; }
     .vs-btn {
-        font-size: 11px; font-weight: bold; background: rgba(0,0,0,0.6);
+        font-size: var(--font-size-label); font-weight: bold; background: rgba(0,0,0,0.6);
         border: 1px solid var(--color-border-light); border-radius: 4px; padding: 4px 8px;
         cursor: pointer; backdrop-filter: blur(4px); transition: 0.2s;
         color: var(--color-text-muted); display: flex; align-items: center;
@@ -265,17 +266,17 @@ interface MagBoxProps {
 
 const StatBox = ({ label, value, highlight = false, color = 'var(--color-text-secondary)', span }: StatBoxProps) => (
     <div style={{ background: 'var(--color-bg-sub-header)', padding: '12px', borderRadius: '6px', border: '1px solid var(--color-border)' }}>
-        <div style={{ fontSize: '11px', color: 'var(--color-text-subtle)', textTransform: 'uppercase', marginBottom: '4px' }}>{label}</div>
-        <div style={{ fontSize: '22px', fontWeight: '800', color: highlight ? color : 'var(--color-text-dim)' }}>
-            {value} <span style={{ fontSize: '15px', fontWeight: 'normal', color: 'var(--color-text-subtle)' }}>{span ?? ''}</span>
+        <div style={{ fontSize: fs.label, color: 'var(--color-text-subtle)', textTransform: 'uppercase', marginBottom: '4px' }}>{label}</div>
+        <div style={{ fontSize: fs.heading, fontWeight: '800', color: highlight ? color : 'var(--color-text-dim)' }}>
+            {value} <span style={{ fontSize: fs.titleSm, fontWeight: 'normal', color: 'var(--color-text-subtle)' }}>{span ?? ''}</span>
         </div>
     </div>
 );
 
 const MagBox = ({ label, value, color }: MagBoxProps) => (
     <div style={{ flex: 1, background: 'var(--color-bg-sub-header)', padding: '8px', borderRadius: '4px', borderTop: `4px solid ${color}`, textAlign: 'center' }}>
-        <div style={{ fontSize: '10px', color: 'var(--color-text-muted)', marginBottom: '2px' }}>{label}</div>
-        <div style={{ fontSize: '16px', fontWeight: 'bold', color: 'var(--color-text-secondary)' }}>{value}</div>
+        <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)', marginBottom: '2px' }}>{label}</div>
+        <div style={{ fontSize: fs.title, fontWeight: 'bold', color: 'var(--color-text-secondary)' }}>{value}</div>
     </div>
 );
 
@@ -352,8 +353,8 @@ const WeaponsTab = () => {
                     } as React.CSSProperties}
                 >
                     <div style={{ position: 'absolute', left: '25px', top: '50%', transform: 'translateY(-50%)', zIndex: 10, textShadow: '0 2px 10px rgba(0,0,0,0.8)' }}>
-                        <div style={{ fontSize: '24px', fontWeight: '700', color: 'var(--color-text-secondary)', letterSpacing: '0.5px' }}>{cat}</div>
-                        <div style={{ fontSize: '11px', color: hoverColor, marginTop: '4px', fontWeight: '600' }}>{t('weapons.viewList')}</div>
+                        <div style={{ fontSize: fs.display, fontWeight: '700', color: 'var(--color-text-secondary)', letterSpacing: '0.5px' }}>{cat}</div>
+                        <div style={{ fontSize: fs.label, color: hoverColor, marginTop: '4px', fontWeight: '600' }}>{t('weapons.viewList')}</div>
                     </div>
                     <div style={{ position: 'absolute', right: '-10px', top: '50%', transform: 'translateY(-50%)', width: '65%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 5 }}>
                         <img className="card-img" src={CATEGORY_BG[cat]} alt={cat} style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', transform: `scale(${baseScale})`, transition: 'transform 0.3s ease', filter: 'drop-shadow(0 5px 15px rgba(0,0,0,0.7))' }} />
@@ -538,7 +539,7 @@ const WeaponsTab = () => {
                                             <button
                                                 key={m.mode}
                                                 onClick={() => setInternalMode(m.mode)}
-                                                style={{ flex: 1, padding: '10px', borderRadius: '6px', border: '1px solid', cursor: 'pointer', borderColor: btnColor, background: isActive ? theme.activeBtnBg : 'var(--color-bg-card)', color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-muted)', fontWeight: 'bold', fontSize: '13px', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', transition: 'all 0.2s' }}
+                                                style={{ flex: 1, padding: '10px', borderRadius: '6px', border: '1px solid', cursor: 'pointer', borderColor: btnColor, background: isActive ? theme.activeBtnBg : 'var(--color-bg-card)', color: isActive ? 'var(--color-text-primary)' : 'var(--color-text-muted)', fontWeight: 'bold', fontSize: fs.body, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px', transition: 'all 0.2s' }}
                                             >
                                                 {renderModeIcon(m.id)}
                                                 {m.label}
@@ -548,13 +549,13 @@ const WeaponsTab = () => {
                                 </div>
                             )}
 
-                            <p style={{ fontSize: '15px', color: 'var(--color-text-dim)', fontStyle: 'italic', background: 'var(--color-bg-card)', padding: '15px', borderRadius: '8px', borderTop: `3px solid ${themeColor}` }}>
+                            <p style={{ fontSize: fs.titleSm, color: 'var(--color-text-dim)', fontStyle: 'italic', background: 'var(--color-bg-card)', padding: '15px', borderRadius: '8px', borderTop: `3px solid ${themeColor}` }}>
                                 "{currentVariant.description() || t('weapons.noDescription')}"
                             </p>
                         </div>
 
                         <div style={{ flex: 1.5, minWidth: '240px' }}>
-                                    <h3 style={{ borderBottom: `1px solid ${themeColor}66`, paddingBottom: '8px', marginBottom: '20px', color: themeColor, fontSize: '18px' }}>
+                                    <h3 style={{ borderBottom: `1px solid ${themeColor}66`, paddingBottom: '8px', marginBottom: '20px', color: themeColor, fontSize: fs.titleLg }}>
                                 {t('weapons.weaponStatistics')}
                             </h3>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '15px', marginBottom: '30px' }}>
@@ -566,7 +567,7 @@ const WeaponsTab = () => {
 
                             {mag && (
                                 <>
-                                    <h3 style={{ borderBottom: '1px solid var(--color-border-light)', paddingBottom: '8px', marginBottom: '15px', fontSize: '16px' }}>{t('weapons.magSize')}</h3>
+                                    <h3 style={{ borderBottom: '1px solid var(--color-border-light)', paddingBottom: '8px', marginBottom: '15px', fontSize: fs.title }}>{t('weapons.magSize')}</h3>
                                     <div style={{ display: 'flex', gap: '10px', marginBottom: '30px' }}>
                                         <MagBox label={t('weapons.base')}   value={mag.lv0} color="var(--color-text-subtle)" />
                                         {mag.lv1 !== undefined && <MagBox label={t('weapons.white')}  value={mag.lv1} color="#a0a0a0" />}
@@ -577,7 +578,7 @@ const WeaponsTab = () => {
                                 </>
                             )}
 
-                            <h3 style={{ borderBottom: '1px solid var(--color-border-light)', paddingBottom: '8px', marginBottom: '15px', fontSize: '16px' }}>{t('weapons.compatibility')}</h3>
+                            <h3 style={{ borderBottom: '1px solid var(--color-border-light)', paddingBottom: '8px', marginBottom: '15px', fontSize: fs.title }}>{t('weapons.compatibility')}</h3>
                             <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
                                 {currentVariant.attachments.map(part => renderAttachment(part))}
                                 {currentVariant.hopup?.map(h => renderHopUp(h, false))}
@@ -603,8 +604,8 @@ const WeaponsTab = () => {
                     >
                         <FaArrowLeft style={{ color: 'var(--color-text-primary)' }} />
                     </button>
-                    <h2 style={{ margin: 0, color: 'var(--color-text-secondary)', fontSize: '24px' }}>
-                        {selectedCategory} <span style={{ fontSize: '16px', color: 'var(--color-text-faint)' }}>{t('weapons.weapons')}</span>
+                    <h2 style={{ margin: 0, color: 'var(--color-text-secondary)', fontSize: fs.display }}>
+                        {selectedCategory} <span style={{ fontSize: fs.title, color: 'var(--color-text-faint)' }}>{t('weapons.weapons')}</span>
                     </h2>
                 </div>
 
@@ -635,7 +636,7 @@ const WeaponsTab = () => {
                                     alt={getWeaponDisplayName(weapon.id)}
                                     style={{ maxHeight: '60px', maxWidth: '80%', objectFit: 'contain', marginBottom: '10px', transition: 'transform 0.3s' }}
                                 />
-                                <span style={{ fontSize: '16px', fontWeight: 'bold', color: isMythic ? AMMO_COLORS.Mythic : 'var(--color-text-secondary)' }}>
+                                <span style={{ fontSize: fs.title, fontWeight: 'bold', color: isMythic ? AMMO_COLORS.Mythic : 'var(--color-text-secondary)' }}>
                                     {getWeaponDisplayName(weapon.id)}
                                 </span>
                                 <div style={{ display: 'flex', marginTop: '5px', gap: '4px' }}>

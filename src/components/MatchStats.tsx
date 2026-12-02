@@ -4,7 +4,7 @@ import { formatNumber } from '../utils/formatNumber';
 import type { Match } from '../types';
 import { FaInfoCircle } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import { c } from '../theme';
+import { c, fs } from '../theme';
 import { getBestWeapon } from '../utils/weaponMatchStats';
 import { getWeaponDisplayName, getWeaponSilhouetteScale, getWeaponSilhouetteUrl, getWeaponCardBackground, WHITE_SILHOUETTE_FILTER, PROFILE_IMAGE_BASE, WEAPON_CARD_TEXT_WIDTH } from '../utils/weaponTheme';
 import { COMPARISON_MIN_SAMPLE, type RecentComparison } from '../utils/matchComparison';
@@ -95,12 +95,12 @@ const OVERVIEW_CARD_SHADOW = '0 4px 12px rgba(0, 0, 0, 0.22)';
 
 /** Picture on the card's right (weapon silhouette / legend portrait); text stays left of it. */
 const overviewTextStyle: React.CSSProperties = { position: 'relative', minWidth: 0, maxWidth: WEAPON_CARD_TEXT_WIDTH };
-const overviewValueStyle: React.CSSProperties = { fontSize: 14, fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
-const overviewSubStyle: React.CSSProperties = { fontSize: 11, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' };
+const overviewValueStyle: React.CSSProperties = { fontSize: fs.bodyLg, fontWeight: 800, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' };
+const overviewSubStyle: React.CSSProperties = { fontSize: fs.label, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' };
 const overviewLabelStyle: React.CSSProperties = { fontWeight: '600', letterSpacing: '0.5px', position: 'relative' };
 
 const labelStyle: React.CSSProperties = {
-    fontSize: '10px',
+    fontSize: fs.caption,
     color: 'var(--color-text-muted)',
     marginBottom: '4px',
     textTransform: 'uppercase',
@@ -338,7 +338,7 @@ const MatchComparisonCard = ({ comparison }: { comparison?: RecentComparison | n
         return (
             <div style={{ ...boxStyle, gridColumn: '1 / -1', padding: '10px 12px' }}>
                 <MarqueeLabel>{t('match.vsRecentTitle', { defaultValue: 'vs your recent games' })}</MarqueeLabel>
-                <div style={{ fontSize: 12, color: 'var(--color-text-muted)' }}>
+                <div style={{ fontSize: fs.bodySm, color: 'var(--color-text-muted)' }}>
                     {t('match.vsRecentEmpty', { count: COMPARISON_MIN_SAMPLE, defaultValue: 'Shows up once {{count}}+ earlier games in this mode are recorded.' })}
                 </div>
             </div>
@@ -401,7 +401,7 @@ const MatchComparisonCard = ({ comparison }: { comparison?: RecentComparison | n
     ];
 
     const COLS = '52px minmax(0, 1fr) 42px 42px 46px';
-    const head = { fontSize: 9, color: 'var(--color-text-muted)', textAlign: 'right' as const, textTransform: 'uppercase' as const, letterSpacing: '0.4px' };
+    const head = { fontSize: fs.captionSm, color: 'var(--color-text-muted)', textAlign: 'right' as const, textTransform: 'uppercase' as const, letterSpacing: '0.4px' };
 
     return (
         <div style={{ ...boxStyle, gridColumn: '1 / -1', padding: '10px 12px 16px', gap: 6 }}>
@@ -410,7 +410,7 @@ const MatchComparisonCard = ({ comparison }: { comparison?: RecentComparison | n
             </span>
             <div style={{ display: 'grid', gridTemplateColumns: COLS, alignItems: 'end', gap: 10, width: '100%' }}>
                 <span />
-                <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: 9, color: 'var(--color-text-faint)' }}>
+                <span style={{ display: 'flex', justifyContent: 'space-between', fontSize: fs.captionSm, color: 'var(--color-text-faint)' }}>
                     <span>{t('match.vsRecentLow', { defaultValue: 'Worst' })}</span>
                     <span style={{ color: 'var(--color-text-muted)', fontWeight: 700 }}>{t('match.vsRecentAvg', { defaultValue: 'Avg' })}</span>
                     <span>{t('match.vsRecentHigh', { defaultValue: 'Best' })}</span>
@@ -429,7 +429,7 @@ const MatchComparisonCard = ({ comparison }: { comparison?: RecentComparison | n
                     const half = Math.max(neutral ? 0 : 3, Math.abs(r) * 50);
                     return (
                         <div key={row.key} style={{ display: 'grid', gridTemplateColumns: COLS, alignItems: 'center', gap: 10, fontVariantNumeric: 'tabular-nums' }}>
-                            <span style={{ fontSize: 10, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.label}</span>
+                            <span style={{ fontSize: fs.caption, color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.5px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{row.label}</span>
                             <div style={{ position: 'relative', minWidth: 0 }}>
                             <div style={{ position: 'relative', height: 10, borderRadius: 5, background: 'var(--color-bg-sub-header)', border: '1px solid var(--color-border)' }}>
                                 <div style={{
@@ -444,14 +444,14 @@ const MatchComparisonCard = ({ comparison }: { comparison?: RecentComparison | n
                                 <div aria-hidden style={{ position: 'absolute', left: 'calc(50% - 1px)', top: -3, bottom: -3, width: 2, borderRadius: 1, background: 'var(--color-text-primary)' }} />
                             </div>
                             {/* What the bar's ends stand for in this row. */}
-                            <div style={{ position: 'absolute', top: 'calc(100% + 2px)', left: 0, right: 0, display: 'flex', justifyContent: 'space-between', fontSize: 9, lineHeight: 1, color: 'var(--color-text-faint)', pointerEvents: 'none' }}>
+                            <div style={{ position: 'absolute', top: 'calc(100% + 2px)', left: 0, right: 0, display: 'flex', justifyContent: 'space-between', fontSize: fs.captionSm, lineHeight: 1, color: 'var(--color-text-faint)', pointerEvents: 'none' }}>
                                 <span>{row.worstText}</span>
                                 <span>{row.bestText}</span>
                             </div>
                             </div>
-                            <span style={{ fontSize: 12, fontWeight: 800, color: 'var(--color-text-primary)', textAlign: 'right' }}>{row.text}</span>
-                            <span style={{ fontSize: 12, color: 'var(--color-text-dim)', textAlign: 'right' }}>{row.avgText}</span>
-                            <span style={{ fontSize: 12, fontWeight: 800, color, textAlign: 'right' }}>{row.delta}</span>
+                            <span style={{ fontSize: fs.bodySm, fontWeight: 800, color: 'var(--color-text-primary)', textAlign: 'right' }}>{row.text}</span>
+                            <span style={{ fontSize: fs.bodySm, color: 'var(--color-text-dim)', textAlign: 'right' }}>{row.avgText}</span>
+                            <span style={{ fontSize: fs.bodySm, fontWeight: 800, color, textAlign: 'right' }}>{row.delta}</span>
                         </div>
                     );
                 })}
@@ -661,13 +661,13 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                             whiteSpace: 'nowrap',
                             minWidth: '120px'
                         }}>
-                            <span style={{ fontSize: '10px', color: 'var(--color-text-dim)', marginBottom: '2px' }}>
+                            <span style={{ fontSize: fs.caption, color: 'var(--color-text-dim)', marginBottom: '2px' }}>
                                 {t('matchStats.matchPlaystyle')}
                             </span>
-                            <span style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-text-dim)' }}>
+                            <span style={{ fontSize: fs.bodySm, fontWeight: 'bold', color: 'var(--color-text-dim)' }}>
                                 {style.name}
                             </span>
-                            <span style={{ fontSize: '11px', color: 'var(--color-text-dim)' }}>
+                            <span style={{ fontSize: fs.label, color: 'var(--color-text-dim)' }}>
                                 "{style.sub}"
                             </span>
                         </div>
@@ -784,13 +784,13 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                             whiteSpace: 'nowrap',
                             minWidth: '120px'
                         }}>
-                            <span style={{ fontSize: '10px', color: 'var(--color-text-dim)', marginBottom: '2px' }}>
+                            <span style={{ fontSize: fs.caption, color: 'var(--color-text-dim)', marginBottom: '2px' }}>
                                 {t('matchStats.matchPlaystyle')}
                             </span>
-                            <span style={{ fontSize: '12px', fontWeight: 'bold', color: 'var(--color-text-dim)' }}>
+                            <span style={{ fontSize: fs.bodySm, fontWeight: 'bold', color: 'var(--color-text-dim)' }}>
                                 {style.name}
                             </span>
-                            <span style={{ fontSize: '11px', color: 'var(--color-text-dim)' }}>
+                            <span style={{ fontSize: fs.label, color: 'var(--color-text-dim)' }}>
                                 "{style.sub}"
                             </span>
                         </div>
@@ -825,10 +825,10 @@ const MatchStats = ({ match, onUserSelect, view = 'full', comparison = null }: M
                     </div>
                     {showTooltip2 && (
                         <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', top: '28px', right: '20px', background: 'var(--color-bg-card)', border: `1px solid var(--color-text-faint)`, borderRadius: '4px', padding: '4px 8px', zIndex: 100, boxShadow: '0 4px 6px rgba(0,0,0,0.5)', pointerEvents: 'none', whiteSpace: 'nowrap' }}>
-                            <span style={{ fontSize: '11px', color: 'var(--color-text-secondary)' }}>
+                            <span style={{ fontSize: fs.label, color: 'var(--color-text-secondary)' }}>
                                 {t('matchStats.knockToKillTooltip1')}
                             </span>
-                            <span style={{ fontSize: '11px', color: 'var(--color-text-secondary)' }}>
+                            <span style={{ fontSize: fs.label, color: 'var(--color-text-secondary)' }}>
                                 {t('matchStats.knockToKillTooltip2')}
                             </span>
                         </div>
