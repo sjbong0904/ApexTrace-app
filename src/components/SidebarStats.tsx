@@ -15,7 +15,7 @@ import {
 } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import { RP_RANGES, rpChartSlots, showRpDots, sliceRpRange, type RpRange } from '../utils/rpRange';
-import { fs, space, radius, c } from '../theme';
+import { fs, space, radius, c, controlH } from '../theme';
 
 interface SidebarStatsProps {
     history: MatchHistory[];
@@ -427,7 +427,7 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                                     aria-pressed={rpRange === r}
                                     onMouseDown={(e) => e.preventDefault()}
                                     onClick={() => setRpRange(r)}
-                                    style={{ padding: '2px 8px', fontSize: fs.caption, fontWeight: 'bold', border: 'none', borderRadius: radius.xs, cursor: 'pointer', background: active ? 'var(--color-bg-card-hover)' : 'transparent', color: active ? 'var(--color-text-primary)' : 'var(--color-text-faint)', outline: 'none', boxShadow: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}
+                                    style={{ padding: '2px 10px', minHeight: controlH.xs, display: 'inline-flex', alignItems: 'center', fontSize: fs.caption, fontWeight: 'bold', border: 'none', borderRadius: radius.xs, cursor: 'pointer', background: active ? 'var(--color-bg-card-hover)' : 'transparent', color: active ? 'var(--color-text-primary)' : 'var(--color-text-faint)', outline: 'none', boxShadow: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}
                                 >
                                     {r === 'all'
                                         ? (wholeSeason ? t('seasonPicker.wholeSeason', { defaultValue: 'Season' }) : t('seasonPicker.splitGroup', { defaultValue: 'Split' }))

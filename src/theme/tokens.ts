@@ -29,5 +29,12 @@ export const radius = Object.fromEntries(
     Object.keys(defaultSizes.tokens.radius).map((k) => [k, `var(--radius-${kebab(k)})`]),
 ) as Record<RadiusKey, string>;
 
+type ControlKey = keyof SizeTokens['controlH'];
+
+/** Minimum control heights: use as `minHeight: controlH.sm`. */
+export const controlH = Object.fromEntries(
+    Object.keys(defaultSizes.tokens.controlH).map((k) => [k, `var(--control-h-${kebab(k)})`]),
+) as Record<ControlKey, string>;
+
 /** Numeric font sizes for non-CSS places (SVG attributes, canvas). Default preset. */
 export const fsPx: Readonly<Record<FontKey, number>> = defaultSizes.tokens.fontSize;

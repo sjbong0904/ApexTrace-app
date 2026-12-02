@@ -65,7 +65,7 @@ import {
 import { WEAPONS_DB, type WeaponCategory } from '../utils/WeaponsData';
 import RankProgressChart from './RankProgressChart';
 import PremiumBlurGate, { type PremiumTeaser } from './PremiumBlurGate';
-import { fs, fsPx, space, radius, c, CHART_COLORS } from '../theme';
+import { fs, fsPx, space, radius, c, CHART_COLORS, controlH } from '../theme';
 
 const AvgPlacementCell = ({ value, padding = '10px 12px' }: { value: string; padding?: string }) => (
     <td style={{ padding, textAlign: 'center', fontWeight: 'bold', color: value === '-' ? 'var(--color-text-faint)' : getAvgPlacementColor(value) }}>
@@ -1379,7 +1379,7 @@ const MapOverviewStat = ({ label, value, color = 'var(--color-text-primary)' }: 
         maxWidth: compact ? 120 : 160,
         width: '100%',
         textAlign: 'center',
-        padding: compact ? '8px 4px' : '14px 8px',
+        padding: compact ? '8px 4px' : '14px 6px',
         background: STATS_SUBTLE_TILE_BG,
         borderRadius: radius.lg,
         border: '1px solid var(--color-border)',
@@ -1566,7 +1566,8 @@ const OverviewRankCard = ({
             background: 'var(--color-bg-sub-header)',
             borderRadius: radius.lg,
             border: `1px solid ${isFirst ? 'var(--color-warning)' : 'var(--color-border)'}`,
-            padding: '14px 10px',
+            // Narrow side padding: three stat labels (11px) share the card width.
+            padding: '14px 6px',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -1612,7 +1613,7 @@ const OverviewRankCard = ({
             }} title={name}>
                 {name}
             </div>
-            <div style={{ display: 'flex', width: '100%', gap: space[2], marginTop: 'auto' }}>
+            <div style={{ display: 'flex', width: '100%', gap: space[1], marginTop: 'auto' }}>
                 {children}
             </div>
         </div>
@@ -2631,7 +2632,7 @@ const TrackedOverviewView = ({
                                     boxSizing: 'border-box',
                                 }}>
                                     <div style={{ fontSize: fs.caption, color: COLORS.NEON_RED, fontWeight: 'bold', letterSpacing: '0.06em', lineHeight: 1.2 }}>{t('statistics.overview.tier')}</div>
-                                    <div style={{ fontSize: fs.display, fontWeight: 900, color: tierColor, letterSpacing: '-1px', lineHeight: 1.1, margin: '1px 0' }}>{totalTier}</div>
+                                    <div style={{ fontSize: fs.display, fontWeight: 900, color: tierColor, letterSpacing: '-1px', lineHeight: 1.25, margin: 0 }}>{totalTier}</div>
                                     <div style={{ fontSize: fs.caption, color: 'var(--color-text-muted)', lineHeight: 1.2 }}>{totalScore}/100</div>
                                 </div>
                             ) : null}
@@ -4354,7 +4355,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
 
                 {!isModeControlled && (
                 <div style={{ display: 'flex', gap: space[5], alignItems: 'center', flex: '0 0 auto', marginLeft: overviewOnly ? 0 : 'auto' }}>
-                    <div style={{ display: 'flex', gap: '5px', background: 'var(--color-bg-deep)', padding: '4px', borderRadius: radius.sm, flexShrink: 0 }}>
+                    <div style={{ display: 'flex', gap: space[2], background: 'var(--color-bg-deep)', padding: 2, borderRadius: radius.sm, flexShrink: 0 }}>
                         {(['ALL', 'RANKED', 'TRIO', 'DUO'] as const).map(mode => (
                             <button
                                 key={mode}
@@ -4362,7 +4363,7 @@ const StatisticsTab: React.FC<StatisticsTabProps> = ({
                                 onMouseDown={(e) => e.preventDefault()}
                                 onClick={() => setSelectedMode(mode)}
                                 style={{
-                                    padding: '6px 12px', fontSize: fs.label, fontWeight: 'bold',
+                                    padding: '6px 12px', minHeight: controlH.sm, fontSize: fs.label, fontWeight: 'bold',
                                     border: 'none', borderRadius: radius.xs, cursor: 'pointer',
                                     background: selectedMode === mode ? 'var(--color-bg-card-hover)' : 'transparent',
                                     color: selectedMode === mode ? 'var(--color-text-primary)' : 'var(--color-text-faint)',

@@ -233,9 +233,16 @@ const BestWeaponCard = ({ match }: { match: Match }) => {
                 <div style={{ ...overviewValueStyle, color: c.playstyleText }}>
                     {getWeaponDisplayName(best.id)}
                 </div>
-                <div style={{ ...overviewSubStyle, color: c.playstyleLabel }}>
-                    {t('matchStats.bestWeaponLine', { kills: best.kills, assists: best.assists || 0, defaultValue: '{{kills}} K · {{assists}} A' })}
-                    {holdMin ? ` · ${t('matchStats.heldMinutes', { count: holdMin, defaultValue: '{{count}} min held' })}` : ''}
+                {/* Narrow cards: "· N min held" moves to a second line instead of being cut. */}
+                <div style={{ ...overviewSubStyle, whiteSpace: 'normal', color: c.playstyleLabel }}>
+                    <span style={{ whiteSpace: 'nowrap' }}>
+                        {t('matchStats.bestWeaponLine', { kills: best.kills, assists: best.assists || 0, defaultValue: '{{kills}} K · {{assists}} A' })}
+                    </span>
+                    {holdMin ? (
+                        <span style={{ whiteSpace: 'nowrap' }}>
+                            {` · ${t('matchStats.heldMinutes', { count: holdMin, defaultValue: '{{count}} min held' })}`}
+                        </span>
+                    ) : null}
                 </div>
             </div>
         </div>

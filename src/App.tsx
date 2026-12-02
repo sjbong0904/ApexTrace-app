@@ -60,7 +60,7 @@ import {
     removeRecentSearch,
     type RecentSearchProfile,
 } from './utils/recentSearches';
-import { fs, space, radius } from './theme';
+import { fs, space, radius, controlH } from './theme';
 
 interface Season {
   id: number;
@@ -1582,7 +1582,7 @@ const App = () => {
                                                         onClick={() => setMainTab(id)}
                                                         style={{
                                                             display: 'inline-flex', alignItems: 'center', gap: space[3],
-                                                            padding: isNarrowLayout ? '6px 12px' : '7px 16px',
+                                                            padding: isNarrowLayout ? '6px 12px' : '7px 16px', minHeight: controlH.sm,
                                                             borderRadius: radius.sm, border: 'none', cursor: 'pointer',
                                                             fontSize: fs.body, fontWeight: 700, whiteSpace: 'nowrap',
                                                             background: active ? 'var(--color-accent)' : 'transparent',
@@ -1597,7 +1597,7 @@ const App = () => {
                                             })}
                                         </div>
                                         <div style={{ display: 'flex', alignItems: 'center', gap: isNarrowLayout ? space[4] : space[5], flexShrink: 0, marginLeft: 'auto', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
-                                                <div style={{ display: 'flex', gap: 5, background: 'var(--color-bg-deep)', padding: 4, borderRadius: radius.sm, flexShrink: 0 }}>
+                                                <div style={{ display: 'flex', gap: space[2], background: 'var(--color-bg-deep)', padding: 2, borderRadius: radius.sm, flexShrink: 0 }}>
                                                     {(["BR", "RANKED", "TRIO", "DUO"] as const).map(tab => (
                                                         <button
                                                             key={tab}
@@ -1605,7 +1605,7 @@ const App = () => {
                                                             onMouseDown={(e) => e.preventDefault()}
                                                             onClick={() => setActiveTab(tab)}
                                                             style={{
-                                                                padding: '6px 12px', fontSize: fs.label, fontWeight: 'bold',
+                                                                padding: '6px 12px', minHeight: controlH.sm, display: 'inline-flex', alignItems: 'center', fontSize: fs.label, fontWeight: 'bold',
                                                                 border: 'none', borderRadius: radius.xs, cursor: 'pointer',
                                                                 background: activeTab === tab ? 'var(--color-bg-card-hover)' : 'transparent',
                                                                 color: activeTab === tab ? 'var(--color-text-primary)' : 'var(--color-text-faint)',

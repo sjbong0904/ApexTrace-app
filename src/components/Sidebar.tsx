@@ -14,7 +14,7 @@ import ProfileTagIcon from './ProfileTagIcon';
 import ProfileRecordView from './ProfileRecordView';
 import { hasAccountRecord } from '../utils/accountRecord';
 import { useAccountStats } from '../hooks/useAccountStats';
-import { fs, space, radius, FAVORITE_STAR } from '../theme';
+import { fs, space, radius, FAVORITE_STAR, controlH } from '../theme';
 
 interface UserData {
     uid: string | null;
@@ -451,7 +451,8 @@ const Sidebar: React.FC<SidebarProps> = ({
     const rankIconSize = dense ? '24px' : effectiveMode === 'compact' ? '28px' : '40px';
     const containerPadding = effectiveMode === 'compact' ? '20px 15px' : '30px 20px';
     const showReturnBtn = showFavoritePin && !isPinned && hasPinnedUser;
-    const btnSize = dense ? 20 : 24;
+    /** Icon buttons next to the name (refresh, back to pinned): one control height in both densities. */
+    const btnSize = 28;
     const btnGap = dense ? 6 : 8;
     const totalLevel = ((user.prestige || 0) * 500) + (user.level || 0);
     // GEP player_stats only (local player, or someone who has used the app).
@@ -513,7 +514,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     <button
                         onClick={onToggleFavorite}
                         title={t('nav.favorites')}
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: dense ? fs.titleLg : fs.heading, color: isFavorite ? FAVORITE_STAR : 'var(--color-text-subtle)', transition: 'color 0.2s ease', transform: 'none', padding: '5px', filter: isFavorite ? 'drop-shadow(0 0 5px rgba(241, 196, 15, 0.5))' : 'none' }}
+                        style={{ minWidth: controlH.icon, minHeight: controlH.icon, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', background: 'none', border: 'none', cursor: 'pointer', fontSize: dense ? fs.titleLg : fs.heading, color: isFavorite ? FAVORITE_STAR : 'var(--color-text-subtle)', transition: 'color 0.2s ease', transform: 'none', padding: '5px', filter: isFavorite ? 'drop-shadow(0 0 5px rgba(241, 196, 15, 0.5))' : 'none' }}
                     >
                         {isFavorite ? <FaStar /> : <FaRegStar />}
                     </button>

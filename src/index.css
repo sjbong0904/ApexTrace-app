@@ -68,10 +68,10 @@
   --color-surface-tint-raised:  rgba(255, 255, 255, 0.03);
 
   /* ── Default size preset (src/theme/sizes.ts; a test keeps these equal) ── */
-  --font-size-micro:      8px;
-  --font-size-caption-sm: 9px;
-  --font-size-caption:    10px;
-  --font-size-label:      11px;
+  --font-size-micro:      9px;
+  --font-size-caption-sm: 11px;
+  --font-size-caption:    11px;
+  --font-size-label:      12px;
   --font-size-body-sm:    12px;
   --font-size-body:       13px;
   --font-size-body-lg:    14px;
@@ -97,6 +97,10 @@
   --radius-lg:   10px;
   --radius-xl:   12px;
   --radius-full: 999px;
+
+  --control-h-xs:   24px;
+  --control-h-sm:   32px;
+  --control-h-icon: 28px;
 }
 
 :root[data-theme="dark"]  { color-scheme: dark; }
