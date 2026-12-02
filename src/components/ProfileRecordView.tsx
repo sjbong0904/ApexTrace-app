@@ -4,6 +4,7 @@ import type { AccountStats } from '../types';
 import { getAvgDamageColor, getKdColor, getWinRateColor } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import { summarizeBrBlock as summarize } from '../utils/accountRecord';
+import { fs } from '../theme';
 
 const Cell = ({ label, value, color = 'var(--color-text-primary)', dense }: {
     label: string; value: string; color?: string; dense: boolean;
@@ -14,10 +15,10 @@ const Cell = ({ label, value, color = 'var(--color-text-primary)', dense }: {
         border: '1px solid var(--color-border)', background: 'rgba(255,255,255,0.03)',
         minWidth: 0, boxSizing: 'border-box',
     }}>
-        <span style={{ fontSize: dense ? 9 : 10, fontWeight: 600, color: 'var(--color-text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>
+        <span style={{ fontSize: dense ? fs.captionSm : fs.caption, fontWeight: 600, color: 'var(--color-text-muted)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '100%' }}>
             {label}
         </span>
-        <span style={{ fontSize: dense ? 13 : 15, fontWeight: 'bold', color, fontVariantNumeric: 'tabular-nums', lineHeight: 1.25 }}>
+        <span style={{ fontSize: dense ? fs.body : fs.titleSm, fontWeight: 'bold', color, fontVariantNumeric: 'tabular-nums', lineHeight: 1.25 }}>
             {value}
         </span>
     </div>
@@ -25,8 +26,8 @@ const Cell = ({ label, value, color = 'var(--color-text-primary)', dense }: {
 
 const SectionTitle = ({ children, aside }: { children: React.ReactNode; aside?: React.ReactNode }) => (
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8, width: '100%', marginBottom: 6 }}>
-        <span style={{ fontSize: 11, fontWeight: 700, color: 'var(--color-text-secondary)', whiteSpace: 'nowrap' }}>{children}</span>
-        {aside ? <span style={{ fontSize: 10, color: 'var(--color-text-faint)', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{aside}</span> : null}
+        <span style={{ fontSize: fs.label, fontWeight: 700, color: 'var(--color-text-secondary)', whiteSpace: 'nowrap' }}>{children}</span>
+        {aside ? <span style={{ fontSize: fs.caption, color: 'var(--color-text-faint)', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' }}>{aside}</span> : null}
     </div>
 );
 

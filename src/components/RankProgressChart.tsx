@@ -19,6 +19,7 @@ import {
     trimLeadingZeroSnapshots,
     type DailyRankSnapshot,
 } from '../utils/rankSnapshots';
+import { fs, fsPx } from '../theme';
 
 interface RankProgressChartProps {
     uid: string;
@@ -205,15 +206,15 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                 flexWrap: 'wrap',
             }}>
                 <div>
-                    <h4 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: '14px' }}>
+                    <h4 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: fs.bodyLg }}>
                         {t('statistics.overview.rankProgressTitle')}
                     </h4>
-                    <div style={{ marginTop: '4px', fontSize: '11px', color: 'var(--color-text-faint)' }}>
+                    <div style={{ marginTop: '4px', fontSize: fs.label, color: 'var(--color-text-faint)' }}>
                         {t('statistics.overview.rankProgressSubtitle')}
                     </div>
                 </div>
                 {summary && (
-                    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: '11px' }}>
+                    <div style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', fontSize: fs.label }}>
                         <div>
                             <div style={{ color: 'var(--color-text-muted)', marginBottom: '2px' }}>{t('statistics.overview.rankProgressLatest')}</div>
                             <div style={{ fontWeight: 'bold', color: summary.latestTierColor }}>{formatNumber(summary.latestRp)} RP</div>
@@ -243,7 +244,7 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                         alignItems: 'center',
                         justifyContent: 'center',
                         color: 'var(--color-text-faint)',
-                        fontSize: '12px',
+                        fontSize: fs.bodySm,
                     }}>
                         {t('statistics.overview.rankProgressLoading')}
                     </div>
@@ -254,7 +255,7 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                         alignItems: 'center',
                         justifyContent: 'center',
                         color: 'var(--color-text-muted)',
-                        fontSize: '12px',
+                        fontSize: fs.bodySm,
                         textAlign: 'center',
                         padding: '0 20px',
                         lineHeight: 1.5,
@@ -281,14 +282,14 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                                     domain={plotData.length <= 1 ? [-0.5, 0.5] : [-0.5, plotData.length - 0.5]}
                                     ticks={plotData.map(d => d.idx)}
                                     tickFormatter={(tick) => plotData[Number(tick)]?.label ?? ''}
-                                    tick={{ fill: 'var(--color-text-faint)', fontSize: 10 }}
+                                    tick={{ fill: 'var(--color-text-faint)', fontSize: fsPx.caption }}
                                     tickLine={false}
                                     axisLine={false}
                                     interval="preserveStartEnd"
                                 />
                                 <YAxis
                                     domain={yDomain}
-                                    tick={{ fill: 'var(--color-text-faint)', fontSize: 10 }}
+                                    tick={{ fill: 'var(--color-text-faint)', fontSize: fsPx.caption }}
                                     tickLine={false}
                                     axisLine={false}
                                     width={44}
@@ -305,7 +306,7 @@ const RankProgressChart = ({ uid, selectedSeasonId, seasons }: RankProgressChart
                                                 border: '1px solid var(--color-border)',
                                                 borderRadius: '8px',
                                                 padding: '10px 12px',
-                                                fontSize: '12px',
+                                                fontSize: fs.bodySm,
                                                 boxShadow: '0 4px 12px rgba(0,0,0,0.35)',
                                             }}>
                                                 <div style={{ color: 'var(--color-text-muted)', marginBottom: '4px' }}>{point.snapshot_date}</div>

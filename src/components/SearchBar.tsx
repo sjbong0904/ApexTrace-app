@@ -4,6 +4,7 @@ import { FaSearch, FaSync, FaTimes } from 'react-icons/fa';
 import { formatFullRankName, getRankTierColor } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
 import type { RecentSearchProfile } from '../utils/recentSearches';
+import { fs } from '../theme';
 
 const LEGEND_IMG = (legend: string) =>
     `/images/${(legend || 'unknown').toLowerCase()}.png`;
@@ -103,7 +104,7 @@ const SearchBar = memo(({
                         background: 'transparent',
                         border: 'none',
                         color: 'var(--color-text-secondary)',
-                        fontSize: '14px',
+                        fontSize: fs.bodyLg,
                         width: '100%',
                         outline: 'none',
                         fontWeight: '500',
@@ -138,7 +139,7 @@ const SearchBar = memo(({
                     >
                         <span
                             style={{
-                                fontSize: 11,
+                                fontSize: fs.label,
                                 fontWeight: 700,
                                 color: 'var(--color-text-muted)',
                                 letterSpacing: '0.04em',
@@ -155,7 +156,7 @@ const SearchBar = memo(({
                                     background: 'transparent',
                                     border: 'none',
                                     color: 'var(--color-text-faint)',
-                                    fontSize: 11,
+                                    fontSize: fs.label,
                                     cursor: 'pointer',
                                     padding: 0,
                                 }}
@@ -166,7 +167,7 @@ const SearchBar = memo(({
                     </div>
 
                     {recent.length === 0 ? (
-                        <div style={{ padding: '16px 12px', fontSize: 12, color: 'var(--color-text-faint)', textAlign: 'center' }}>
+                        <div style={{ padding: '16px 12px', fontSize: fs.bodySm, color: 'var(--color-text-faint)', textAlign: 'center' }}>
                             {t('search.noRecent')}
                         </div>
                     ) : (
@@ -220,7 +221,7 @@ const SearchBar = memo(({
                                         <div style={{ flex: 1, minWidth: 0 }}>
                                             <div
                                                 style={{
-                                                    fontSize: 13,
+                                                    fontSize: fs.body,
                                                     fontWeight: 700,
                                                     color: 'var(--color-text-primary)',
                                                     whiteSpace: 'nowrap',
@@ -232,7 +233,7 @@ const SearchBar = memo(({
                                             </div>
                                             <div
                                                 style={{
-                                                    fontSize: 11,
+                                                    fontSize: fs.label,
                                                     color: 'var(--color-text-muted)',
                                                     marginTop: 2,
                                                     display: 'flex',

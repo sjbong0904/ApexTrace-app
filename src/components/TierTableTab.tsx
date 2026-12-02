@@ -23,6 +23,7 @@ import {
 } from '../utils/tierTableData';
 import TierTableScreenshotPreview from './TierTableScreenshotPreview';
 import { TIER_CAPTURE_PAD_X } from './TierTableWatermarkOverlay';
+import { fs } from '../theme';
 
 const DRAG_MIME = 'application/x-apex-tier-item';
 const ROW_DRAG_MIME = 'application/x-apex-tier-row';
@@ -461,7 +462,7 @@ const TierTableTab: React.FC = () => {
                     border: 'none',
                     background: 'rgba(0,0,0,0.65)',
                     color: '#fff',
-                    fontSize: 8,
+                    fontSize: fs.micro,
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
@@ -514,10 +515,10 @@ const TierTableTab: React.FC = () => {
                     textAlign: 'center',
                     transform: 'translateY(-7vh)',
                 }}>
-                <h2 style={{ margin: 0, color: 'var(--color-text-secondary)', fontSize: 22 }}>
+                <h2 style={{ margin: 0, color: 'var(--color-text-secondary)', fontSize: fs.heading }}>
                     {t('tierTable.chooseType', { defaultValue: 'Create a tier table' })}
                 </h2>
-                <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: 14, textAlign: 'center', maxWidth: 420 }}>
+                <p style={{ margin: 0, color: 'var(--color-text-muted)', fontSize: fs.bodyLg, textAlign: 'center', maxWidth: 420 }}>
                     {t('tierTable.chooseTypeDesc', { defaultValue: 'Pick legend or weapon tier list, then drag icons into tiers.' })}
                 </p>
                 <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', justifyContent: 'center' }}>
@@ -542,7 +543,7 @@ const TierTableTab: React.FC = () => {
                         onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-border-light)'; e.currentTarget.style.transform = 'none'; }}
                     >
                         <FaUser size={32} color="var(--color-accent)" />
-                        <span style={{ fontWeight: 700, fontSize: 16 }}>{t('tierTable.legendTier', { defaultValue: 'Legend Tier Table' })}</span>
+                        <span style={{ fontWeight: 700, fontSize: fs.title }}>{t('tierTable.legendTier', { defaultValue: 'Legend Tier Table' })}</span>
                     </button>
                     <button
                         type="button"
@@ -565,7 +566,7 @@ const TierTableTab: React.FC = () => {
                         onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-border-light)'; e.currentTarget.style.transform = 'none'; }}
                     >
                         <FaCrosshairs size={32} color="#00cec9" />
-                        <span style={{ fontWeight: 700, fontSize: 16 }}>{t('tierTable.weaponTier', { defaultValue: 'Weapon Tier Table' })}</span>
+                        <span style={{ fontWeight: 700, fontSize: fs.title }}>{t('tierTable.weaponTier', { defaultValue: 'Weapon Tier Table' })}</span>
                     </button>
                 </div>
                 </div>
@@ -613,7 +614,7 @@ const TierTableTab: React.FC = () => {
                             color: 'var(--color-text-secondary)',
                             cursor: 'pointer',
                             fontWeight: 600,
-                            fontSize: 13,
+                            fontSize: fs.body,
                             display: 'flex',
                             alignItems: 'center',
                             gap: 6,
@@ -633,7 +634,7 @@ const TierTableTab: React.FC = () => {
                             color: 'var(--color-text-secondary)',
                             cursor: 'pointer',
                             fontWeight: 600,
-                            fontSize: 13,
+                            fontSize: fs.body,
                             display: 'flex',
                             alignItems: 'center',
                             gap: 6,
@@ -655,7 +656,7 @@ const TierTableTab: React.FC = () => {
                             background: 'transparent',
                             color: 'var(--color-text-muted)',
                             cursor: 'pointer',
-                            fontSize: 12,
+                            fontSize: fs.bodySm,
                             whiteSpace: 'nowrap',
                         }}
                     >
@@ -673,7 +674,7 @@ const TierTableTab: React.FC = () => {
                             color: 'var(--color-text-primary)',
                             cursor: isCapturing ? 'wait' : 'pointer',
                             fontWeight: 600,
-                            fontSize: 13,
+                            fontSize: fs.body,
                             display: 'flex',
                             alignItems: 'center',
                             gap: 6,
@@ -752,7 +753,7 @@ const TierTableTab: React.FC = () => {
                                                 border: '1px solid var(--color-border-light)',
                                                 background: 'rgba(0,0,0,0.75)',
                                                 color: '#fff',
-                                                fontSize: 9,
+                                                fontSize: fs.captionSm,
                                                 cursor: 'pointer',
                                                 display: 'flex',
                                                 alignItems: 'center',
@@ -832,7 +833,7 @@ const TierTableTab: React.FC = () => {
                                         }}
                                     >
                                         {tierItems.length === 0 && !draggingItemId && (
-                                            <span style={{ color: 'var(--color-text-faint)', fontSize: 12, fontStyle: 'italic' }}>
+                                            <span style={{ color: 'var(--color-text-faint)', fontSize: fs.bodySm, fontStyle: 'italic' }}>
                                                 {t('tierTable.dropHere', { defaultValue: 'Drag items here' })}
                                             </span>
                                         )}
@@ -900,7 +901,7 @@ const TierTableTab: React.FC = () => {
                             alignItems: 'center',
                             justifyContent: 'center',
                             gap: 6,
-                            fontSize: 13,
+                            fontSize: fs.body,
                         }}
                     >
                         <FaPlus size={11} /> {t('tierTable.addTier', { defaultValue: 'Add tier row' })}
@@ -924,7 +925,7 @@ const TierTableTab: React.FC = () => {
                     }}
                 >
                     <div style={{
-                        fontSize: 10,
+                        fontSize: fs.caption,
                         color: 'var(--color-text-muted)',
                         marginBottom: 6,
                         fontWeight: 600,

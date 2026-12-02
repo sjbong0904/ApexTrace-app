@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { FaCrown, FaCheck } from 'react-icons/fa';
 import { PremiumNotifyButton } from './PremiumDialog';
 import { openPremiumDialog } from '../utils/premium';
+import { fs } from '../theme';
 
 export interface PremiumTeaser {
     /** e.g. "Best map" */
@@ -34,7 +35,7 @@ const PremiumBlurGate: React.FC<PremiumBlurGateProps> = ({ locked, headline, bul
 
     const card = (
         <div className={compact ? 'premium-blur-card premium-blur-card--compact' : 'premium-blur-card'}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 11, fontWeight: 900, letterSpacing: '0.06em', color: GOLD }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: fs.label, fontWeight: 900, letterSpacing: '0.06em', color: GOLD }}>
                 <FaCrown size={12} /> PREMIUM
             </div>
 

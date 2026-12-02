@@ -276,14 +276,14 @@ button.btn-tab:focus-visible {
 .app-select--sm {
   height: 28px;
   padding: 0 26px 0 10px;
-  font-size: 11px;
+  font-size: var(--font-size-label);
   min-width: 72px;
 }
 
 .app-select--md {
   height: 32px;
   padding: 0 28px 0 12px;
-  font-size: 13px;
+  font-size: var(--font-size-body);
   min-width: 120px;
 }
 
@@ -306,7 +306,7 @@ button.btn-tab:focus-visible {
   border: 1px solid var(--color-border-light);
   border-radius: 4px;
   padding: 8px 16px;
-  font-size: 14px;
+  font-size: var(--font-size-body-lg);
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -337,7 +337,7 @@ button.btn-tab:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 18px;
+  font-size: var(--font-size-title-lg);
   padding: 0;
 }
 
@@ -493,18 +493,18 @@ button.btn-tab:focus-visible {
   display: flex;
   justify-content: space-between;
   gap: 8px;
-  font-size: 11px;
+  font-size: var(--font-size-label);
 }
 
 .premium-teaser-label { color: var(--color-rank-top5); font-weight: 700; }
 .premium-teaser-free { color: var(--color-text-muted); }
-.premium-teaser-name { font-size: 16px; font-weight: 900; color: var(--color-text-primary); }
+.premium-teaser-name { font-size: var(--font-size-title); font-weight: 900; color: var(--color-text-primary); }
 
 .premium-teaser-stats {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 12px;
-  font-size: 12px;
+  font-size: var(--font-size-body-sm);
   color: var(--color-text-dim);
   font-variant-numeric: tabular-nums;
 }
@@ -516,7 +516,7 @@ button.btn-tab:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--font-size-body);
   color: var(--color-text-secondary);
   line-height: 1.45;
 }
@@ -527,7 +527,7 @@ button.btn-tab:focus-visible {
   border: none;
   background: transparent;
   color: var(--color-rank-first);
-  font-size: 12px;
+  font-size: var(--font-size-body-sm);
   font-weight: 700;
   cursor: pointer;
   padding: 4px 0;
@@ -565,7 +565,7 @@ button.btn-tab:focus-visible {
 }
 
 .premium-blur-title {
-  font-size: 18px;
+  font-size: var(--font-size-title-lg);
   font-weight: bold;
   color: var(--color-text-primary);
   line-height: 1.35;
@@ -576,11 +576,11 @@ button.btn-tab:focus-visible {
 }
 
 .premium-blur-title--compact {
-  font-size: 14px;
+  font-size: var(--font-size-body-lg);
 }
 
 .premium-blur-desc {
-  font-size: 13px;
+  font-size: var(--font-size-body);
   color: var(--color-text-muted);
   line-height: 1.5;
   width: 100%;
@@ -594,7 +594,7 @@ button.btn-tab:focus-visible {
   border-radius: 6px;
   color: var(--color-text-primary);
   font-weight: bold;
-  font-size: 13px;
+  font-size: var(--font-size-body);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -608,7 +608,7 @@ button.btn-tab:focus-visible {
 .premium-blur-cta--compact {
   margin-top: 2px;
   padding: 8px 18px;
-  font-size: 12px;
+  font-size: var(--font-size-body-sm);
 }
 
 /* Playstyle card tiers (MatchStats). Effects run once on mount / on hover only — no infinite animations (Overwolf repaint flicker, see RELEASE_NOTES). */

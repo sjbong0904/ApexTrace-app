@@ -4,6 +4,7 @@ import { formatRelativeTime, formatFullRankName, getPlatformInfo, getRelativeTim
 import { FaWindows, FaXbox, FaPlaystation, FaGamepad } from 'react-icons/fa';
 import { BsNintendoSwitch } from 'react-icons/bs';
 import type { PlayerCandidate } from '../types';
+import { fs } from '../theme';
 
 /** Generic so each caller gets back its own candidate type. */
 interface PlayerSelectionModalProps<T extends PlayerCandidate> {
@@ -36,14 +37,14 @@ const PlayerSelectionModal = <T extends PlayerCandidate>({ candidates, onSelect,
             <div style={{ background: 'var(--color-bg-sub-header)', width: '500px', maxHeight: '80vh', borderRadius: '12px', border: '1px solid var(--color-border-light)', display: 'flex', flexDirection: 'column', boxShadow: '0 10px 30px rgba(0,0,0,0.5)' }}>
                 <div style={{ padding: '20px', borderBottom: '1px solid var(--color-border)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     <div>
-                        <h3 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: '18px' }}>
+                        <h3 style={{ margin: 0, color: 'var(--color-text-primary)', fontSize: fs.titleLg }}>
                             {t('playerModal.title', 'Select Player')}
                         </h3>
-                        <div style={{ color: 'var(--color-text-muted)', fontSize: '13px', marginTop: '4px' }}>
+                        <div style={{ color: 'var(--color-text-muted)', fontSize: fs.body, marginTop: '4px' }}>
                             {t('playerModal.found', 'Found {{count}} profiles.', { count: candidates.length })}
                         </div>
                     </div>
-                    <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--color-text-muted)', fontSize: '24px', cursor: 'pointer' }}>×</button>
+                    <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'var(--color-text-muted)', fontSize: fs.display, cursor: 'pointer' }}>×</button>
                 </div>
 
                 <div style={{ overflowY: 'auto', padding: '15px' }}>
@@ -93,12 +94,12 @@ const PlayerSelectionModal = <T extends PlayerCandidate>({ candidates, onSelect,
 
                                 <div style={{ flex: 1, minWidth: 0 }}>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '2px' }}>
-                                        <span style={{ color: 'var(--color-text-primary)', fontWeight: 'bold', fontSize: '16px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.name}</span>
+                                        <span style={{ color: 'var(--color-text-primary)', fontWeight: 'bold', fontSize: fs.title, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{user.name}</span>
                                         {user.matchType === 'alias' && (
                                             <span
                                                 style={{
                                                     flexShrink: 0,
-                                                    fontSize: '10px',
+                                                    fontSize: fs.caption,
                                                     fontWeight: 600,
                                                     color: 'var(--color-text-muted)',
                                                     background: 'var(--color-bg-nav)',
@@ -114,7 +115,7 @@ const PlayerSelectionModal = <T extends PlayerCandidate>({ candidates, onSelect,
                                             <PlatformIcon hw={user.hw} />
                                         </div>
                                     </div>
-                                    <div style={{ fontSize: '12px', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                    <div style={{ fontSize: fs.bodySm, display: 'flex', alignItems: 'center', gap: '8px' }}>
                                         <span style={{ color: getTierColor(rawRankName), fontWeight: 'bold' }}>{displayRank}</span>
                                         <span style={{ color: 'var(--color-text-muted)' }}>Lv.{user.level || 0}</span>
                                         <span style={{ color: (timePart && timePart !== 'justNow') ? 'var(--color-success)' : 'var(--color-text-subtle)' }}>
@@ -123,7 +124,7 @@ const PlayerSelectionModal = <T extends PlayerCandidate>({ candidates, onSelect,
                                     </div>
                                 </div>
 
-                                <div style={{ color: 'var(--color-text-subtle)', fontSize: '14px', marginLeft: '10px' }}>❯</div>
+                                <div style={{ color: 'var(--color-text-subtle)', fontSize: fs.bodyLg, marginLeft: '10px' }}>❯</div>
                             </div>
                         );
                     })}

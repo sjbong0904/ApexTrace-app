@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Match } from '../types';
 import { hasUsableMatchStats } from '../utils/match';
 import { getRankColor } from '../utils/helpers';
+import { fs } from '../theme';
 
 const PerformanceTrend = ({ history, embedded = false }: { history: Match[]; embedded?: boolean }) => {
     const { t } = useTranslation();
@@ -46,7 +47,7 @@ const PerformanceTrend = ({ history, embedded = false }: { history: Match[]; emb
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: 'var(--color-text-subtle)',
-                fontSize: 12,
+                fontSize: fs.bodySm,
             }}>
                 {t('performanceTrend.noData', 'No match data available')}
             </div>
@@ -78,12 +79,12 @@ const PerformanceTrend = ({ history, embedded = false }: { history: Match[]; emb
                 marginTop: 0,
                 marginBottom: embedded ? 6 : 10,
                 color: 'var(--color-text-secondary)',
-                fontSize: embedded ? 12 : 18,
+                fontSize: embedded ? fs.bodySm : fs.titleLg,
                 fontWeight: embedded ? 600 : 'bold',
                 letterSpacing: embedded ? '0.02em' : undefined,
             }}>
                 {t('performanceTrend.title', 'Performance Trend')}
-                <span style={{ fontSize: embedded ? 10 : 12, color: 'var(--color-text-faint)', fontWeight: 'normal', marginLeft: 8 }}>
+                <span style={{ fontSize: embedded ? fs.caption : fs.bodySm, color: 'var(--color-text-faint)', fontWeight: 'normal', marginLeft: 8 }}>
                     {t('performanceTrend.subtitle', '(Old → Recent)')}
                 </span>
             </h3>
@@ -145,7 +146,7 @@ const PerformanceTrend = ({ history, embedded = false }: { history: Match[]; emb
                                 title={`#${rank} Place (${match.kills} Kills)`}
                             >
                                 <div style={{ width: isWin ? '8px' : '6px', height: isWin ? '8px' : '6px', background: pointColor, boxShadow: `0 0 4px ${pointColor}, 0 0 7px ${pointColor}`, borderRadius: '50%', border: '1px solid var(--color-bg-card)' }} />
-                                <div style={{ position: 'absolute', top: '-10px', color: 'var(--color-text-dim)', fontSize: '11px', fontWeight: 'bold', textShadow: '0 1px 2px color-mix(in srgb, var(--color-bg-deep) 80%, transparent)', whiteSpace: 'nowrap' }}>
+                                <div style={{ position: 'absolute', top: '-10px', color: 'var(--color-text-dim)', fontSize: fs.label, fontWeight: 'bold', textShadow: '0 1px 2px color-mix(in srgb, var(--color-bg-deep) 80%, transparent)', whiteSpace: 'nowrap' }}>
                                     {rank}
                                 </div>
                             </div>

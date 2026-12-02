@@ -14,6 +14,7 @@ import ProfileTagIcon from './ProfileTagIcon';
 import ProfileRecordView from './ProfileRecordView';
 import { hasAccountRecord } from '../utils/accountRecord';
 import { useAccountStats } from '../hooks/useAccountStats';
+import { fs } from '../theme';
 
 interface UserData {
     uid: string | null;
@@ -424,8 +425,8 @@ const Sidebar: React.FC<SidebarProps> = ({
             }}>
                 <div style={{ opacity: 0.3, textAlign: 'center', padding: '20px' }}>
                     <img src="/images/unknown.png" alt="Logo" style={{ width: '80px', marginBottom: '15px', filter: 'grayscale(100%)' }} />
-                    <div style={{ fontSize: '18px', fontWeight: 'bold' }}>ApexTrace</div>
-                    <span style={{ fontSize: '12px', fontWeight: 'normal', lineHeight: '1.4', display: 'block' }}>{t('sidebar.emptyNotice')}</span>
+                    <div style={{ fontSize: fs.titleLg, fontWeight: 'bold' }}>ApexTrace</div>
+                    <span style={{ fontSize: fs.bodySm, fontWeight: 'normal', lineHeight: '1.4', display: 'block' }}>{t('sidebar.emptyNotice')}</span>
                 </div>
             </div>
         );
@@ -494,7 +495,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                         <button
                             onClick={onTogglePin}
                             title={isPinned ? t('controls.unpin') : t('controls.pin')}
-                            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: dense ? 16 : 20, color: isPinned ? 'var(--color-success)' : 'var(--color-text-subtle)', transform: isPinned ? 'rotate(-45deg)' : 'rotate(0deg)', transition: 'color 0.2s ease, transform 0.2s ease', padding: '5px', filter: isPinned ? 'drop-shadow(0 0 5px rgba(46, 204, 113, 0.5))' : 'none' }}
+                            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: dense ? fs.title : 20, color: isPinned ? 'var(--color-success)' : 'var(--color-text-subtle)', transform: isPinned ? 'rotate(-45deg)' : 'rotate(0deg)', transition: 'color 0.2s ease, transform 0.2s ease', padding: '5px', filter: isPinned ? 'drop-shadow(0 0 5px rgba(46, 204, 113, 0.5))' : 'none' }}
                         >
                             <FaThumbtack />
                         </button>
@@ -512,7 +513,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     <button
                         onClick={onToggleFavorite}
                         title={t('nav.favorites')}
-                        style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: dense ? 18 : 22, color: isFavorite ? '#f1c40f' : 'var(--color-text-subtle)', transition: 'color 0.2s ease', transform: 'none', padding: '5px', filter: isFavorite ? 'drop-shadow(0 0 5px rgba(241, 196, 15, 0.5))' : 'none' }}
+                        style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: dense ? fs.titleLg : fs.heading, color: isFavorite ? '#f1c40f' : 'var(--color-text-subtle)', transition: 'color 0.2s ease', transform: 'none', padding: '5px', filter: isFavorite ? 'drop-shadow(0 0 5px rgba(241, 196, 15, 0.5))' : 'none' }}
                     >
                         {isFavorite ? <FaStar /> : <FaRegStar />}
                     </button>
@@ -545,7 +546,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                     )}
                 </div>
 
-                <div style={{ fontSize: dense ? 11 : 13, color: 'var(--color-text-muted)', marginBottom: hasXp || canShowRecord ? (dense ? 6 : 8) : (dense ? 8 : 15), background: 'var(--color-bg-card)', padding: '2px 10px', borderRadius: '12px' }}>
+                <div style={{ fontSize: dense ? fs.label : fs.body, color: 'var(--color-text-muted)', marginBottom: hasXp || canShowRecord ? (dense ? 6 : 8) : (dense ? 8 : 15), background: 'var(--color-bg-card)', padding: '2px 10px', borderRadius: '12px' }}>
                     {t('favorites.level')} {totalLevel}
                 </div>
 
@@ -575,7 +576,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                                 onClick={() => chooseCardView(v)}
                                                 style={{
                                                     padding: dense ? '1px 7px' : '2px 9px', borderRadius: 999, border: 'none', cursor: 'pointer',
-                                                    fontSize: dense ? 9 : 10, fontWeight: 700, lineHeight: 1.3, whiteSpace: 'nowrap',
+                                                    fontSize: dense ? fs.captionSm : fs.caption, fontWeight: 700, lineHeight: 1.3, whiteSpace: 'nowrap',
                                                     background: active ? 'var(--color-accent)' : 'transparent',
                                                     color: active ? 'var(--color-text-primary)' : 'var(--color-text-muted)',
                                                     outline: 'none',
@@ -590,7 +591,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                 </div>
                             ) : <span />}
                             {hasXp ? (
-                                <div title={xpLabel} style={{ fontSize: dense ? 9 : 10, color: 'var(--color-text-subtle)', textAlign: 'right', lineHeight: 1.2, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>
+                                <div title={xpLabel} style={{ fontSize: dense ? fs.captionSm : fs.caption, color: 'var(--color-text-subtle)', textAlign: 'right', lineHeight: 1.2, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>
                                     {xpLabel}
                                 </div>
                             ) : null}
@@ -629,10 +630,10 @@ const Sidebar: React.FC<SidebarProps> = ({
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: dense ? 6 : 10, marginBottom: rankMarginBottom, background: 'var(--color-bg-card)', border: '1px solid var(--color-border)', padding: dense ? '6px 10px' : '8px 15px', borderRadius: '8px', width: '100%', boxSizing: 'border-box' }}>
                     <img src={rankIcon} alt="Rank" style={{ width: rankIconSize, height: rankIconSize, objectFit: 'contain' }} />
                     <div style={{ textAlign: 'left', minWidth: 0 }}>
-                        <div style={{ fontSize: dense ? 12 : 15, fontWeight: 'bold', color: 'var(--color-text-secondary)', lineHeight: '1.2', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        <div style={{ fontSize: dense ? fs.bodySm : fs.titleSm, fontWeight: 'bold', color: 'var(--color-text-secondary)', lineHeight: '1.2', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                             {displayRankName || t('favorites.unranked')}
                         </div>
-                        <div style={{ fontSize: dense ? 11 : 12, color: 'var(--color-warning)', fontWeight: '600' }}>
+                        <div style={{ fontSize: dense ? fs.label : fs.bodySm, color: 'var(--color-warning)', fontWeight: '600' }}>
                             {formatNumber(user.rankScore || 0)} RP
                         </div>
                     </div>
@@ -681,7 +682,7 @@ const Sidebar: React.FC<SidebarProps> = ({
                                         : useGradientBg
                                             ? '1px solid transparent'
                                             : `1px solid ${tag.color}`,
-                                    fontSize: '11px', cursor: 'help',
+                                    fontSize: fs.label, cursor: 'help',
                                     boxShadow: tag.isRole
                                         ? `0 0 10px ${tag.glow}, inset 0 0 5px ${tag.glow}`
                                         : isWeaponGod

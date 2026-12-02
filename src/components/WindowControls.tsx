@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { FaWindowMinimize, FaWindowMaximize, FaWindowRestore, FaTimes } from 'react-icons/fa';
 import { useTranslation } from 'react-i18next';
-import { c } from '../theme';
+import { c, fs } from '../theme';
 import CloseConfirmDialog from './CloseConfirmDialog';
 import {
     getClosePreference,
@@ -87,7 +87,7 @@ const WindowControls = () => {
 
     const btnStyle: React.CSSProperties = {
         background: 'transparent', border: 'none', color: c.textMuted,
-        width: '45px', height: '100%', cursor: 'pointer', fontSize: '14px',
+        width: '45px', height: '100%', cursor: 'pointer', fontSize: fs.bodyLg,
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         transition: 'all 0.2s', outline: 'none',
     };

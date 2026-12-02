@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import AppSelect from './AppSelect';
 import type { SeasonBoundary } from '../utils/seasons';
 import { findSeasonGroup, groupSeasons, splitNumberOf } from '../utils/seasonGroups';
+import { fs } from '../theme';
 
 interface SeasonPickerProps {
     seasons: SeasonBoundary[];
@@ -43,7 +44,7 @@ const SeasonPicker = ({ seasons, selectedSeasonId, wholeSeason, onChange, compac
     );
 
     const pill = (active: boolean, disabled: boolean): React.CSSProperties => ({
-        padding: compact ? '6px 10px' : '6px 12px', fontSize: 11, fontWeight: 'bold',
+        padding: compact ? '6px 10px' : '6px 12px', fontSize: fs.label, fontWeight: 'bold',
         border: 'none', borderRadius: 4, cursor: disabled ? 'not-allowed' : 'pointer',
         background: active ? 'var(--color-bg-card-hover)' : 'transparent',
         color: active ? 'var(--color-text-primary)' : 'var(--color-text-faint)',
