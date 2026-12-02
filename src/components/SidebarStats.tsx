@@ -36,6 +36,8 @@ const RECENT_COUNT = 20;
 const BLOCKS_PER_ROW = 10;
 /** Below this own width the summary moves under full-width placement blocks (free view with ads rail). */
 const STACKED_MAX_WIDTH = 560;
+/** Recent strip: below this inner width the summary goes under the blocks (free view at 1080). */
+const STRIP_SIDE_MIN_WIDTH = 680;
 
 type SummaryView = {
     avgPlacement: string;
@@ -68,9 +70,11 @@ const SummaryStat = ({ label, value, color = 'var(--color-text-primary)', dense,
         alignItems: stacked && !strip ? 'flex-start' : 'center',
         justifyContent: stacked ? 'center' : 'space-between',
         gap: stacked ? space[1] : space[4],
-        padding: dense ? '4px 8px' : '6px 10px',
-        // Stacked under the placement blocks: same corner as the blocks.
-        borderRadius: stacked ? radius.sm : radius.md,
+        // strip: rows sized by the block rows next to them, so no vertical padding.
+        padding: strip && !stacked ? '0 10px' : dense ? '4px 8px' : '6px 10px',
+        lineHeight: strip ? 1.2 : undefined,
+        // Next to / under the placement blocks: same corner as the blocks.
+        borderRadius: stacked || strip ? radius.sm : radius.md,
         border: '1px solid var(--color-border)',
         background: c.surfaceTintRaised,
         boxSizing: 'border-box',
@@ -282,8 +286,8 @@ const PlacementBlocks = ({ games, dense, stacked, cell }: { games: MatchHistory[
     return (
         <div style={{
             display: 'grid',
-            // cell (recent strip): fixed square blocks; otherwise columns share the width.
-            gridTemplateColumns: cell ? `repeat(${BLOCKS_PER_ROW}, ${cell}px)` : `repeat(${BLOCKS_PER_ROW}, minmax(0, 1fr))`,
+            // cell (recent strip): fixed row height, columns share the width.
+            gridTemplateColumns: `repeat(${BLOCKS_PER_ROW}, minmax(0, 1fr))`,
             gridTemplateRows: cell ? `repeat(2, ${cell}px)` : stacked ? 'repeat(2, auto)' : 'repeat(2, minmax(0, 1fr))',
             gap: blocksGap(dense),
             minWidth: 0,
@@ -324,7 +328,7 @@ const PlacementBlocks = ({ games, dense, stacked, cell }: { games: MatchHistory[
                             border: `1px solid color-mix(in srgb, ${color} ${isWin ? 70 : 35}%, transparent)`,
                             background: `color-mix(in srgb, ${color} ${isWin ? 28 : 12}%, transparent)`,
                             color,
-                            fontSize: cell ? (cell < 34 ? fs.label : fs.body) : dense ? fs.label : fs.body,
+                            fontSize: cell ? (cell < 34 ? fs.label : cell < 48 ? fs.body : fs.titleSm) : dense ? fs.label : fs.body,
                             fontWeight: 800,
                             fontVariantNumeric: 'tabular-nums',
                             cursor: 'default',
@@ -427,34 +431,60 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
     const gap = dense ? 6 : 8;
 
     if (part === 'recent') {
-        // Square blocks sized from the strip width (28–36px, kept low so the match list starts high),
-        // summary cells share the rest in one row.
-        const cell = Math.round(Math.min(36, Math.max(28, (rootWidth * 0.5 - 27) / 10)));
+        const shortDamage = t('sidebarStats.avgDamageShort', { defaultValue: t('sidebarStats.avgDamage') });
+        const card: React.CSSProperties = {
+            width: '100%',
+            boxSizing: 'border-box',
+            padding: dense ? 10 : 12,
+            minWidth: 0,
+            borderRadius: radius.xl,
+            border: '1px solid var(--color-border)',
+            background: 'var(--color-bg-card)',
+        };
+        // Narrow strip (free view at the minimum window): square blocks over the full width, summary under
+        // them on the same 10-column grid (3 / 3 / 4 columns), every gap 3px.
+        if (rootWidth > 0 && rootWidth < STRIP_SIDE_MIN_WIDTH) {
+            return (
+                <div ref={rootRef} style={{ ...card, display: 'flex', flexDirection: 'column', gap: blocksGap(true) }}>
+                    <PlacementBlocks games={recentMatches} dense stacked />
+                    {summary ? (
+                        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${BLOCKS_PER_ROW}, minmax(0, 1fr))`, gap: blocksGap(true), minWidth: 0 }}>
+                            <div style={{ gridColumn: 'span 3', minWidth: 0, display: 'flex' }}>
+                                <SummaryStat stacked dense label={t('sidebarStats.avgPlacement')} value={`#${summary.avgPlacement}`} color={getAvgPlacementColor(summary.avgPlacement)} />
+                            </div>
+                            <div style={{ gridColumn: 'span 3', minWidth: 0, display: 'flex' }}>
+                                <SummaryStat stacked dense label={t('statistics.legends.kd', { defaultValue: 'K/D' })} value={summary.kd} color={getKdColor(summary.kd)} />
+                            </div>
+                            <div style={{ gridColumn: 'span 4', minWidth: 0, display: 'flex' }}>
+                                <SummaryStat stacked dense label={shortDamage} value={formatNumber(summary.avgDamage)} color={getAvgDamageColor(summary.avgDamage)} />
+                            </div>
+                        </div>
+                    ) : null}
+                </div>
+            );
+        }
+        // Wide strip: the blocks get the main share and the summary is a narrow column of three rows
+        // (24% of the width, 170–280px) as tall as the two block rows. Block rows follow the block width,
+        // 40–52px, so wide windows get taller rows rather than a wider summary.
+        const summaryWidth = Math.round(Math.min(280, Math.max(170, rootWidth * 0.24)));
+        const blockWidth = (rootWidth - summaryWidth - 12 - 9 * 3) / BLOCKS_PER_ROW;
+        const rowHeight = Math.round(Math.min(52, Math.max(40, blockWidth)));
         return (
-            <div ref={rootRef} style={{
-                width: '100%',
-                boxSizing: 'border-box',
-                padding: dense ? 10 : 12,
-                display: 'flex',
-                alignItems: 'stretch',
-                gap: space[6],
-                minWidth: 0,
-                borderRadius: radius.xl,
-                border: '1px solid var(--color-border)',
-                background: 'var(--color-bg-card)',
-            }}>
-                <PlacementBlocks games={recentMatches} dense stacked={false} cell={cell} />
+            <div ref={rootRef} style={{ ...card, display: 'flex', alignItems: 'stretch', gap: space[6] }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                    <PlacementBlocks games={recentMatches} dense stacked={false} cell={rowHeight} />
+                </div>
                 {summary ? (
-                    <div style={{ flex: 1, minWidth: 0, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: blocksGap(true) }}>
-                        <SummaryStat stacked strip dense={false} label={t('sidebarStats.avgPlacement')} value={`#${summary.avgPlacement}`} color={getAvgPlacementColor(summary.avgPlacement)} />
-                        <SummaryStat stacked strip dense={false} label={t('statistics.legends.kd', { defaultValue: 'K/D' })} value={summary.kd} color={getKdColor(summary.kd)} />
-                        <SummaryStat stacked strip dense={false} label={t('sidebarStats.avgDamage')} value={formatNumber(summary.avgDamage)} color={getAvgDamageColor(summary.avgDamage)} />
+                    <div style={{ width: summaryWidth, flexShrink: 0, display: 'grid', gridTemplateRows: 'repeat(3, minmax(0, 1fr))', gap: blocksGap(true), height: rowHeight * 2 + 3 }}>
+                        <SummaryStat strip dense={false} label={t('sidebarStats.avgPlacement')} value={`#${summary.avgPlacement}`} color={getAvgPlacementColor(summary.avgPlacement)} />
+                        <SummaryStat strip dense={false} label={t('statistics.legends.kd', { defaultValue: 'K/D' })} value={summary.kd} color={getKdColor(summary.kd)} />
+                        {/* Short label (en "Avg Dmg"); until the language pack has it, the existing label is used. */}
+                        <SummaryStat strip dense={false} label={shortDamage} value={formatNumber(summary.avgDamage)} color={getAvgDamageColor(summary.avgDamage)} />
                     </div>
                 ) : null}
             </div>
         );
     }
-
     /** RP range toggle (20 / 50 / split or season), shown on the chart header row. */
     const rangeToggle = allRpGames.length > 0 ? (
                     <div role="group" aria-label="RP" style={{ ...segmentedGroup, height: 'auto' }}>

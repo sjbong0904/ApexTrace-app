@@ -338,6 +338,6 @@ ESLint `no-restricted-syntax` **경고**(`eslint.config.js`): 컴포넌트에서
 ```
 
 - RP 차트: `App.seasonHistory`(시즌·스플릿만 거른 기록) → `InlineProfileSection rpHistory` → `SidebarStats part="chart"`.
-- 최근 20경기 줄: `SidebarStats part="recent"`(가로 카드). 등수 칸은 줄 폭에 따라 28~36px 정사각형, 틈 3px, 요약 3칸은 남는 폭을 나눠 가운데 정렬.
+- 최근 20경기 줄: `SidebarStats part="recent"`(가로 카드). **등수 칸이 줄의 대부분**을 차지한다. 넓을 때(줄 안쪽 폭 680px 이상): 요약은 오른쪽 좁은 열(폭의 24%, 170~280px)에 3줄로, 등수 칸 2줄과 같은 높이. 등수 칸 줄 높이는 칸 폭을 따라 40~52px(넓은 창은 칸이 가로로 긴 타일). 좁을 때(무료 1080): 등수 칸이 폭을 채우는 정사각형, 요약은 그 아래 같은 10열 격자의 3·3·4열. 모든 틈 3px. 평균 딜량 라벨은 새 키 `sidebarStats.avgDamageShort`(en "Avg Dmg", ko "평균 딜", 나머지 언어는 기존 짧은 표기와 같음, 시드 v28). DB 반영 전에는 기존 `avgDamage` 문구를 대신 쓴다.
 - 웹판(`SimpleWebApp`)은 기존 카드(`part="all"`)와 `modeTabsSlot` 그대로.
 - 실측(데모, 무료·유료 4크기): 윗줄·카드·내용 머리 줄·최근 20경기 줄의 좌우 끝선이 모두 본문 끝선과 일치. 매치 목록 첫 행은 이전보다 아래에서 시작한다(무료 1366 기준 약 100px). 대신 RP 그래프 칸이 약 2배.

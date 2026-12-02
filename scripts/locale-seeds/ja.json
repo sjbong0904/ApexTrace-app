@@ -314,6 +314,7 @@
     "avgKills": "平均キル",
     "avgKnocks": "平均ノックダウン",
     "avgDamage": "平均ダメージ",
+    "avgDamageShort": "平均ダメ",
     "avgAssists": "平均アシスト",
     "mostPlayed": "最多ピック"
   },

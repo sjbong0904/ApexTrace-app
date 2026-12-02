@@ -354,6 +354,7 @@
     "avgKills": "Avg Kills",
     "avgKnocks": "Avg Knocks",
     "avgDamage": "Avg Damage",
+    "avgDamageShort": "Avg Dmg",
     "avgAssists": "Avg Assists",
     "mostPlayed": "Most Played",
     "scopeRecent": "Last 20",

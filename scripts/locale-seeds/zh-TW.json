@@ -314,6 +314,7 @@
     "avgKills": "平均擊殺",
     "avgKnocks": "平均擊倒",
     "avgDamage": "平均傷害",
+    "avgDamageShort": "平均傷害",
     "avgAssists": "平均助攻",
     "mostPlayed": "最常使用"
   },
