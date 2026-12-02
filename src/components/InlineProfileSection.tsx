@@ -41,6 +41,8 @@ interface InlineProfileSectionProps {
     showFavoritePin?: boolean;
     /** Premium: account (GEP player_stats) scopes in the stats card. */
     isPremium?: boolean;
+    /** Season picker is on "Season" (labels the RP chart's widest range). */
+    wholeSeason?: boolean;
 }
 
 /** Profile : stats — stats column holds the RP chart + placement blocks. */
@@ -68,6 +70,7 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
     compact = false,
     showFavoritePin = true,
     isPremium = false,
+    wholeSeason,
 }) => {
     const profileStackRows = modeTabsSlot ? 3 : 2;
     const cardsRow = profileStackRows;
@@ -165,6 +168,7 @@ const InlineProfileSection: React.FC<InlineProfileSectionProps> = ({
                             history={(trendHistory as unknown as MatchHistory[] | undefined) ?? history}
                             layout="inline"
                             dense={compact}
+                            wholeSeason={wholeSeason}
                         />
                     </div>
                 </div>

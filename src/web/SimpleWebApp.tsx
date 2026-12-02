@@ -662,6 +662,7 @@ export default function SimpleWebApp() {
                                     user={user}
                                     history={history}
                                     trendHistory={filteredHistory}
+                                    wholeSeason={wholeSeason}
                                     isFavorite={false}
                                     isPinned={false}
                                     hasPinnedUser={false}

@@ -1653,6 +1653,7 @@ const App = () => {
                                 user={viewUser}
                                 history={viewHistory}
                                 trendHistory={filteredHistory}
+                                wholeSeason={wholeSeason}
                                 isFavorite={isCurrentFavorite}
                                 isPinned={user.uid !== null && user.uid === pinnedUid}
                                 hasPinnedUser={!!pinnedUid}

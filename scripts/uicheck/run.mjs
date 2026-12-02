@@ -3,7 +3,7 @@
  *
  *   npm run dev            (in another terminal; the premium override only exists in dev builds)
  *   node scripts/uicheck/run.mjs [--origin http://localhost:5173] [--out <dir>]
- *        [--sizes 1680x920,1366x768,1280x800,1080x720] [--views matches,statistics]
+ *        [--sizes 1680x920,1366x768,1280x800,1080x720] [--views matches,statistics,rp-20,rp-50,rp-all]
  *        [--states free,premium] [--channel msedge|chrome]
  *
  * Same harness as scripts/loadbench: Overwolf APIs are stubbed, background.html loads first in a
@@ -39,7 +39,15 @@ const OUT = opt('out', join(tmpdir(), 'apextrace-uicheck'));
 const SIZES = opt('sizes', '1680x920,1366x768,1280x800,1080x720').split(',').map((s) => s.split('x').map(Number));
 const VIEWS = opt('views', 'matches,statistics').split(',');
 const STATES = opt('states', 'free,premium').split(',');
-const VIEW_BUTTON = { matches: '#records-matches', statistics: '#nav-statistics' };
+/** Clicks (in order) that open each view. rp-*: sidebar RP chart range toggle on the Matches tab. */
+const RP_TOGGLE = '[role="group"][aria-label="RP"] button';
+const VIEW_BUTTON = {
+    matches: ['#records-matches'],
+    statistics: ['#nav-statistics'],
+    'rp-20': ['#records-matches', `${RP_TOGGLE}:nth-child(1)`],
+    'rp-50': ['#records-matches', `${RP_TOGGLE}:nth-child(2)`],
+    'rp-all': ['#records-matches', `${RP_TOGGLE}:nth-child(3)`],
+};
 
 mkdirSync(OUT, { recursive: true });
 
@@ -167,10 +175,10 @@ try {
             await frame.waitForSelector('#records-matches', { timeout: 60000 });
             await page.waitForTimeout(2500);
             for (const view of VIEWS) {
-                const btn = VIEW_BUTTON[view];
-                if (btn) {
-                    await frame.click(btn).catch(() => {});
-                    await page.waitForTimeout(2500);
+                for (const sel of VIEW_BUTTON[view] ?? []) {
+                    const ok = await frame.click(sel, { timeout: 5000 }).then(() => true, () => false);
+                    if (!ok) errors.push(`uicheck: could not click ${sel}`);
+                    await page.waitForTimeout(1500);
                 }
                 const shot = `${state}-${view}-${w}x${h}.png`;
                 await frameEl.screenshot({ path: join(OUT, shot) });

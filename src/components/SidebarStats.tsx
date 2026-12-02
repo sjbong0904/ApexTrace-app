@@ -1,4 +1,4 @@
-import React, { useMemo } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { MatchHistory } from '../utils/match';
 import { hasUsableMatchStats } from '../utils/match';
@@ -14,12 +14,15 @@ import {
     RANK_TIER_RP_FLOORS,
 } from '../utils/helpers';
 import { formatNumber } from '../utils/formatNumber';
+import { RP_RANGES, rpChartSlots, showRpDots, sliceRpRange, type RpRange } from '../utils/rpRange';
 
 interface SidebarStatsProps {
     history: MatchHistory[];
     layout?: 'panel' | 'inline';
     /** Tighter cards for narrow side-by-side layouts */
     dense?: boolean;
+    /** Season picker is on "Season": the RP chart's widest range is labeled Season instead of Split. */
+    wholeSeason?: boolean;
 }
 
 const RECENT_COUNT = 20;
@@ -95,8 +98,9 @@ const axisLabelStyle: React.CSSProperties = {
 const rankNameOf = (m: MatchHistory): string | null => (m as { rank?: { name?: string } }).rank?.name ?? null;
 
 /** Actual RP per ranked game, oldest → newest; line, dots and tier floors use tier colors. */
-const RpChangeChart = ({ games, dense }: { games: RpPoint[]; dense: boolean }) => {
+const RpChangeChart = ({ games, dense, slots }: { games: RpPoint[]; dense: boolean; slots: number }) => {
     const { t } = useTranslation();
+    const dots = showRpDots(slots);
     const values = games.map((g) => g.rp);
     const deltas = games.map((g, i) => {
         const d = Number((g.match as { rpChange?: unknown }).rpChange);
@@ -104,14 +108,14 @@ const RpChangeChart = ({ games, dense }: { games: RpPoint[]; dense: boolean }) =
         return i > 0 ? g.rp - games[i - 1].rp : null;
     });
     const colors = games.map((g) => getRankTierColorFromRp(g.rp, rankNameOf(g.match)));
-    // Fewer than 20 ranked games: pad the oldest side so the newest point always sits at the right edge.
-    const padCount = Math.max(0, RECENT_COUNT - values.length);
+    // Fewer games than slots: pad the oldest side so the newest point always sits at the right edge.
+    const padCount = Math.max(0, slots - values.length);
     const min = values.length ? Math.min(...values) : 0;
     const max = values.length ? Math.max(...values) : 0;
     const pad = Math.max(40, Math.round((max - min) * 0.15));
     const lo = Math.max(0, min - pad);
     const hi = max + pad;
-    const xOf = (i: number) => ((padCount + i + 0.5) / RECENT_COUNT) * 100;
+    const xOf = (i: number) => ((padCount + i + 0.5) / slots) * 100;
     const yOf = (rp: number) => 100 - ((rp - lo) / (hi - lo)) * 100;
     const floors = RANK_TIER_RP_FLOORS.filter((f) => f.rp > lo && f.rp < hi);
     // ~4 horizontal grid lines on a round RP step; skip ones that would sit on a tier floor.
@@ -229,10 +233,13 @@ const RpChangeChart = ({ games, dense }: { games: RpPoint[]; dense: boolean }) =
                                         cursor: 'default',
                                     }}
                                 >
-                                    <div style={{
-                                        width: isLast ? 8 : 6, height: isLast ? 8 : 6, borderRadius: '50%',
-                                        background: color, border: '1px solid var(--color-bg-card)', boxShadow: `0 0 4px ${color}`,
-                                    }} />
+                                    {/* Long ranges hide the per-game dots; the hover area and tooltip stay. */}
+                                    {(dots || isLast) ? (
+                                        <div style={{
+                                            width: isLast ? 8 : 6, height: isLast ? 8 : 6, borderRadius: '50%',
+                                            background: color, border: '1px solid var(--color-bg-card)', boxShadow: `0 0 4px ${color}`,
+                                        }} />
+                                    ) : null}
                                 </div>
                             );
                         })}
@@ -308,23 +315,29 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
     history,
     layout = 'panel',
     dense = false,
+    wholeSeason = false,
 }) => {
     const { t } = useTranslation();
     const isInline = layout === 'inline';
+    const [rpRange, setRpRange] = useState<RpRange>(20);
 
     const recentMatches = useMemo(
         () => history.filter(m => isKnownLegend(m.legend) && hasUsableMatchStats(m)).slice(0, RECENT_COUNT),
         [history],
     );
 
-    /** Ranked games with a known post-game RP, oldest → newest for the chart. */
-    const rpGames = useMemo(
+    /** Every ranked game with a known post-game RP in the given history (already split/season-filtered), newest first. */
+    const allRpGames = useMemo(
         () => history
             .map((m) => ({ match: m, rp: rpAfterMatch(m) }))
-            .filter((p): p is RpPoint => p.rp != null && isRankedMatch(p.match))
-            .slice(0, RECENT_COUNT)
-            .reverse(),
+            .filter((p): p is RpPoint => p.rp != null && isRankedMatch(p.match)),
         [history],
+    );
+
+    /** Ranked games with a known post-game RP, oldest → newest for the chart. */
+    const rpGames = useMemo(
+        () => sliceRpRange(allRpGames, rpRange).reverse(),
+        [allRpGames, rpRange],
     );
 
     const summary = useMemo<SummaryView | null>(() => {
@@ -398,10 +411,32 @@ const SidebarStats: React.FC<SidebarStatsProps> = ({
                 }}>
                     {title}
                 </div>
+                {allRpGames.length > 0 ? (
+                    <div role="group" aria-label="RP" style={{ display: 'flex', gap: 2, background: 'var(--color-bg-deep)', padding: 2, borderRadius: 6, flexShrink: 0 }}>
+                        {RP_RANGES.map((r) => {
+                            const active = rpRange === r;
+                            return (
+                                <button
+                                    key={String(r)}
+                                    type="button"
+                                    className="btn-tab"
+                                    aria-pressed={rpRange === r}
+                                    onMouseDown={(e) => e.preventDefault()}
+                                    onClick={() => setRpRange(r)}
+                                    style={{ padding: '2px 8px', fontSize: 10, fontWeight: 'bold', border: 'none', borderRadius: 4, cursor: 'pointer', background: active ? 'var(--color-bg-card-hover)' : 'transparent', color: active ? 'var(--color-text-primary)' : 'var(--color-text-faint)', outline: 'none', boxShadow: 'none', whiteSpace: 'nowrap', flexShrink: 0 }}
+                                >
+                                    {r === 'all'
+                                        ? (wholeSeason ? t('seasonPicker.wholeSeason', { defaultValue: 'Season' }) : t('seasonPicker.splitGroup', { defaultValue: 'Split' }))
+                                        : String(r)}
+                                </button>
+                            );
+                        })}
+                    </div>
+                ) : null}
             </div>
 
             {/* Rows 1–2: RP change per game. */}
-            <RpChangeChart games={rpGames} dense={dense} />
+            <RpChangeChart games={rpGames} dense={dense} slots={rpChartSlots(rpGames.length, rpRange)} />
 
             {/* Row 3: placement blocks (cols 1–2) | summary stack (col 3). */}
             <div style={{

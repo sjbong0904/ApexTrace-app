@@ -18,7 +18,7 @@
 - [ ] 골든 스냅샷이 깨지면: diff가 **의도한 계산 변경**인지 검토 → 맞으면 `npm run test:update`, 아니면 버그.
 - [ ] 새 계산·유틸은 `src/utils/__tests__/`에 테스트 추가.
 - [ ] 화면 변경: 헤드리스로 확인(시작 벤치마크 하네스 또는 dev 서버) + 필요하면 OW 실기 확인 목록에 추가.
-- [ ] 화면 변경은 **Free와 Premium 둘 다** 확인: dev 서버(`npm run dev`)를 띄우고 `node scripts/uicheck/run.mjs --origin <dev 주소>` — 두 상태 × 4개 창 크기에서 가로 스크롤·잘린 글자·넘친 글자·겹친 글자를 찾고 스크린샷을 남긴다(Free는 광고 레일 때문에 본문이 좁음). Free에서만 생긴 문제가 있으면 종료 코드 1. 손으로 볼 때는 `localStorage.dev_premium`을 `'0'`/`'1'`로.
+- [ ] 화면 변경은 **Free와 Premium 둘 다** 확인: dev 서버(`npm run dev`)를 띄우고 `node scripts/uicheck/run.mjs --origin <dev 주소>` — 두 상태 × 4개 창 크기에서 가로 스크롤·잘린 글자·넘친 글자·겹친 글자를 찾고 스크린샷을 남긴다(Free는 광고 레일 때문에 본문이 좁음). Free에서만 생긴 문제가 있으면 종료 코드 1. 화면은 `--views matches,statistics,rp-20,rp-50,rp-all`(기본 matches·statistics). 손으로 볼 때는 `localStorage.dev_premium`을 `'0'`/`'1'`로.
 
 ## 2. 지표 기록 + 성능 비교 (성능 관련 변경일 때만)
 
